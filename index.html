@@ -1,35 +1,503 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Page Title</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>September, after dark: your YouTube Music month</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-button:hover {
-border:1px #FF3F7F !important;
-color:red !important;
-}
+  :root{
+    --violet:#6f46a8;
+    --rose:#f4879f;
+    --peach:#ffb98a;
+    --butter:#ffe7a8;
+    --lagoon:#5fc9c4;
+    --orchid:#b98ae0;
+    --cream:#fff1e6;
+    --muted:#d9c4e6;
+    --plum:#34123f;
+    --display:"Caprasimo","Cooper Black","Georgia",serif;
+    --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:#4b2f7a;
+    color:var(--cream);
+    font-family:var(--body);
+    font-size:1.0625rem;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--butter);outline-offset:3px;border-radius:4px}
+
+  /* film grain over everything */
+  .grain{
+    position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;width:100%;height:100%}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    height:100svh;min-height:620px;max-height:980px;
+    overflow:hidden;
+    background:linear-gradient(180deg,#5d3a96 0%,#9a5eb8 45%,#d9739f 100%);
+    z-index:1;
+    display:flex;flex-direction:column;
+  }
+  .scene-wrap{position:relative;flex:1;min-height:260px}
+  .hero svg.scene{position:absolute;left:0;bottom:64px;width:100%;height:calc(100% - 64px);overflow:visible}
+  @media(max-width:700px){.hero svg.scene{width:175%;left:-37.5%}}
+  .hero-copy{
+    position:relative;z-index:2;
+    padding:clamp(28px,6vh,64px) clamp(22px,6vw,80px) 0;
+    max-width:980px;
+    flex:none;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(2.3rem,6.4vw,4.8rem);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    margin:0 0 .45em;
+    color:var(--cream);
+    text-shadow:0 2px 0 rgba(52,18,63,.25);
+  }
+  .hero p.sub{margin:0;font-size:clamp(1rem,2.2vw,1.25rem);color:#fbe6ee;max-width:34ch}
+  .cue{
+    position:absolute;z-index:2;left:clamp(22px,6vw,80px);bottom:clamp(20px,5vh,48px);
+    font-weight:700;color:var(--plum);
+    background:var(--butter);
+    padding:.5em 1em;border-radius:999px;
+    text-decoration:none;
+    box-shadow:0 6px 0 rgba(52,18,63,.35);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    #sunRise{animation:rise 2.6s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes rise{from{transform:translateY(170px)}to{transform:translateY(0)}}
+  }
+
+  main{position:relative;z-index:1}
+  section{padding:clamp(44px,7vw,88px) clamp(22px,6vw,80px)}
+  .wrap{max-width:900px;margin:0 auto}
+  h2{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.08;
+    margin:0 0 .4em;
+  }
+  .lede{color:var(--muted);max-width:56ch;margin:0 0 2.2em}
+
+  /* ---------- intro ---------- */
+  .intro p.big{
+    font-family:var(--display);
+    font-size:clamp(1.7rem,4.6vw,3rem);
+    line-height:1.18;margin:0 0 .7em;max-width:22ch;
+  }
+  .intro p.big b{font-weight:400;color:var(--butter)}
+  .intro p.small{color:var(--muted);max-width:56ch;margin:0}
+
+  /* ---------- artists ---------- */
+  .artists ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .artists li{display:grid;grid-template-columns:2.2rem 1fr;gap:0 12px;align-items:baseline}
+  .rank{font-family:var(--display);font-size:1.6rem;color:var(--peach);line-height:1}
+  .a-name{font-weight:700;font-size:1.15rem;display:flex;justify-content:space-between;gap:12px}
+  .a-name span.n{font-variant-numeric:tabular-nums;color:var(--butter)}
+  .bar{height:14px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden;display:flex}
+  .bar i{display:block;height:100%}
+  .bar i.s1{background:linear-gradient(90deg,var(--peach),var(--rose))}
+  .bar i.s2{background:var(--orchid)}
+  .bar i.s3{background:var(--lagoon)}
+  .bar i.s4{background:var(--butter)}
+  .a-note{grid-column:2;color:var(--muted);font-size:.95rem;margin-top:8px}
+  .a-note b{color:var(--cream)}
+  .legend span{display:inline-flex;align-items:center;gap:6px;margin-right:14px;white-space:nowrap}
+  .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .tie{margin:28px 0 0;color:var(--muted)}
+
+  /* ---------- tracks ---------- */
+  .tracks ul{list-style:none;margin:0;padding:0}
+  .tracks li{
+    display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;
+    padding:16px 0;border-top:1px dashed rgba(255,241,230,.22);
+  }
+  .tracks li:last-child{border-bottom:1px dashed rgba(255,241,230,.22)}
+  .t-title{font-family:var(--display);font-size:clamp(1.25rem,3.4vw,1.8rem);line-height:1.15;text-decoration:none}
+  .t-title:hover{color:var(--butter)}
+  .t-artist{color:var(--muted);font-size:.95rem;grid-column:1}
+  .discs{grid-column:2;grid-row:1 / span 2;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:130px}
+  .disc{
+    width:18px;height:18px;border-radius:50%;
+    background:radial-gradient(circle,var(--butter) 0 2px,#2a1440 2.5px 4px,#4a2a6e 4.5px 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .disc.hot{background:radial-gradient(circle,var(--butter) 0 2px,#8a2f58 2.5px 4px,var(--rose) 4.5px 100%)}
+
+  /* ---------- clock ---------- */
+  .clock-grid{display:grid;gap:36px;grid-template-columns:1fr;align-items:center}
+  @media(min-width:820px){.clock-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+  #clock{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+  #clock text{font-family:var(--body);fill:var(--muted);font-size:15px;font-weight:500}
+  #clock .mid{font-family:var(--display);fill:var(--cream);font-size:34px;font-weight:400}
+  #clock .midsub{fill:var(--muted);font-size:14px}
+  .clock-copy .stat{font-family:var(--display);font-size:clamp(3.2rem,9vw,5.4rem);line-height:1;color:var(--rose);margin:0}
+  .clock-copy p{margin:.4em 0 1em}
+  .swatches{display:grid;gap:6px;margin-top:20px;color:var(--muted);font-size:.95rem}
+  .swatches span{display:flex;align-items:center;gap:10px}
+  .swatches i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+  /* ---------- calendar ---------- */
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:620px}
+  .cal .dow{text-align:center;color:var(--muted);font-size:.85rem;padding-bottom:4px}
+  .day{
+    aspect-ratio:1;border-radius:10px;padding:5px 6px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    font-size:.78rem;line-height:1.1;color:var(--cream);
+  }
+  .day.empty{visibility:hidden}
+  .day .c{font-weight:700;font-size:.9rem;align-self:flex-end}
+  .day.bright{color:var(--plum)}
+  .day.peak{box-shadow:0 0 0 3px var(--butter), 0 0 24px rgba(255,231,168,.55)}
+  .binge{margin-top:34px;max-width:56ch}
+  .binge .stat{font-family:var(--display);font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;color:var(--butter);margin:0 0 .2em}
+
+  /* ---------- love ---------- */
+  .love .stat{font-family:var(--display);font-size:clamp(4rem,14vw,9rem);line-height:.95;margin:0;color:var(--rose)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+  .chips li{padding:.35em .85em;border-radius:99px;background:rgba(244,135,159,.16);border:1px solid rgba(244,135,159,.45);font-size:.95rem}
+
+  /* ---------- side quests ---------- */
+  .side-grid{display:grid;gap:34px;grid-template-columns:1fr}
+  @media(min-width:760px){.side-grid{grid-template-columns:repeat(3,1fr)}}
+  .side-grid h3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0 0 .35em;color:var(--lagoon)}
+  .side-grid p{margin:0 0 .6em;color:var(--muted);font-size:.98rem}
+  .side-grid ul{margin:0;padding:0;list-style:none}
+  .side-grid li{padding:3px 0}
+
+  footer{padding:60px clamp(22px,6vw,80px) 90px;color:var(--muted);font-size:.9rem;position:relative;z-index:1}
+  footer .wrap{border-top:1px solid rgba(255,241,230,.2);padding-top:28px}
+  footer p{margin:0 0 .6em;max-width:62ch}
 </style>
-
 </head>
-<body style="background-color:#F2AEBB; color:#696FC7;">
+<body>
+<div class="grain" aria-hidden="true"></div>
+<svg id="stars" aria-hidden="true"></svg>
 
-<h1 style="text-align: center; font-family: Times New Roman;">About Sans.</h1>
-<p style="text-align: center; font-family: Arial;">Sans is a fictional character that existed on a game called Undertale.</p>
-<p style="text-align: center; font-family: Helvetica;">He has 1 HP and 1 DEF, basically if he gets hit he dies.</p>
+<header class="hero">
+  <div class="hero-copy">
+    <h1>September was soft, hazy and a little lovesick.</h1>
+    <p class="sub">Your YouTube Music history for September 2026, played back.</p>
+  </div>
+  <div class="scene-wrap">
+    <svg class="scene" viewBox="0 0 560 340" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="glow" gradientUnits="userSpaceOnUse" x1="0" y1="-60" x2="0" y2="230">
+          <stop offset="0" stop-color="#ffb98a" stop-opacity="0"/>
+          <stop offset=".6" stop-color="#ffa092" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#ffe7a8"/>
+        </linearGradient>
+        <linearGradient id="water" gradientUnits="userSpaceOnUse" x1="0" y1="230" x2="0" y2="420">
+          <stop offset="0" stop-color="#ff9fa0"/>
+          <stop offset=".3" stop-color="#b35aa6"/>
+          <stop offset="1" stop-color="#4b2f7a"/>
+        </linearGradient>
+        <mask id="slats">
+          <rect x="0" y="0" width="560" height="340" fill="#fff"/>
+          <rect x="0" y="158" width="560" height="2" fill="#000"/>
+          <rect x="0" y="176" width="560" height="4" fill="#000"/>
+          <rect x="0" y="194" width="560" height="6" fill="#000"/>
+          <rect x="0" y="210" width="560" height="9" fill="#000"/>
+        </mask>
+        <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <rect x="-3000" y="-60" width="6560" height="290" fill="url(#glow)"/>
+      <g fill="#ffd0c0" opacity=".5">
+        <rect x="14" y="60" width="150" height="10" rx="5"/>
+        <rect x="60" y="80" width="100" height="7" rx="3.5"/>
+        <rect x="400" y="96" width="150" height="10" rx="5"/>
+        <rect x="440" y="116" width="90" height="7" rx="3.5"/>
+      </g>
+      <g id="sunRise">
+        <g id="sunSink">
+          <circle cx="280" cy="140" r="120" fill="#ffe7a8" opacity=".4" filter="url(#blur)"/>
+          <circle cx="280" cy="140" r="92" fill="#ffe7a8" mask="url(#slats)"/>
+        </g>
+      </g>
+      <rect x="-3000" y="230" width="6560" height="900" fill="url(#water)"/>
+      <g fill="#ffe7a8" opacity=".85">
+        <rect x="200" y="242" width="160" height="4" rx="2"/>
+        <rect x="220" y="257" width="120" height="4" rx="2"/>
+        <rect x="240" y="273" width="80" height="3" rx="1.5"/>
+        <rect x="256" y="289" width="48" height="3" rx="1.5"/>
+      </g>
+    </svg>
+  </div>
+  <a class="cue" href="#intro">Keep scrolling. It gets late.</a>
+</header>
 
-<div style="display:flex; justify-content:center;">
-<img src="https://media.tenor.com/A5Et7O9VOAoAAAAM/sleeping-standing-napping.gif" width="300" height="300">
-</div>
+<main>
+  <section class="intro" id="intro">
+    <div class="wrap">
+      <p class="big" id="introBig"></p>
+      <p class="small">The sound was dream pop, bedroom pop and soft-focus indie: wobbly guitars, half-whispered vocals and a lot of love songs. Scroll down and the sky follows your listening clock, from sunset to the small hours.</p>
+    </div>
+  </section>
 
-<div style="display:flex; justify-content:center;">
-<button style="color:#A7AAE1; background-color:#F5D3C4; border:none; font-size:33px; font-style:italic; width:200px; height:100px; border-radius:10px;
- font-family: Times New Roman;" onclick="alert('Miss'); window.location.href='https://media.tenor.com/OhZzUTZEDQ8AAAAM/sans-dodge.gif'; ">KILL</button>
-</div>
+  <section class="artists" id="artists">
+    <div class="wrap">
+      <h2>Who you actually played</h2>
+      <p class="lede">Ranked by plays. Mac DeMarco leads the official artist channels, but 3rd Coast wins once you count every channel that uploaded their songs.</p>
+      <ol id="artistList"></ol>
+      <p class="tie" id="tie"></p>
+    </div>
+  </section>
 
-<div style="display:flex; justify-content:center;">
-<button style="color:#A7AAE1; background-color:#F5D3C4; border:none; font-size:33px; font-style:italic; width:200px; height:100px; border-radius:10px;
- font-family: Times New Roman;" onclick="alert('Get Ready'); window.location.href='https://jcw87.github.io/c2-sans-fight/'; ">ECCOUNTER</button>
-</div>
+  <section class="tracks" id="tracks">
+    <div class="wrap">
+      <h2>The ones you kept coming back to</h2>
+      <p class="lede" id="tracksLede"></p>
+      <ul id="trackList"></ul>
+    </div>
+  </section>
 
+  <section class="clock" id="clock-sec">
+    <div class="wrap">
+      <h2>Your listening clock</h2>
+      <p class="lede">Every play, placed by the hour it happened. Midnight sits at the top.</p>
+      <div class="clock-grid">
+        <svg id="clock" viewBox="0 0 500 440" role="img" aria-label="Radial chart of plays by hour of day"></svg>
+        <div class="clock-copy">
+          <p class="stat" id="nightPct"></p>
+          <p id="nightText"></p>
+          <p id="dayText"></p>
+          <div class="swatches" id="swatches"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calendar" id="calendar">
+    <div class="wrap">
+      <h2>September, day by day</h2>
+      <p class="lede">Brighter squares mean more plays. Most days were quiet, then a few turned into marathons.</p>
+      <div class="cal" id="cal" role="img" aria-label="Calendar heat map of plays per day in September 2026"></div>
+      <div class="binge">
+        <p class="stat" id="bingeStat"></p>
+        <p id="bingeText"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="love" id="love">
+    <div class="wrap">
+      <h2>The lovesick count</h2>
+      <p class="stat" id="loveStat"></p>
+      <p class="lede" id="loveText" style="margin-top:.8em"></p>
+      <ul class="chips" id="loveChips"></ul>
+    </div>
+  </section>
+
+  <section class="side" id="side">
+    <div class="wrap">
+      <h2>Side quests</h2>
+      <p class="lede">Between the love songs, you wandered off into a few other worlds.</p>
+      <div class="side-grid">
+        <div>
+          <h3>Game and anime corner</h3>
+          <p>Rhythm-game uploads, Persona 3 Reload and a Melty Blood theme.</p>
+          <ul><li>DJMAX ARCHIVE</li><li>Lotus Juice</li><li>RAITO</li><li>Mili</li><li>Not For Radio</li></ul>
+        </div>
+        <div>
+          <h3>Vocaloid corner</h3>
+          <p>Hatsune Miku and Kasane Teto songs.</p>
+          <ul><li>Daibakuhasin, メモリー (feat. 初音ミク)</li><li>しろいさい, 盛夏、8月の湿度</li><li>東京真中, ブレインロット</li></ul>
+        </div>
+        <div>
+          <h3>Rain, fireplaces and home</h3>
+          <p>Cozy loops for when the room needs to feel smaller, plus two Indonesian classics.</p>
+          <ul><li>Lofi Fireplace, rainy cabin loops</li><li>Sheila On 7, Sebuah Kisah Klasik</li><li>Sheila On 7, Kita</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built from your Google Takeout watch history, YouTube Music entries only, September 1 to 30, 2026. Every play counts, so repeats and autoplay are included.</p>
+    <p>Times are shown in UTC+7. If you live in another time zone, the clock and calendar would shift slightly.</p>
+  </div>
+</footer>
+
+<script>
+const DATA = {"total": 304, "activeDays": 17, "artistCount": 160, "artists": [{"name": "3rd Coast", "total": 28, "parts": [{"channel": "its own Topic channel", "n": 15}, {"channel": "DJMAX ARCHIVE", "n": 8}, {"channel": "Zcored", "n": 4}, {"channel": "darkness", "n": 1}]}, {"name": "Mac DeMarco", "total": 18}, {"name": "The Marías", "total": 17}, {"name": "TV Girl", "total": 12}, {"name": "Vacations", "total": 6}, {"name": "Strawberry Guy", "total": 5}, {"name": "Panchiko", "total": 5}], "tie": {"n": 4, "names": ["Laufey", "Faye Webster", "Luna Li", "Tokyo Tea Room", "Cigarettes After Sex", "Crumb", "Not For Radio"]}, "tracks": [{"id": "5tpQaCAq6Qc", "title": "Loving Machine", "artist": "TV Girl", "n": 6}, {"id": "ZUDBd-md0VE", "title": "Sienna", "artist": "The Marías", "n": 4}, {"id": "MlbwLp4NrHE", "title": "Jealousy", "artist": "3rd Coast", "n": 4}, {"id": "250CBlk0UpQ", "title": "Luv Flow", "artist": "3rd Coast", "n": 4}, {"id": "5wpxvEuUdnY", "title": "Let's Go Baby", "artist": "3rd Coast", "n": 4}, {"id": "B8uutGZk9CE", "title": "Can't Stop Loving You", "artist": "3rd Coast", "n": 4}, {"id": "KhQE49N-864", "title": "Love Is", "artist": "3rd Coast", "n": 4}, {"id": "hvYVZqbBq4w", "title": "No Other Heart", "artist": "Mac DeMarco", "n": 4}, {"id": "lsOM1lRs3r8", "title": "Nobody New", "artist": "The Marías", "n": 3}], "replays": 35, "hours": [29, 19, 15, 31, 0, 0, 21, 16, 2, 1, 5, 0, 6, 4, 15, 0, 7, 20, 22, 0, 9, 19, 29, 34], "nightPct": 52, "secondPeak": {"h": 3, "n": 31}, "morningQuiet": 8, "days": [0, 13, 6, 0, 0, 0, 1, 31, 0, 13, 0, 6, 18, 0, 2, 50, 26, 11, 0, 0, 5, 1, 1, 0, 0, 0, 0, 10, 43, 67], "binge": {"n": 110, "start": "9:43 PM on Sep 29", "end": "3:49 AM on Sep 30", "dur": "a stretch of just over 6 hours"}, "love": {"n": 46, "pct": 15, "titles": ["Loving Machine", "Luv Flow", "Let's Go Baby", "Can't Stop Loving You", "Love Is", "No Other Heart", "Lover Girl", "Heart To Heart", "Mr. \"Broken Heart\"", "My Love Mine All Mine", "we fell in love in october", "The Way You'd Love Her", "Lover Is a Day", "LOVE IS THE LAW", "Love Dummies", "A Heart Like Hers"]}};
+
+const $ = s => document.querySelector(s);
+const hourLabel = h => { const x=h%12===0?12:h%12; return x+(h<12?' AM':' PM'); };
+
+/* ---------- intro ---------- */
+$('#introBig').innerHTML =
+  `You pressed play <b>${DATA.total}</b> times, on <b>${DATA.activeDays}</b> different days, across <b>${DATA.artistCount}</b> artists.`;
+
+/* ---------- artists ---------- */
+(function(){
+  const list = $('#artistList');
+  const max = DATA.artists[0].total;
+  const colors = ['s1','s2','s3','s4'];
+  DATA.artists.forEach((a,i)=>{
+    const li = document.createElement('li');
+    let segs = '';
+    if(a.parts){
+      segs = a.parts.map((p,k)=>`<i class="${colors[k%4]}" style="width:${p.n/max*100}%"></i>`).join('');
+    } else {
+      segs = `<i class="s1" style="width:${a.total/max*100}%"></i>`;
+    }
+    let note = '';
+    if(a.parts){
+      note = `<div class="a-note"><b>Four channels, one band.</b><br><span class="legend">` +
+        a.parts.map((p,k)=>`<span><i style="background:var(--${['peach','orchid','lagoon','butter'][k%4]})"></i>${p.n} on ${p.channel}</span>`).join('') +
+        `</span></div>`;
+    }
+    li.innerHTML = `<div class="rank">${i+1}</div>
+      <div><div class="a-name"><span>${a.name}</span><span class="n">${a.total}</span></div>
+      <div class="bar" aria-hidden="true">${segs}</div></div>${note}`;
+    list.appendChild(li);
+  });
+  $('#tie').textContent = `Then a seven-way tie at ${DATA.tie.n} plays: ${DATA.tie.names.slice(0,-1).join(', ')} and ${DATA.tie.names.slice(-1)}.`;
+})();
+
+/* ---------- tracks ---------- */
+(function(){
+  const top = DATA.tracks;
+  const fourClub = top.filter(t=>t.artist==='3rd Coast' && t.n===4).length;
+  $('#tracksLede').textContent =
+    `${DATA.replays} of your plays were repeats. TV Girl's "Loving Machine" ran the month with ${top[0].n} listens, and ${fourClub} different 3rd Coast songs tied at four each, the sign of a playlist on loop.`;
+  const ul = $('#trackList');
+  top.forEach((t,i)=>{
+    const li = document.createElement('li');
+    const discs = Array.from({length:t.n},()=>`<span class="disc${i===0?' hot':''}"></span>`).join('');
+    li.innerHTML = `<a class="t-title" href="https://music.youtube.com/watch?v=${t.id}" target="_blank" rel="noopener">${t.title}</a>
+      <span class="t-artist">${t.artist}</span>
+      <span class="discs" role="img" aria-label="${t.n} plays">${discs}</span>`;
+    ul.appendChild(li);
+  });
+})();
+
+/* ---------- clock ---------- */
+(function(){
+  const svg = $('#clock');
+  const NS='http://www.w3.org/2000/svg';
+  const cx=250, cy=220, r0=70, rmax=100;
+  const hours = DATA.hours;
+  const max = Math.max(...hours);
+  const P=(r,deg)=>{const a=deg*Math.PI/180;return [cx+r*Math.sin(a), cy-r*Math.cos(a)]};
+  const color = h => (h>=22||h<=3) ? '#f4879f' : (h<=7 ? '#b98ae0' : (h<=17 ? '#5fc9c4' : '#ffb98a'));
+  // guide ring
+  const ring = document.createElementNS(NS,'circle');
+  ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r',r0-6);
+  ring.setAttribute('fill','none');ring.setAttribute('stroke','rgba(255,241,230,.22)');ring.setAttribute('stroke-dasharray','3 5');
+  svg.appendChild(ring);
+  hours.forEach((c,h)=>{
+    const len = c===0 ? 3 : 6 + (c/max)*rmax;
+    const a0 = h*15+2, a1 = h*15+13;
+    const [x1,y1]=P(r0,a0), [x2,y2]=P(r0+len,a0), [x3,y3]=P(r0+len,a1), [x4,y4]=P(r0,a1);
+    const path = document.createElementNS(NS,'path');
+    path.setAttribute('d',`M${x1} ${y1} L${x2} ${y2} A${r0+len} ${r0+len} 0 0 1 ${x3} ${y3} L${x4} ${y4} A${r0} ${r0} 0 0 0 ${x1} ${y1}Z`);
+    path.setAttribute('fill',color(h));
+    path.setAttribute('opacity', c===0?0.25:1);
+    const t = document.createElementNS(NS,'title'); t.textContent = `${hourLabel(h)}: ${c} plays`;
+    path.appendChild(t);
+    svg.appendChild(path);
+  });
+  [[0,'12 AM'],[6,'6 AM'],[12,'12 PM'],[18,'6 PM']].forEach(([h,l])=>{
+    const [x,y]=P(200,h*15);
+    const tx=document.createElementNS(NS,'text');
+    tx.setAttribute('x',x);tx.setAttribute('y',y+5);tx.setAttribute('text-anchor','middle');tx.textContent=l;
+    svg.appendChild(tx);
+  });
+  const peak = hours.indexOf(max);
+  const m1=document.createElementNS(NS,'text');m1.setAttribute('class','mid');m1.setAttribute('x',cx);m1.setAttribute('y',cy+6);m1.setAttribute('text-anchor','middle');m1.textContent=hourLabel(peak);
+  const m2=document.createElementNS(NS,'text');m2.setAttribute('class','midsub');m2.setAttribute('x',cx);m2.setAttribute('y',cy+28);m2.setAttribute('text-anchor','middle');m2.textContent='busiest hour';
+  svg.appendChild(m1);svg.appendChild(m2);
+
+  $('#nightPct').textContent = DATA.nightPct + '%';
+  $('#nightText').textContent = `of your plays happened between 10 PM and 4 AM. Your busiest hour was ${hourLabel(peak)} with ${max} plays, and a second wave hit at ${hourLabel(DATA.secondPeak.h)} with ${DATA.secondPeak.n}.`;
+  $('#dayText').textContent = `Late mornings barely exist for you: just ${DATA.morningQuiet} plays between 8 and 11 AM.`;
+  $('#swatches').innerHTML = [
+    ['#f4879f','Night, 10 PM to 4 AM'],['#b98ae0','Early morning, 4 to 8 AM'],
+    ['#5fc9c4','Daytime, 8 AM to 6 PM'],['#ffb98a','Evening, 6 to 10 PM']
+  ].map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('');
+})();
+
+/* ---------- calendar ---------- */
+(function(){
+  const cal = $('#cal');
+  ['M','T','W','T','F','S','S'].forEach(d=>{const e=document.createElement('div');e.className='dow';e.textContent=d;cal.appendChild(e)});
+  const first = new Date(2026,8,1).getDay();
+  const offset = (first+6)%7;
+  for(let i=0;i<offset;i++){const e=document.createElement('div');e.className='day empty';cal.appendChild(e)}
+  const max = Math.max(...DATA.days);
+  DATA.days.forEach((c,i)=>{
+    const e=document.createElement('div');
+    const ratio = c/max;
+    e.className='day'+(ratio>0.12?' bright':'')+(c===max?' peak':'');
+    e.style.background = c===0 ? 'rgba(255,255,255,.06)' : `rgba(255,185,138,${(0.2+0.8*Math.sqrt(ratio)).toFixed(2)})`;
+    e.title = `Sep ${i+1}: ${c} plays`;
+    e.innerHTML = `<span>${i+1}</span><span class="c">${c?c:''}</span>`;
+    cal.appendChild(e);
+  });
+  const b = DATA.binge;
+  $('#bingeStat').textContent = `${b.n} songs in one night`;
+  $('#bingeText').textContent = `Your longest session started at ${b.start} and ran until ${b.end}, ${b.dur}. September 30 alone had ${DATA.days[29]} plays, the most of any day.`;
+})();
+
+/* ---------- love ---------- */
+(function(){
+  $('#loveStat').textContent = DATA.love.n;
+  $('#loveText').textContent = `${DATA.love.pct}% of the songs you played had love, luv, lover, heart or baby in the title. A few of them:`;
+  const ul=$('#loveChips');
+  DATA.love.titles.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+})();
+
+/* ---------- stars + scroll-driven sky ---------- */
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stars = $('#stars');
+  const NS='http://www.w3.org/2000/svg';
+  let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const W=Math.max(innerWidth,320), H=Math.max(innerHeight,480);
+  stars.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  for(let i=0;i<120;i++){
+    const c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',(rnd()*W).toFixed(1));c.setAttribute('cy',(rnd()*H).toFixed(1));
+    c.setAttribute('r',(0.5+rnd()*1.3).toFixed(2));
+    c.setAttribute('fill','#fff1e6');c.setAttribute('opacity',(0.35+rnd()*0.6).toFixed(2));
+    stars.appendChild(c);
+  }
+  const top=[0x4b,0x2f,0x7a], bottom=[0x12,0x0a,0x22];
+  const sink=$('#sunSink');
+  const hero=document.querySelector('.hero');
+  function update(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const t = max>0 ? Math.min(1,Math.max(0,scrollY/max)) : 0;
+    const col = top.map((v,i)=>Math.round(v+(bottom[i]-v)*t));
+    document.body.style.background = `rgb(${col.join(',')})`;
+    stars.style.opacity = Math.max(0,(t-0.08)*1.15).toFixed(2);
+    if(!reduce){
+      const hp = Math.min(1, scrollY/hero.offsetHeight);
+      sink.setAttribute('transform',`translate(0 ${(hp*130).toFixed(1)})`);
+    }
+  }
+  addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',update);
+  update();
+})();
+</script>
 </body>
 </html>
