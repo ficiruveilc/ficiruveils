@@ -33,7 +33,6 @@
     transition: background-color 0.65s var(--ease);
   }
 
-  /* Subtle Risograph Paper Grain */
   .grain {
     position: fixed;
     inset: 0;
@@ -52,7 +51,6 @@
     justify-content: center;
   }
 
-  /* Desktop Exhibition Margin Notes */
   .margin-col {
     display: none;
   }
@@ -65,7 +63,7 @@
       position: fixed;
       top: 30px;
       bottom: 30px;
-      width: 220px;
+      width: 225px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       line-height: 1.55;
@@ -80,7 +78,6 @@
     .margin-col.right { right: 34px; text-align: right; align-items: flex-end; }
   }
 
-  /* Main Story Frame */
   .frame {
     position: relative;
     width: 100%;
@@ -145,10 +142,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
@@ -170,7 +167,7 @@
   .hud-actions {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
   }
 
   .pill-btn {
@@ -179,15 +176,15 @@
     color: inherit;
     border: 1.5px solid currentColor;
     border-radius: 99px;
-    padding: 3px 8px;
+    padding: 3px 7px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    transition: transform 0.14s ease, background 0.18s ease;
+    transition: transform 0.14s ease;
   }
 
   .pill-btn:hover { transform: translateY(-1px); }
@@ -215,7 +212,7 @@
     to { height: 9px; }
   }
 
-  /* Music Control Drawer */
+  /* Music Drawer */
   .music-drawer {
     position: absolute;
     top: 56px;
@@ -240,7 +237,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
   .drawer-btn {
@@ -248,10 +246,10 @@
     border: 1px solid rgba(255,255,255,0.28);
     background: rgba(255,255,255,0.08);
     color: #F6F1E7;
-    padding: 6px 10px;
+    padding: 6px 9px;
     border-radius: 8px;
     font-family: inherit;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     cursor: pointer;
     text-transform: uppercase;
@@ -270,7 +268,7 @@
     opacity: 0.85;
   }
 
-  /* Narrow Edge Tap Zones */
+  /* Edge Tap Navigation */
   .edge-tap {
     position: absolute;
     top: 66px;
@@ -282,7 +280,7 @@
   .edge-prev { left: 0; }
   .edge-next { right: 0; }
 
-  /* Slides Container */
+  /* Slides */
   .slides {
     position: relative;
     flex: 1;
@@ -322,7 +320,6 @@
     transform: translateY(0);
   }
 
-  /* Shared Typography */
   .kicker {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
@@ -356,9 +353,7 @@
     margin-top: 8px;
   }
 
-  /* =======================================
-     SLIDE 0: COVER + LOVE.MP3 START GATE
-     ======================================= */
+  /* SLIDE 0: COVER */
   .ring-bg {
     position: absolute;
     width: 350px;
@@ -397,7 +392,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 16px;
     position: relative;
     z-index: 30;
   }
@@ -410,9 +405,9 @@
     padding: 13px 16px;
     border-radius: 12px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     cursor: pointer;
     text-transform: uppercase;
     transition: transform 0.14s ease, box-shadow 0.14s ease;
@@ -420,21 +415,37 @@
   .start-primary:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #161315; }
   .start-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #161315; }
 
+  .cover-dual-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
   .start-secondary {
-    background: transparent;
+    background: rgba(255,255,255,0.55);
     color: #161315;
-    border: 1.5px dashed #161315;
-    padding: 9px 12px;
+    border: 1.5px solid #161315;
+    padding: 9px 8px;
     border-radius: 10px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     cursor: pointer;
     text-transform: uppercase;
   }
 
+  .data-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(22, 19, 21, 0.07);
+    text-align: center;
+    margin-top: 2px;
+  }
+
   .marquee {
-    margin: 18px -22px 0;
+    margin: 16px -22px 0;
     background: #161315;
     color: #F6F1E7;
     padding: 7px 0;
@@ -450,9 +461,7 @@
   }
   @keyframes mq { to { transform: translateX(-50%); } }
 
-  /* =======================================
-     SLIDE 1: ORIGIN + STICKER RAID TOY
-     ======================================= */
+  /* SLIDE 1: ORIGIN */
   .slip-list {
     display: flex;
     flex-direction: column;
@@ -522,9 +531,7 @@
     100% { transform: translateY(-90px) scale(0.95) rotate(var(--r)); opacity: 0; }
   }
 
-  /* =======================================
-     SLIDE 2: INTERACTIVE DAILY STATS
-     ======================================= */
+  /* SLIDE 2: MONTHLY / ALL-TIME STATS */
   .kpi-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -537,7 +544,7 @@
     border-radius: 10px;
     padding: 9px 8px;
   }
-  .kpi-val { font-size: 21px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .kpi-val { font-size: 20px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
   .kpi-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; text-transform: uppercase; margin-top: 4px; opacity: 0.78; }
 
   .chart-panel {
@@ -554,14 +561,14 @@
     justify-content: space-between;
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
-    opacity: 0.72;
+    opacity: 0.76;
     margin-bottom: 10px;
   }
   .day-bars {
     display: flex;
     align-items: flex-end;
     gap: 5px;
-    height: 92px;
+    height: 94px;
     padding-bottom: 6px;
     border-bottom: 1px solid rgba(255,255,255,0.16);
   }
@@ -584,23 +591,21 @@
   }
   .slide.active .day-bar { height: var(--h); }
   .day-col.selected .day-bar { background: #FF4D79; }
-  .day-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8px; opacity: 0.65; }
+  .day-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8px; opacity: 0.65; text-transform: uppercase; }
   .day-col.selected .day-lbl { color: #FF4D79; opacity: 1; font-weight: 700; }
 
   .day-detail {
     margin-top: 10px;
     font-size: 12px;
     line-height: 1.4;
-    min-height: 48px;
+    min-height: 50px;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
   .day-detail strong { color: #D8F352; font-family: 'JetBrains Mono', monospace; font-size: 10px; margin-bottom: 2px; }
 
-  /* =======================================
-     SLIDE 3: MINI-GAME — WHO SAID IT?
-     ======================================= */
+  /* SLIDE 3: MINI-GAME */
   .quiz-card {
     margin-top: 14px;
     background: #FFFBF5;
@@ -624,9 +629,9 @@
   .quiz-quote {
     font-family: 'Instrument Serif', serif;
     font-style: italic;
-    font-size: 26px;
-    line-height: 1.12;
-    min-height: 82px;
+    font-size: 25px;
+    line-height: 1.14;
+    min-height: 86px;
     display: flex;
     align-items: center;
   }
@@ -655,15 +660,13 @@
 
   .quiz-feedback {
     margin-top: 11px;
-    font-size: 12px;
+    font-size: 11.5px;
     line-height: 1.4;
     min-height: 36px;
     font-family: 'JetBrains Mono', monospace;
   }
 
-  /* =======================================
-     SLIDE 4: LOVE LEXICON + KISS CANNON
-     ======================================= */
+  /* SLIDE 4: LOVE LEXICON */
   .lex-grid {
     display: flex;
     flex-wrap: wrap;
@@ -715,11 +718,8 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .kiss-btn:active { transform: scale(0.94); }
 
-  /* =======================================
-     SLIDE 5: TIMEZONES + ALARM WALL
-     ======================================= */
+  /* SLIDE 5: TIMEZONES */
   .clocks {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -779,9 +779,7 @@
   .toggle.off { background: rgba(255,255,255,0.2); }
   .toggle.off::after { left: 2.5px; background: #FFF5E8; }
 
-  /* =======================================
-     SLIDE 6: CHAOS & TRANSLATION ARCHIVE
-     ======================================= */
+  /* SLIDE 6: CHAOS & TRANSLATION */
   .lore-cards {
     display: flex;
     flex-direction: column;
@@ -805,9 +803,7 @@
   }
   .lore-body { font-size: 12.5px; line-height: 1.38; }
 
-  /* =======================================
-     SLIDE 7: VINYL + FLIPPABLE QUOTE DECK
-     ======================================= */
+  /* SLIDE 7: VINYL + QUOTE DECK */
   .vinyl-wrap {
     display: flex;
     align-items: center;
@@ -854,9 +850,7 @@
     color: #FFB899;
   }
 
-  /* =======================================
-     SLIDE 8: INTERACTIVE JUNE 7 WAVE
-     ======================================= */
+  /* SLIDE 8: JUNE 7 WAVE */
   .wave-stage {
     position: relative;
     width: 100%;
@@ -884,9 +878,7 @@
     pointer-events: none;
   }
 
-  /* =======================================
-     SLIDE 9: PET FAMILY + FOX EGG GACHA
-     ======================================= */
+  /* SLIDE 9: PET FAMILY */
   .swiss-card {
     border: 2px solid #1C1624;
     border-radius: 14px;
@@ -959,9 +951,7 @@
     white-space: nowrap;
   }
 
-  /* =======================================
-     SLIDE 10: SOUNDTRACK + SHARED UNIVERSE
-     ======================================= */
+  /* SLIDE 10: SOUNDTRACK & SHARED LINKS */
   .mix-list {
     margin-top: 10px;
     border-top: 2px solid #102033;
@@ -992,9 +982,7 @@
   }
   .yt-link:hover { background: #102033; color: #DCEEFB; }
 
-  /* =======================================
-     SLIDE 11: COLLECTIBLE POSTER & EXPORT
-     ======================================= */
+  /* SLIDE 11: KEEPSAKE POSTER */
   .poster {
     border: 2px solid #161315;
     border-radius: 16px;
@@ -1110,11 +1098,12 @@
 <div class="grain"></div>
 <audio id="bgMusic" src="./love.mp3" preload="auto" loop></audio>
 <input type="file" id="mp3Picker" accept="audio/*" hidden>
+<input type="file" id="chatPicker" accept=".txt,text/plain" hidden>
 
 <div class="stage">
   <aside class="margin-col left">
-    <div>ARCHIVE NO. 0519-0609<br>CHRISHY × ANGEL EDDA<br>22 DAYS / 17 ACTIVE</div>
-    <div>SOUNDTRACK LINKED<br>./LOVE.MP3 (MAIN BRANCH)<br>+ AUTO LO-FI FALLBACK</div>
+    <div id="deskSpan">ARCHIVE NO. 2026<br>CHRISHY × ANGEL EDDA<br>ALL MONTHS EDITION</div>
+    <div>AUTO-LOADS ./CHAT.TXT<br>&amp; ./LOVE.MP3 ON GITHUB<br>+ LOCAL .TXT UPLOAD</div>
   </aside>
 
   <aside class="margin-col right">
@@ -1132,6 +1121,7 @@
           <span>CHRISHY × EDDA</span>
         </div>
         <div class="hud-actions">
+          <button class="pill-btn" id="hudLoadChat" type="button" title="Load full WhatsApp .txt export">+ CHAT.TXT</button>
           <button class="pill-btn" id="musicToggle" type="button">
             <span class="music-bars" id="musicBars"><i></i><i></i><i></i></span>
             <span id="musicLabel">LOVE.MP3</span>
@@ -1141,14 +1131,14 @@
       </div>
     </header>
 
-    <!-- Music Control Drawer -->
+    <!-- Music Drawer -->
     <div class="music-drawer" id="musicDrawer">
       <div class="drawer-row">
         <span style="color:#FFE566; font-weight:700;">♫ SOUNDTRACK PLAYER</span>
         <button class="drawer-btn" id="closeDrawer" type="button">CLOSE</button>
       </div>
       <div style="opacity:0.85; font-size:10px;" id="nowPlayingText">Ready: love.mp3 (main branch)</div>
-      <div class="scrub-wrap" id="scrubWrap">
+      <div class="scrub-wrap">
         <span id="timeCur">0:00</span>
         <input type="range" id="seekSlider" min="0" max="100" step="0.5" value="0" style="flex:1; accent-color:#FFE566;">
         <span id="timeDur">--:--</span>
@@ -1157,7 +1147,7 @@
         <button class="drawer-btn active" id="playPauseMusic" type="button">PLAY / PAUSE</button>
         <button class="drawer-btn" id="useGithubMp3Btn" type="button">LOVE.MP3</button>
         <button class="drawer-btn" id="useSynthBtn" type="button">LO-FI SYNTH</button>
-        <button class="drawer-btn" id="pickMp3Btn" type="button">OTHER FILE</button>
+        <button class="drawer-btn" id="pickMp3Btn" type="button">OTHER MP3</button>
       </div>
       <div class="drawer-row">
         <span style="font-size:9.5px; opacity:0.7;">VOL</span>
@@ -1176,32 +1166,38 @@
       <article class="slide active" data-theme="cover">
         <div class="ring-bg"></div>
         <div class="reveal" style="--d:0">
-          <span class="stamp">ISSUE 01 • MAY 19 – JUNE 9, 2026</span>
+          <span class="stamp" id="coverSpanBadge">ISSUE 01 • MAY 19 – DEC 2026</span>
         </div>
         <h1 class="h-xl reveal" style="--d:1">
           OUR LOVE
           <span class="serif" style="display:block; font-style:italic; font-size:62px; color:#D62849; line-height:0.84; margin:3px 0;">Wrapped</span>
           IN PIXELS.
         </h1>
-        <p class="sub reveal" style="--d:2">
-          17 active days of 5 AM school mornings, Berlin midnight walks, 500-line love waves, virtual pets, and beating a 5-hour time difference.
+        <p class="sub reveal" style="--d:2" id="coverLead">
+          Every month from our first May 19 "Haiiii" through late-night sleep calls, 500-line love waves, virtual pets, and beating a 5-hour time difference.
         </p>
 
         <div class="cover-cta-stack reveal" style="--d:3">
           <button class="start-primary" id="startWithMusic" type="button">♫ PLAY LOVE.MP3 &amp; START WRAPPED →</button>
-          <button class="start-secondary" id="startSilent" type="button">START WITHOUT SOUND →</button>
+          <div class="cover-dual-row">
+            <button class="start-secondary" id="coverLoadChat" type="button">📂 LOAD FULL .TXT</button>
+            <button class="start-secondary" id="startSilent" type="button">START SILENT →</button>
+          </div>
+          <div class="data-pill" id="dataStatus">
+            Checking ./chat.txt • Or tap "Load Full .TXT" to parse all months!
+          </div>
         </div>
 
         <div class="marquee reveal" style="--d:4">
           <div class="marquee-track">
-            &nbsp;✦ CHRISHY &amp; 𝑀𝓎 𝒜𝓃𝑔𝑒𝓁 𝐸𝒹𝒹𝒶 ✦ BUTTERFLIES EVERY DAY ✦ HERA • EEVEE • BOBBY • DUCKIE ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡ &nbsp;✦ CHRISHY &amp; 𝑀𝓎 𝒜𝓃𝑔𝑒𝓁 𝐸𝒹𝒹𝒶 ✦ BUTTERFLIES EVERY DAY ✦ HERA • EEVEE • BOBBY • DUCKIE ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡
+            &nbsp;✦ CHRISHY &amp; 𝑀𝓎 𝒜𝓃𝑔𝑒𝓁 𝐸𝒹𝒹𝒶 ✦ ALL MONTHS EDITION ✦ BUTTERFLIES EVERY DAY ✦ HERA • EEVEE • BOBBY • DUCKIE ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡ &nbsp;✦ CHRISHY &amp; 𝑀𝓎 𝒜𝓃𝑔𝑒𝓁 𝐸𝒹𝒹𝒶 ✦ ALL MONTHS EDITION ✦ BUTTERFLIES EVERY DAY ✦ HERA • EEVEE • BOBBY • DUCKIE ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡
           </div>
         </div>
       </article>
 
       <!-- SLIDE 1: ORIGIN + STICKER RAID -->
       <article class="slide" data-theme="origin">
-        <div class="kicker reveal" style="--d:0">01 / MAY 19, 2026 — THE SPEEDRUN</div>
+        <div class="kicker reveal" style="--d:0" id="originKicker">01 / MAY 19, 2026 — WHERE IT BEGAN</div>
         <h2 class="h-lg reveal" style="--d:1">
           Claimed each other in <span class="serif" style="font-style:italic; font-size:40px; color:#FFE566;">60 seconds.</span>
         </h2>
@@ -1233,56 +1229,43 @@
         </button>
       </article>
 
-      <!-- SLIDE 2: DEEP INTERACTIVE STATS -->
+      <!-- SLIDE 2: ALL-MONTH INTERACTIVE CHART -->
       <article class="slide" data-theme="pulse">
-        <div class="kicker reveal" style="--d:0">02 / BY THE NUMBERS (TAP ANY BAR)</div>
-        <h2 class="h-lg reveal" style="--d:1">17 days of nonstop lore.</h2>
+        <div class="kicker reveal" style="--d:0">02 / ALL MONTHS BY THE NUMBERS</div>
+        <h2 class="h-lg reveal" style="--d:1" id="statsHeadline">Every month together.</h2>
 
         <div class="kpi-row reveal" style="--d:2">
           <div class="kpi-box">
-            <div class="kpi-val" id="numMsgs">1,900+</div>
+            <div class="kpi-val" id="kpiTotal">1,900+</div>
             <div class="kpi-lbl">Total Texts</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-val">51 / 49</div>
+            <div class="kpi-val" id="kpiSplit">51 / 49</div>
             <div class="kpi-lbl">Chrishy / Edda</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-val">280+</div>
-            <div class="kpi-lbl">Media &amp; VMs</div>
+            <div class="kpi-val" id="kpiStreak">22d</div>
+            <div class="kpi-lbl" id="kpiStreakLbl">Active Span</div>
           </div>
         </div>
 
         <div class="chart-panel reveal" style="--d:3">
           <div class="chart-top">
-            <span>TAP A DATE TO INSPECT THE LORE</span>
-            <span style="color:#FF4D79;">PEAK: JUNE 4</span>
+            <span id="chartPrompt">TAP ANY BAR TO INSPECT</span>
+            <span style="color:#FF4D79;" id="peakBadge">PEAK: JUNE</span>
           </div>
-          <div class="day-bars" id="dayBars">
-            <div class="day-col" data-day="0"><div class="day-bar" style="--h:42%;"></div><span class="day-lbl">5/19</span></div>
-            <div class="day-col" data-day="1"><div class="day-bar" style="--h:60%;"></div><span class="day-lbl">5/26</span></div>
-            <div class="day-col" data-day="2"><div class="day-bar" style="--h:48%;"></div><span class="day-lbl">5/31</span></div>
-            <div class="day-col" data-day="3"><div class="day-bar" style="--h:76%;"></div><span class="day-lbl">6/01</span></div>
-            <div class="day-col" data-day="4"><div class="day-bar" style="--h:72%;"></div><span class="day-lbl">6/03</span></div>
-            <div class="day-col selected" data-day="5"><div class="day-bar" style="--h:100%;"></div><span class="day-lbl">6/04</span></div>
-            <div class="day-col" data-day="6"><div class="day-bar" style="--h:68%;"></div><span class="day-lbl">6/05</span></div>
-            <div class="day-col" data-day="7"><div class="day-bar" style="--h:56%;"></div><span class="day-lbl">6/07</span></div>
-            <div class="day-col" data-day="8"><div class="day-bar" style="--h:66%;"></div><span class="day-lbl">6/09</span></div>
-          </div>
-          <div class="day-detail" id="dayDetail">
-            <strong>JUNE 4, 2026 • PEAK CHAOS &amp; LOVE</strong>
-            <span>Pink hair reveal, English exam (only 3 wrong!), Morimens Saya pull, Miku MV added to playlist &amp; 10th-grade library book duty.</span>
-          </div>
+          <div class="day-bars" id="dayBars"></div>
+          <div class="day-detail" id="dayDetail"></div>
         </div>
 
-        <p class="sub reveal" style="--d:4" style="font-size:12px;">
-          Bonus stat: Chrishy set a <strong>custom WhatsApp ringtone</strong> matching Insta, and Edda saved him as <strong>"husband"</strong>.
+        <p class="sub reveal" style="--d:4" style="font-size:11.5px;" id="statsFooter">
+          Load your full WhatsApp <strong>.txt</strong> export to expand all months from May to December!
         </p>
       </article>
 
       <!-- SLIDE 3: MINI-GAME — WHO SAID IT? -->
       <article class="slide" data-theme="quiz">
-        <div class="kicker reveal" style="--d:0">03 / MINI-GAME — TEST YOUR MEMORY</div>
+        <div class="kicker reveal" style="--d:0">03 / MINI-GAME — ALL-TIME QUOTES</div>
         <h2 class="h-lg reveal" style="--d:1">Who actually said it?</h2>
 
         <div class="quiz-card reveal" style="--d:2">
@@ -1301,28 +1284,26 @@
 
       <!-- SLIDE 4: LOVE LEXICON + KISS CANNON -->
       <article class="slide" data-theme="lexicon">
-        <div class="kicker reveal" style="--d:0">04 / OUR VOCABULARY</div>
+        <div class="kicker reveal" style="--d:0">04 / OUR ALL-TIME VOCABULARY</div>
         <h2 class="h-lg reveal" style="--d:1">Affection on <span class="serif" style="font-style:italic; font-size:40px; color:#FF8FB1;">repeat.</span></h2>
         <p class="sub reveal" style="--d:2">
-          Your top nicknames, signature laughs, and reassurance staples from the entire export:
+          Live word &amp; nickname frequencies counted across your chat history:
         </p>
 
-        <div class="lex-grid reveal" style="--d:3">
+        <div class="lex-grid reveal" style="--d:3" id="lexGrid">
           <span class="lex-chip">baby / babyy <b>260+</b></span>
           <span class="lex-chip">I love you / ilysm <b>125+</b></span>
           <span class="lex-chip">mwah / mwahmwah <b>82+</b></span>
           <span class="lex-chip">hwhwhwh <b>45+</b></span>
           <span class="lex-chip">missed you <b>38+</b></span>
           <span class="lex-chip">cuddle <b>30+</b></span>
-          <span class="lex-chip">cutie patootie <b>VIP</b></span>
           <span class="lex-chip">husband / wife <b>20+</b></span>
           <span class="lex-chip">good kitty / puppy <b>26+</b></span>
-          <span class="lex-chip">wholeheartedly <b>♥</b></span>
         </div>
 
         <div class="kiss-widget reveal" style="--d:4">
           <div>
-            <div style="font-family:'JetBrains Mono'; font-size:10px; color:#FF8FB1; font-weight:700;">JUN 3 VIRTUAL DELIVERY</div>
+            <div style="font-family:'JetBrains Mono'; font-size:10px; color:#FF8FB1; font-weight:700;">VIRTUAL KISS DELIVERY</div>
             <div style="font-size:12.5px; margin-top:2px;" id="kissStatus">"I'm sending kisses!!" → Tap to deliver!</div>
           </div>
           <button class="kiss-btn" id="kissBtn" type="button">MWAH (<span id="kissNum">0</span>)</button>
@@ -1344,8 +1325,8 @@
               <line x1="50" y1="50" x2="54" y2="20" stroke="#FFC68A" stroke-width="2.5" stroke-linecap="round"/>
               <circle cx="50" cy="50" r="4" fill="#FFC68A"/>
             </svg>
-            <div class="clock-t">05:05</div>
-            <div class="clock-s">Chrishy • 6:10 School<br>6:30 Field Ceremony</div>
+            <div class="clock-t" id="peakHourLeft">05:05</div>
+            <div class="clock-s">Chrishy • Early Mornings<br>&amp; Late-Night Goodnights</div>
           </div>
 
           <div style="font-family:'JetBrains Mono'; font-size:11px; color:#FFC68A; text-align:center;">
@@ -1359,14 +1340,14 @@
               <line x1="50" y1="50" x2="56" y2="18" stroke="#9EA8FF" stroke-width="2.5" stroke-linecap="round"/>
               <circle cx="50" cy="50" r="4" fill="#9EA8FF"/>
             </svg>
-            <div class="clock-t" style="color:#9EA8FF;">00:05</div>
+            <div class="clock-t" style="color:#9EA8FF;" id="peakHourRight">00:05</div>
             <div class="clock-s">Edda • Berlin Walks<br>23k+ Steps &amp; Night Air</div>
           </div>
         </div>
 
         <div class="alarm-wall reveal" style="--d:3">
           <div style="font-family:'JetBrains Mono'; font-size:9px; color:#FFC68A; margin-bottom:6px; display:flex; justify-content:space-between;">
-            <span>EDDA'S JUNE 9 ALARM WALL (TAP TO TOGGLE)</span>
+            <span>EDDA'S EVERY-MINUTE ALARM WALL (TAP TO TOGGLE)</span>
             <span id="alarmCount">4 ON</span>
           </div>
           <div class="alarm-row"><span>07:00 <small style="opacity:0.6;">wake up for husband</small></span><div class="toggle" data-alarm></div></div>
@@ -1391,12 +1372,12 @@
             <div class="lore-body"><strong>"Good bot"</strong> → Boy. <strong>"Jess"</strong> → JEEZ. <strong>"Wat"</strong> → Eat. <strong>"cyddles"</strong> → Cuddles. Plus Chrishy Googling the phrase <em>"on purpose"</em> mid-sentence.</div>
           </div>
           <div class="lore-item reveal" style="--d:4">
-            <div class="lore-tag">SUNDAY IN GERMANY TRAGEDY (JUN 7)</div>
+            <div class="lore-tag">SUNDAY IN GERMANY TRAGEDY</div>
             <div class="lore-body">Craving strawberry milk after finishing the last pack, only to realize: <em>"FUCK Its sunday I can't buy any today."</em></div>
           </div>
           <div class="lore-item reveal" style="--d:5">
-            <div class="lore-tag">CHRISHY'S FLU RECORD (JUN 1)</div>
-            <div class="lore-body">Survived <strong>60+ tissues</strong> and <strong>40–50 sneezes</strong> while still texting updates and making mushroom dinner.</div>
+            <div class="lore-tag">CHRISHY'S FLU RECORD</div>
+            <div class="lore-body">Survived <strong>60+ tissues</strong> and <strong>40–50 sneezes</strong> while still texting updates and cooking mushroom dinner.</div>
           </div>
         </div>
       </article>
@@ -1409,7 +1390,7 @@
         <div class="vinyl-wrap reveal" style="--d:2">
           <div class="vinyl"></div>
           <div style="font-size:12.5px; line-height:1.45;">
-            <strong>The 3-Minute Rule (Jun 5):</strong><br>
+            <strong>The 3-Minute Rule:</strong><br>
             Friend sends a 16-minute voice note → Edda: <em>"I don't listen to voice messages over 3 minutes unless it's yours."</em>
           </div>
         </div>
@@ -1423,7 +1404,7 @@
         </div>
 
         <p class="sub reveal" style="--d:4" style="font-size:12px;">
-          Plus staying on Instagram call straight through morning prep until <strong>08:00 AM</strong> just to stay close a little longer.
+          Plus staying on Instagram sleep calls straight through morning prep just to stay close a little longer.
         </p>
       </article>
 
@@ -1453,7 +1434,7 @@
 
         <div class="swiss-card reveal" style="--d:2">
           <div class="sw-top">
-            <div class="sw-k">POOMANG LOVE TEST • EXACT SAME RESULT (JUN 5)</div>
+            <div class="sw-k">POOMANG LOVE TEST • EXACT SAME RESULT</div>
             <div class="sw-v" style="font-size:17px; color:#C91D48;">The Butterflies-Every-Day Lover 🦋</div>
           </div>
           <div class="sw-row">
@@ -1502,7 +1483,7 @@
             <span class="mix-n">01</span>
             <div>
               <div class="mix-t">Chrishy's Hatsune Miku MV</div>
-              <div class="mix-s">Jun 4 • "I'll add it to my playlist actually"</div>
+              <div class="mix-s">"I'll add it to my playlist actually"</div>
             </div>
             <a class="yt-link" href="https://youtu.be/2BwBBh5A7eY" target="_blank" rel="noopener">OPEN ↗</a>
           </div>
@@ -1510,7 +1491,7 @@
             <span class="mix-n">02</span>
             <div>
               <div class="mix-t">Edda's 12-Year-Old Hidden Gem</div>
-              <div class="mix-s">Jun 4 • "terrifying, but instrument &amp; vocal is so good"</div>
+              <div class="mix-s">"terrifying, but instrument &amp; vocal is so good"</div>
             </div>
             <a class="yt-link" href="https://youtu.be/XdSQ2VR6O44" target="_blank" rel="noopener">OPEN ↗</a>
           </div>
@@ -1518,7 +1499,7 @@
             <span class="mix-n">03</span>
             <div>
               <div class="mix-t">Edda's May 26 Track Share</div>
-              <div class="mix-s">May 26 • Mid-call music swap</div>
+              <div class="mix-s">Mid-call music swap</div>
             </div>
             <a class="yt-link" href="https://youtu.be/b2NTglk9tvI" target="_blank" rel="noopener">OPEN ↗</a>
           </div>
@@ -1526,7 +1507,7 @@
             <span class="mix-n">04</span>
             <div>
               <div class="mix-t">PJSK, Sonolus &amp; Morimens</div>
-              <div class="mix-s">Clearing Jinsei, playing Propose, Saya pull &amp; PJSK figurines</div>
+              <div class="mix-s">Clearing Jinsei, playing Propose, Saya pull &amp; figurines</div>
             </div>
             <span style="font-family:'JetBrains Mono'; font-size:9px; font-weight:700;">GAMES</span>
           </div>
@@ -1534,7 +1515,7 @@
             <span class="mix-n">05</span>
             <div>
               <div class="mix-t">Future Bucket List</div>
-              <div class="mix-s">Learning teleportation, old museum dates, wedding &amp; IRL cuddles</div>
+              <div class="mix-s">Teleportation, old museum dates, wedding &amp; IRL cuddles</div>
             </div>
             <span style="font-family:'JetBrains Mono'; font-size:9px; font-weight:700;">SOON</span>
           </div>
@@ -1548,18 +1529,18 @@
         <div class="poster reveal" style="--d:1" id="posterCard">
           <div class="p-head">
             <span>WHATSAPP WRAPPED '26</span>
-            <span>MAY 19 – JUN 09</span>
+            <span id="posterDateRange">MAY 19 – DEC 2026</span>
           </div>
           <div class="p-title">
             Chrishy <span style="font-style:italic; color:var(--p-accent, #D62849);">&amp;</span> Angel Edda
           </div>
           <div class="p-grid">
-            <div><div class="p-k">TOTAL TEXTS</div><div class="p-v">1,900+ (51/49)</div></div>
+            <div><div class="p-k">TOTAL TEXTS</div><div class="p-v" id="posterTotal">1,900+ (51/49)</div></div>
             <div><div class="p-k">LOVE QUIZ</div><div class="p-v">Butterflies Lover</div></div>
             <div><div class="p-k">ANIMAL DUO</div><div class="p-v">Mutt × Shy Kitty</div></div>
             <div><div class="p-k">VIRTUAL FAMILY</div><div class="p-v">Hera, Eevee, Bobby</div></div>
-            <div><div class="p-k">PEAK DAY</div><div class="p-v">June 4 • Pink Hair</div></div>
-            <div><div class="p-k">NEXT GOAL</div><div class="p-v">Teleport &amp; Cuddle</div></div>
+            <div><div class="p-k">PEAK MONTH</div><div class="p-v" id="posterPeak">June • Pink Hair</div></div>
+            <div><div class="p-k">ACTIVE STREAK</div><div class="p-v" id="posterStreak">22 Days &amp; Counting</div></div>
           </div>
           <div class="p-foot">
             “I love every part of you, every side of you, every thing of you.”
@@ -1597,7 +1578,7 @@
 
 <script>
   /* =====================================================================
-     1. PER-SLIDE ART DIRECTION PALETTES
+     1. PER-SLIDE EDITORIAL PALETTES
      ===================================================================== */
   const THEMES = {
     cover:    { fBg: '#F6F1E7', fInk: '#161315', pBg: '#E5DCD0', dInk: '#161315' },
@@ -1622,8 +1603,318 @@
     news:     { bg: '#EAE6DF', ink: '#161315', accent: '#161315', shadow: '#161315' }
   };
 
+  const MONTH_NAMES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const MONTH_FULL  = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
   /* =====================================================================
-     2. GITHUB ./LOVE.MP3 AUDIO ENGINE + AUTOMATIC SYNTH FALLBACK
+     2. FULL MULTI-MONTH WHATSAPP .TXT PARSER (AUTO ./CHAT.TXT + FILE PICKER)
+     ===================================================================== */
+  let PARSED_STATS = {
+    rangeLabel: 'MAY 19 – JUN 09, 2026',
+    totalLabel: '1,900+',
+    splitLabel: '51 / 49',
+    streakLabel: '22d',
+    peakMonthLabel: 'June 2026',
+    posterTotal: '1,900+ (51/49)',
+    posterPeak: 'June • Pink Hair',
+    posterStreak: '22 Days & Counting'
+  };
+
+  const FALLBACK_BARS = [
+    { label: '5/19', pct: 42, title: 'MAY 19 • DAY ONE', desc: 'First "Haiiii" → "Your wifeeeee" in 60 seconds, 15 mystery deleted messages, and ~90 stickers dropped in 11 minutes.' },
+    { label: '5/26', pct: 60, title: 'MAY 26 • WEDDING & TELEPORTATION', desc: '"TELEPORTTTTTT" / "Lets marry" + traditional or weird wedding debate + "dopelganger" spelling battle.' },
+    { label: '5/31', pct: 48, title: 'MAY 31 • SOULMATE SYNC', desc: 'Sent the exact same sticker at the exact same second ("definitely are soulmate") + Dress-Up Darling.' },
+    { label: '6/01', pct: 76, title: 'JUNE 1 • 60-TISSUE FLU', desc: 'Chrishy sneezes 40–50 times, Edda translates "Brotal" (brutal bread), "I love imagining your voice to sleep".' },
+    { label: '6/03', pct: 72, title: 'JUNE 3 • 86.67 MATH & BERLIN WALK', desc: 'Chrishy scores 86.67 in math, Edda walks 23k+ steps past Berlin TV Tower & museums.' },
+    { label: '6/04', pct: 100, title: 'JUNE 4 • PEAK DAY (350+ MSGS)', desc: 'Pink hair reveal, English exam (only 3 wrong!), Morimens Saya pull, Miku MV added to playlist.' },
+    { label: '6/05', pct: 68, title: 'JUNE 5 • OFFICIAL SOULMATE TESTS', desc: 'Both score "Butterflies-Every-Day Lover" on Poomang, Free-Spirit Mutt × Shy Kitty, ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡.' },
+    { label: '6/07', pct: 56, title: 'JUNE 7 • THE 500-LINE WAVE', desc: 'Sunday strawberry milk tragedy in Germany + Chrishy sends the 500-line "I love you soo much Ella" wave.' },
+    { label: '6/09', pct: 66, title: 'JUNE 9 • ALARM WALL & STICKER DUMP', desc: 'Edda sets every-minute alarms ("husband" contact spotted!) and drops 45+ stickers in 1 minute.' }
+  ];
+
+  let activeBarsData = FALLBACK_BARS;
+  let activeQuizData = [
+    { q: '“Bird escaped the zoo I think lmao … No wait I\'m dumb, its one of the water birds from the lake 💔”', a: 'edda', note: 'Angel Edda on June 3 during her 23k-step Berlin adventure!' },
+    { q: '“I FORGOT THE \'ON PURPOSE\' WORD SO I SEARCHED IT … im so dumdum”', a: 'chrishy', note: 'Chrishy on June 3 — followed by Edda calling him "my dumb puppy".' },
+    { q: '“I don\'t listen to voice messages over 3 minutes unless it\'s yours”', a: 'edda', note: 'Angel Edda on June 5 after her friend sent a 16-minute voice message.' },
+    { q: '“im only in for the story … the slice of life on the game is so fun”', a: 'chrishy', note: 'Chrishy defending his visual novel on June 3 (Edda: "SUUUUURE").' }
+  ];
+
+  function renderChartBars(items, defaultIdx = null) {
+    const container = document.getElementById('dayBars');
+    const detailEl = document.getElementById('dayDetail');
+    container.innerHTML = '';
+    const pickIdx = defaultIdx !== null ? defaultIdx : items.reduce((best, cur, idx, arr) => cur.pct > arr[best].pct ? idx : best, 0);
+
+    items.forEach((item, idx) => {
+      const col = document.createElement('div');
+      col.className = 'day-col' + (idx === pickIdx ? ' selected' : '');
+      col.innerHTML = `<div class="day-bar" style="--h:${Math.max(12, item.pct)}%;"></div><span class="day-lbl">${item.label}</span>`;
+      col.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setAuto(false);
+        container.querySelectorAll('.day-col').forEach(c => c.classList.remove('selected'));
+        col.classList.add('selected');
+        detailEl.innerHTML = `<strong>${item.title}</strong><span>${item.desc}</span>`;
+      });
+      container.appendChild(col);
+    });
+
+    if (items[pickIdx]) {
+      detailEl.innerHTML = `<strong>${items[pickIdx].title}</strong><span>${items[pickIdx].desc}</span>`;
+    }
+  }
+
+  function parseWhatsAppText(rawText, sourceName = 'chat.txt') {
+    const lines = rawText.split(/\r?\n/);
+    const reAndroid = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4}),\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM|am|pm)?\s*-\s*([^:]+):\s*(.*)$/;
+    const reIOS     = /^\[(\d{1,2})\/(\d{1,2})\/(\d{2,4}),\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM|am|pm)?\]\s*([^:]+):\s*(.*)$/;
+
+    const messages = [];
+    let currentMsg = null;
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const m = line.match(reAndroid) || line.match(reIOS);
+      if (m) {
+        if (currentMsg) messages.push(currentMsg);
+        const month = parseInt(m[1], 10);
+        const day   = parseInt(m[2], 10);
+        let year    = parseInt(m[3], 10);
+        if (year < 100) year += 2000;
+        let hour    = parseInt(m[4], 10);
+        const min   = parseInt(m[5], 10);
+        const ampm  = (m[6] || '').toUpperCase();
+        if (ampm === 'PM' && hour < 12) hour += 12;
+        if (ampm === 'AM' && hour === 12) hour = 0;
+
+        const senderRaw = m[7].trim();
+        const isChrishy = /chrishy/i.test(senderRaw);
+        currentMsg = {
+          year, month, day, hour, min,
+          dateKey: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+          monthKey: `${year}-${String(month).padStart(2, '0')}`,
+          sender: isChrishy ? 'chrishy' : 'edda',
+          senderName: isChrishy ? 'Chrishy' : 'Angel Edda',
+          text: m[8] || ''
+        };
+      } else if (currentMsg && !/^\d{1,2}\/\d{1,2}\/\d{2,4},\s*\d{1,2}:\d{2}\s*-/.test(line)) {
+        currentMsg.text += '\n' + line;
+      }
+    }
+    if (currentMsg) messages.push(currentMsg);
+    if (messages.length < 10) return false;
+
+    // Aggregate across ALL months
+    let chrishyCount = 0, eddaCount = 0, mediaCount = 0;
+    const monthMap = new Map();
+    const daySet = new Set();
+    const dayCounts = {};
+    const hourCountsC = new Array(24).fill(0);
+    const hourCountsE = new Array(24).fill(0);
+
+    const wordCounts = {
+      baby: 0, love: 0, mwah: 0, miss: 0, cuddle: 0,
+      wife: 0, husband: 0, kitty: 0, puppy: 0, laugh: 0
+    };
+
+    const candidateQuotes = [];
+
+    for (const msg of messages) {
+      if (msg.sender === 'chrishy') {
+        chrishyCount++;
+        hourCountsC[msg.hour]++;
+      } else {
+        eddaCount++;
+        hourCountsE[msg.hour]++;
+      }
+
+      daySet.add(msg.dateKey);
+      dayCounts[msg.dateKey] = (dayCounts[msg.dateKey] || 0) + 1;
+
+      if (!monthMap.has(msg.monthKey)) {
+        monthMap.set(msg.monthKey, {
+          key: msg.monthKey,
+          year: msg.year,
+          month: msg.month,
+          count: 0,
+          cCount: 0,
+          eCount: 0,
+          days: new Set(),
+          sampleQuote: null
+        });
+      }
+      const mObj = monthMap.get(msg.monthKey);
+      mObj.count++;
+      if (msg.sender === 'chrishy') mObj.cCount++; else mObj.eCount++;
+      mObj.days.add(msg.dateKey);
+
+      const t = msg.text.trim();
+      const lower = t.toLowerCase();
+
+      if (lower.includes('<media omitted>') || lower.includes('voice message omitted')) {
+        mediaCount++;
+      } else {
+        if (/\bbab[yi]+/i.test(lower)) wordCounts.baby++;
+        if (/i love you|ilysm|i live you/i.test(lower)) wordCounts.love++;
+        if (/mwah|nwah/i.test(lower)) wordCounts.mwah++;
+        if (/miss(ed)?\s+(you|u)/i.test(lower)) wordCounts.miss++;
+        if (/cuddle|cyddle/i.test(lower)) wordCounts.cuddle++;
+        if (/wifey|wife/i.test(lower)) wordCounts.wife++;
+        if (/husband/i.test(lower)) wordCounts.husband++;
+        if (/kitty/i.test(lower)) wordCounts.kitty++;
+        if (/puppy/i.test(lower)) wordCounts.puppy++;
+        if (/hwhw|whwh|haha|lmao/i.test(lower)) wordCounts.laugh++;
+
+        // Collect clean, expressive quotes across all months
+        if (t.length >= 28 && t.length <= 125 && !t.includes('\n') && !t.startsWith('http') && !lower.includes('deleted this message') && !lower.includes('message was deleted')) {
+          if (!mObj.sampleQuote && (lower.includes('love') || lower.includes('miss') || lower.includes('cute') || lower.includes('happy') || lower.includes('call') || lower.includes('sleep'))) {
+            mObj.sampleQuote = `${msg.senderName}: "${t}"`;
+          }
+          if (candidateQuotes.length < 80 && Math.random() < 0.18) {
+            candidateQuotes.push({
+              q: `“${t}”`,
+              a: msg.sender,
+              note: `${msg.senderName} on ${MONTH_FULL[msg.month - 1]} ${msg.day}, ${msg.year}`
+            });
+          }
+        }
+      }
+    }
+
+    const first = messages[0];
+    const last  = messages[messages.length - 1];
+    const rangeStr = `${MONTH_NAMES[first.month - 1]} ${first.day} – ${MONTH_NAMES[last.month - 1]} ${last.day}, ${last.year}`;
+
+    // Longest consecutive day streak
+    const sortedDays = Array.from(daySet).sort();
+    let bestStreak = 1, curStreak = 1;
+    for (let i = 1; i < sortedDays.length; i++) {
+      const prevD = new Date(sortedDays[i - 1] + 'T00:00:00Z');
+      const curD  = new Date(sortedDays[i] + 'T00:00:00Z');
+      const diff  = Math.round((curD - prevD) / 86400000);
+      if (diff === 1) { curStreak++; bestStreak = Math.max(bestStreak, curStreak); }
+      else { curStreak = 1; }
+    }
+
+    // Monthly Bars
+    const monthsArr = Array.from(monthMap.values()).sort((a, b) => a.key.localeCompare(b.key));
+    const maxM = Math.max(...monthsArr.map(m => m.count), 1);
+    let peakM = monthsArr[0];
+    monthsArr.forEach(m => { if (m.count > peakM.count) peakM = m; });
+
+    activeBarsData = monthsArr.map(m => ({
+      label: MONTH_NAMES[m.month - 1],
+      pct: Math.round((m.count / maxM) * 100),
+      title: `${MONTH_FULL[m.month - 1].toUpperCase()} ${m.year} • ${m.count.toLocaleString()} MESSAGES`,
+      desc: `Chrishy: ${m.cCount.toLocaleString()} • Edda: ${m.eCount.toLocaleString()} across ${m.days.size} active days.${m.sampleQuote ? ' Highlight: ' + m.sampleQuote : ''}`
+    }));
+
+    const cPct = Math.round((chrishyCount / messages.length) * 100);
+    const ePct = 100 - cPct;
+
+    // Peak hours
+    const bestHourC = hourCountsC.indexOf(Math.max(...hourCountsC));
+    const bestHourE = hourCountsE.indexOf(Math.max(...hourCountsE));
+    document.getElementById('peakHourLeft').textContent  = `${String(bestHourC).padStart(2, '0')}:00`;
+    document.getElementById('peakHourRight').textContent = `${String(bestHourE).padStart(2, '0')}:00`;
+
+    // Update UI across all slides
+    document.getElementById('coverSpanBadge').textContent = `ALL MONTHS • ${rangeStr}`;
+    document.getElementById('deskSpan').innerHTML = `ARCHIVE: ${rangeStr}<br>CHRISHY × ANGEL EDDA<br>${monthsArr.length} MONTHS • ${messages.length.toLocaleString()} MSGS`;
+    document.getElementById('coverLead').textContent =
+      `${monthsArr.length} months (${rangeStr}) — ${messages.length.toLocaleString()} messages, ${mediaCount.toLocaleString()} stickers & voice notes, and a ${bestStreak}-day longest streak.`;
+
+    document.getElementById('statsHeadline').textContent = `${monthsArr.length} months of nonstop lore.`;
+    document.getElementById('kpiTotal').textContent = messages.length.toLocaleString();
+    document.getElementById('kpiSplit').textContent = `${cPct} / ${ePct}`;
+    document.getElementById('kpiStreak').textContent = `${bestStreak}d`;
+    document.getElementById('kpiStreakLbl').textContent = 'Best Streak';
+    document.getElementById('chartPrompt').textContent = 'TAP ANY MONTH BAR';
+    document.getElementById('peakBadge').textContent = `PEAK: ${MONTH_NAMES[peakM.month - 1]} (${peakM.count.toLocaleString()})`;
+    document.getElementById('statsFooter').innerHTML =
+      `Parsed <strong>${messages.length.toLocaleString()} messages</strong> across <strong>${daySet.size} active days</strong> (${mediaCount.toLocaleString()} media/stickers).`;
+
+    renderChartBars(activeBarsData);
+
+    // Update Lexicon Chips with real all-month counts
+    const lexGrid = document.getElementById('lexGrid');
+    lexGrid.innerHTML = `
+      <span class="lex-chip">baby / babyy <b>${wordCounts.baby}</b></span>
+      <span class="lex-chip">I love you / ilysm <b>${wordCounts.love}</b></span>
+      <span class="lex-chip">mwah / nwah <b>${wordCounts.mwah}</b></span>
+      <span class="lex-chip">missed you <b>${wordCounts.miss}</b></span>
+      <span class="lex-chip">cuddle <b>${wordCounts.cuddle}</b></span>
+      <span class="lex-chip">hwhw / haha <b>${wordCounts.laugh}</b></span>
+      <span class="lex-chip">wife / wifey <b>${wordCounts.wife}</b></span>
+      <span class="lex-chip">husband <b>${wordCounts.husband}</b></span>
+      <span class="lex-chip">kitty / puppy <b>${wordCounts.kitty + wordCounts.puppy}</b></span>
+    `;
+
+    // Mix parsed quotes from later months into the quiz
+    if (candidateQuotes.length >= 2) {
+      const shuffled = candidateQuotes.sort(() => Math.random() - 0.5).slice(0, 3);
+      activeQuizData = [activeQuizData[0], ...shuffled];
+      qIdx = 0; qScore = 0;
+      document.getElementById('qScore').textContent = 'SCORE: 0';
+      loadQ();
+    }
+
+    // Update Poster & Export State
+    PARSED_STATS = {
+      rangeLabel: rangeStr,
+      totalLabel: messages.length.toLocaleString(),
+      splitLabel: `${cPct} / ${ePct}`,
+      streakLabel: `${bestStreak}d`,
+      peakMonthLabel: `${MONTH_FULL[peakM.month - 1]} ${peakM.year}`,
+      posterTotal: `${messages.length.toLocaleString()} (${cPct}/${ePct})`,
+      posterPeak: `${MONTH_FULL[peakM.month - 1]} (${peakM.count.toLocaleString()})`,
+      posterStreak: `${bestStreak} Consecutive Days`
+    };
+    document.getElementById('posterDateRange').textContent = rangeStr;
+    document.getElementById('posterTotal').textContent = PARSED_STATS.posterTotal;
+    document.getElementById('posterPeak').textContent = PARSED_STATS.posterPeak;
+    document.getElementById('posterStreak').textContent = PARSED_STATS.posterStreak;
+
+    document.getElementById('dataStatus').innerHTML =
+      `✓ Loaded <strong>${sourceName}</strong>: <strong>${messages.length.toLocaleString()} msgs</strong> (${rangeStr})`;
+
+    return true;
+  }
+
+  // Render default chart bars immediately, then attempt auto-fetch of ./chat.txt from GitHub
+  renderChartBars(FALLBACK_BARS);
+
+  fetch('./chat.txt')
+    .then(res => res.ok ? res.text() : Promise.reject())
+    .then(txt => {
+      if (!parseWhatsAppText(txt, 'chat.txt')) {
+        document.getElementById('dataStatus').textContent = 'Default May–Jun preview • Tap "Load Full .TXT" for all months';
+      }
+    })
+    .catch(() => {
+      document.getElementById('dataStatus').textContent = 'Previewing May–Jun • Tap "Load Full .TXT" for all months!';
+    });
+
+  // Manual .txt file picker triggers
+  const chatPicker = document.getElementById('chatPicker');
+  document.getElementById('coverLoadChat').addEventListener('click', (e) => { e.stopPropagation(); chatPicker.click(); });
+  document.getElementById('hudLoadChat').addEventListener('click', (e) => { e.stopPropagation(); chatPicker.click(); });
+  chatPicker.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const ok = parseWhatsAppText(reader.result, file.name);
+      if (!ok) {
+        document.getElementById('dataStatus').textContent = 'Could not read WhatsApp messages from that file.';
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  /* =====================================================================
+     3. GITHUB ./LOVE.MP3 AUDIO ENGINE + LO-FI FALLBACK
      ===================================================================== */
   const GITHUB_TRACK = './love.mp3';
   const bgMusic = document.getElementById('bgMusic');
@@ -1644,12 +1935,7 @@
   let volume = 0.7;
   bgMusic.volume = volume;
 
-  // Built-in Web Audio Lo-Fi Synth Fallback
-  let actx = null;
-  let masterGain = null;
-  let synthTimer = null;
-  let stepIdx = 0;
-
+  let actx = null, masterGain = null, synthTimer = null, stepIdx = 0;
   const CHORDS = [
     [174.61, 220.00, 261.63, 329.63],
     [164.81, 196.00, 246.94, 293.66],
@@ -1665,9 +1951,7 @@
 
   function fmtTime(sec) {
     if (!isFinite(sec) || sec < 0) return '0:00';
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${String(s).padStart(2, '0')}`;
+    return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
   }
 
   function ensureAudioCtx() {
@@ -1755,10 +2039,7 @@
     nowPlayingText.textContent = `Paused: ${audioMode === 'mp3' ? currentTrackName : 'Lo-Fi Synth'}`;
   }
 
-  // Track time updates for love.mp3
-  bgMusic.addEventListener('loadedmetadata', () => {
-    timeDur.textContent = fmtTime(bgMusic.duration);
-  });
+  bgMusic.addEventListener('loadedmetadata', () => { timeDur.textContent = fmtTime(bgMusic.duration); });
   bgMusic.addEventListener('timeupdate', () => {
     if (!bgMusic.duration) return;
     timeCur.textContent = fmtTime(bgMusic.currentTime);
@@ -1766,9 +2047,7 @@
     seekSlider.value = (bgMusic.currentTime / bgMusic.duration) * 100;
   });
   bgMusic.addEventListener('error', () => {
-    if (isMusicPlaying && audioMode === 'mp3') {
-      switchToSynthFallback('Playing: Lo-Fi Fallback (check love.mp3 path)');
-    }
+    if (isMusicPlaying && audioMode === 'mp3') switchToSynthFallback('Playing: Lo-Fi Fallback');
   });
 
   seekSlider.addEventListener('input', (e) => {
@@ -1778,18 +2057,9 @@
     }
   });
 
-  musicToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    musicDrawer.classList.toggle('open');
-  });
-  document.getElementById('closeDrawer').addEventListener('click', (e) => {
-    e.stopPropagation();
-    musicDrawer.classList.remove('open');
-  });
-  document.getElementById('playPauseMusic').addEventListener('click', (e) => {
-    e.stopPropagation();
-    isMusicPlaying ? pauseMusic() : startMusic();
-  });
+  musicToggle.addEventListener('click', (e) => { e.stopPropagation(); musicDrawer.classList.toggle('open'); });
+  document.getElementById('closeDrawer').addEventListener('click', (e) => { e.stopPropagation(); musicDrawer.classList.remove('open'); });
+  document.getElementById('playPauseMusic').addEventListener('click', (e) => { e.stopPropagation(); isMusicPlaying ? pauseMusic() : startMusic(); });
   document.getElementById('useGithubMp3Btn').addEventListener('click', (e) => {
     e.stopPropagation();
     bgMusic.src = GITHUB_TRACK;
@@ -1797,16 +2067,8 @@
     audioMode = 'mp3';
     startMusic();
   });
-  document.getElementById('useSynthBtn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    audioMode = 'synth';
-    startMusic();
-  });
-  document.getElementById('pickMp3Btn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    mp3Picker.click();
-  });
-
+  document.getElementById('useSynthBtn').addEventListener('click', (e) => { e.stopPropagation(); audioMode = 'synth'; startMusic(); });
+  document.getElementById('pickMp3Btn').addEventListener('click', (e) => { e.stopPropagation(); mp3Picker.click(); });
   mp3Picker.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -1815,7 +2077,6 @@
     audioMode = 'mp3';
     startMusic();
   });
-
   volSlider.addEventListener('input', (e) => {
     e.stopPropagation();
     volume = parseFloat(e.target.value);
@@ -1824,7 +2085,7 @@
   });
 
   /* =====================================================================
-     3. STORY ENGINE (12 SLIDES + SMART AUTO-ADVANCE)
+     4. STORY ENGINE
      ===================================================================== */
   const frame = document.getElementById('frame');
   const slides = Array.from(document.querySelectorAll('.slide'));
@@ -1852,11 +2113,8 @@
   function setAuto(state) {
     autoOn = state;
     autoBtn.textContent = autoOn ? 'AUTO: ON' : 'AUTO: OFF';
-    if (autoOn) {
-      startTs = performance.now();
-    } else {
-      carried += performance.now() - startTs;
-    }
+    if (autoOn) startTs = performance.now();
+    else carried += performance.now() - startTs;
   }
 
   function applyTheme(key) {
@@ -1884,7 +2142,6 @@
     startTs = performance.now();
     carried = 0;
     musicDrawer.classList.remove('open');
-
     if (current === 3 && autoOn) setAuto(false);
   }
 
@@ -1906,13 +2163,11 @@
     setAuto(true);
     goTo(1);
   });
-
   document.getElementById('startSilent').addEventListener('click', (e) => {
     e.stopPropagation();
     setAuto(true);
     goTo(1);
   });
-
   autoBtn.addEventListener('click', (e) => { e.stopPropagation(); setAuto(!autoOn); });
   document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); next(); });
   document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); prev(); });
@@ -1936,10 +2191,8 @@
   }, { passive: true });
 
   /* =====================================================================
-     4. INTERACTIVE FUN WIDGETS
+     5. INTERACTIVE WIDGETS
      ===================================================================== */
-
-  // A. Slide 1 — Sticker Raid Pop
   let raidCount = 0;
   const STICKER_LABELS = [
     '<Media omitted>', 'mwahmwah!', 'YURI YURI', 'cutie patootie',
@@ -1961,38 +2214,7 @@
     }
   });
 
-  // B. Slide 2 — Interactive Daily Lore Inspector
-  const DAY_LORE = [
-    ['MAY 19 • DAY ONE', 'First "Haiiii" → "Your wifeeeee" in 60 seconds, 15 mystery deleted messages, and ~90 stickers dropped in 11 minutes.'],
-    ['MAY 26 • WEDDING & TELEPORTATION', '"TELEPORTTTTTT" / "Lets marry" + traditional or weird wedding debate + "dopelganger" spelling battle + first YouTube swap.'],
-    ['MAY 31 • SOULMATE SYNC', 'Sent the exact same sticker at the exact same second ("definitely are soulmate") + Dress-Up Darling + fox egg hunt begins.'],
-    ['JUNE 1 • 60-TISSUE FLU & GERMAN STICKERS', 'Chrishy sneezes 40–50 times, Edda translates "Brotal" (brutal bread), "I love imagining your voice to sleep".'],
-    ['JUNE 3 • 86.67 MATH & BERLIN WALK', 'Chrishy scores 86.67 in math, Edda walks 23k+ steps past Berlin TV Tower & museums, spots a Jirai Kei & "zoo bird".'],
-    ['JUNE 4 • PEAK DAY (350+ MSGS)', 'Pink hair reveal, English exam (only 3 wrong!), Morimens Saya pull, Hatsune Miku MV added to playlist & library book duty.'],
-    ['JUNE 5 • OFFICIAL SOULMATE TESTS', 'Both score "Butterflies-Every-Day Lover" on Poomang, Free-Spirit Mutt × Shy Kitty, ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡, 3-min voice note rule.'],
-    ['JUNE 7 • THE 500-LINE WAVE', 'Sunday strawberry milk tragedy in Germany + Chrishy sends the legendary 500-line "I love you soo much Ella" wave.'],
-    ['JUNE 9 • ALARM WALL & STICKER DUMP', 'Edda sets every-minute alarms ("husband" contact spotted!), sees a hedgehog at night, and drops 45+ stickers in 1 minute.']
-  ];
-  const dayCols = document.querySelectorAll('.day-col');
-  const dayDetail = document.getElementById('dayDetail');
-  dayCols.forEach(col => {
-    col.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setAuto(false);
-      dayCols.forEach(c => c.classList.remove('selected'));
-      col.classList.add('selected');
-      const [head, body] = DAY_LORE[parseInt(col.dataset.day, 10)];
-      dayDetail.innerHTML = `<strong>${head}</strong><span>${body}</span>`;
-    });
-  });
-
-  // C. Slide 3 — "Who Said It?" Mini-Game
-  const QUIZ = [
-    { q: '“Bird escaped the zoo I think lmao … No wait I\'m dumb, its one of the water birds from the lake 💔”', a: 'edda', note: 'Angel Edda on June 3 during her 23k-step Berlin adventure!' },
-    { q: '“I FORGOT THE \'ON PURPOSE\' WORD SO I SEARCHED IT … im so dumdum”', a: 'chrishy', note: 'Chrishy on June 3 — followed by Edda calling him "my dumb puppy".' },
-    { q: '“I don\'t listen to voice messages over 3 minutes unless it\'s yours”', a: 'edda', note: 'Angel Edda on June 5 after her friend sent a 16-minute voice message.' },
-    { q: '“im only in for the story … the slice of life on the game is so fun”', a: 'chrishy', note: 'Chrishy defending his visual novel on June 3 (Edda: "SUUUUURE").' }
-  ];
+  // Mini-game
   let qIdx = 0, qScore = 0, qLocked = false;
   const qRound = document.getElementById('qRound');
   const qScoreEl = document.getElementById('qScore');
@@ -2005,15 +2227,15 @@
     qLocked = false;
     btnChrishy.className = 'q-choice';
     btnEdda.className = 'q-choice';
-    qRound.textContent = `QUOTE ${qIdx + 1} / ${QUIZ.length}`;
-    qText.textContent = QUIZ[qIdx].q;
+    qRound.textContent = `QUOTE ${qIdx + 1} / ${activeQuizData.length}`;
+    qText.textContent = activeQuizData[qIdx].q;
     qFeedback.textContent = 'Tap who said it!';
   }
 
   function answerQ(pick, btn) {
     if (qLocked) return;
     qLocked = true;
-    const item = QUIZ[qIdx];
+    const item = activeQuizData[qIdx];
     if (pick === item.a) {
       qScore++;
       btn.classList.add('correct');
@@ -2024,9 +2246,9 @@
     }
     qScoreEl.textContent = `SCORE: ${qScore}`;
     setTimeout(() => {
-      qIdx = (qIdx + 1) % QUIZ.length;
+      qIdx = (qIdx + 1) % activeQuizData.length;
       if (qIdx === 0) {
-        qFeedback.textContent = `Final Score: ${qScore}/4! Tap again to replay quiz.`;
+        qFeedback.textContent = `Final Score: ${qScore}/${activeQuizData.length}! Tap again to replay.`;
         qScore = 0;
         qScoreEl.textContent = 'SCORE: 0';
       }
@@ -2036,7 +2258,7 @@
   btnChrishy.addEventListener('click', (e) => { e.stopPropagation(); answerQ('chrishy', btnChrishy); });
   btnEdda.addEventListener('click', (e) => { e.stopPropagation(); answerQ('edda', btnEdda); });
 
-  // D. Slide 4 — Virtual Kiss Delivery
+  // Virtual Kisses
   let kisses = 0;
   const KISS_LINES = [
     '"they arrived!!"', '"i feel your kisses okay"', '"mwahmwahmwahmwahmwah!!"',
@@ -2057,9 +2279,8 @@
     setTimeout(() => pop.remove(), 1400);
   });
 
-  // E. Slide 5 — Interactive Alarm Wall
-  const alarmToggles = document.querySelectorAll('[data-alarm]');
-  alarmToggles.forEach(t => {
+  // Alarm Wall
+  document.querySelectorAll('[data-alarm]').forEach(t => {
     t.addEventListener('click', (e) => {
       e.stopPropagation();
       t.classList.toggle('off');
@@ -2068,7 +2289,7 @@
     });
   });
 
-  // F. Slide 7 — Flippable Sweetest Quote Deck
+  // Quote Deck
   const QUOTES = [
     ['“The fact that you exist helps.”', 'ANGEL EDDA • JUNE 3, 22:30'],
     ['“I love imagining your voice to sleep. I have it memorised too good.”', 'ANGEL EDDA • JUNE 1, 05:41'],
@@ -2085,13 +2306,11 @@
     document.getElementById('qdTap').textContent = `TAP FOR NEXT (${qdIdx + 1}/${QUOTES.length}) →`;
   });
 
-  // G. Slide 8 — Interactive Touch/Mouse June 7 Wave Canvas
+  // June 7 Wave Canvas
   const waveCanvas = document.getElementById('waveCanvas');
   const waveStage = document.getElementById('waveStage');
   const wCtx = waveCanvas.getContext('2d');
-  let wavePhase = 0;
-  let pointerAmp = 0;
-  let pointerY = -999;
+  let wavePhase = 0, pointerAmp = 0, pointerY = -999;
 
   function resizeWave() {
     const rect = waveCanvas.getBoundingClientRect();
@@ -2100,7 +2319,6 @@
     waveCanvas.height = (rect.height || 290) * dpr;
     wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-
   waveStage.addEventListener('pointermove', (e) => {
     const r = waveCanvas.getBoundingClientRect();
     pointerY = e.clientY - r.top;
@@ -2134,7 +2352,7 @@
   resizeWave();
   requestAnimationFrame(drawWave);
 
-  // H. Slide 9 — Pet Care & Fox Egg Gacha
+  // Pet Care & Fox Gacha
   document.querySelectorAll('.pet-chip').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -2157,7 +2375,7 @@
     }
   });
 
-  // I. Slide 11 — Poster Swatches & 1080x1350 PNG Exporter
+  // Poster Swatches & Dynamic PNG Exporter
   let activePoster = 'cream';
   const posterCard = document.getElementById('posterCard');
   document.querySelectorAll('.sw-btn').forEach(btn => {
@@ -2191,7 +2409,7 @@
     ctx.font = '700 26px "JetBrains Mono", monospace';
     ctx.fillText("WHATSAPP LOVE WRAPPED '26", 104, 130);
     ctx.textAlign = 'right';
-    ctx.fillText('MAY 19 – JUN 09', c.width - 104, 130);
+    ctx.fillText(PARSED_STATS.rangeLabel, c.width - 104, 130);
     ctx.textAlign = 'left';
 
     ctx.beginPath();
@@ -2207,12 +2425,12 @@
     ctx.fillText('& Angel Edda', 104, 400);
 
     const rows = [
-      ['TOTAL TEXTS', '1,900+ (51% / 49%)'],
+      ['TOTAL TEXTS', PARSED_STATS.posterTotal],
       ['SOULMATE QUIZ', 'Butterflies-Every-Day'],
       ['ANIMAL DUO', 'Free-Spirit Mutt × Shy Kitty'],
       ['VIRTUAL KIDS', 'Hera, Eevee, Bobby, Duckie'],
-      ['PEAK DAY', 'June 4 • Pink Hair Era'],
-      ['TIMEZONE BRIDGE', 'WIB 05:05 ↔ CEST 00:05']
+      ['PEAK MONTH', PARSED_STATS.posterPeak],
+      ['BEST STREAK', PARSED_STATS.posterStreak]
     ];
     rows.forEach(([k, v], i) => {
       const x = 104 + (i % 2) * 448;
