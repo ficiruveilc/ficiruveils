@@ -3,16 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Chrishy × Angel Edda — Love Wrapped '26</title>
+<title>˚₊‧꒰ა Chrishy &amp; My Angel Edda ໒꒱ ‧₊˚ — Love Wrapped '26 (Full Edition)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --page-bg: #E5DCD0;
-    --desk-ink: #161315;
-    --card-w: 430px;
-    --card-h: 790px;
+    --page-bg: #FDEEF4;
+    --desk-ink: #5A3546;
+    --ink: #4A2B3A;
+    --pink: #FF7BA9;
+    --pink-deep: #E8568A;
+    --pink-soft: #FFE4EE;
+    --cream: #FFFDF9;
+    --card-w: 432px;
+    --card-h: 800px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -27,23 +32,48 @@
     height: 100%;
     width: 100%;
     overflow: hidden;
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-    background: var(--page-bg);
-    color: #161315;
-    transition: background-color 0.65s var(--ease);
+    font-family: 'Quicksand', -apple-system, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--ink);
+    transition: background-color 0.7s var(--ease);
   }
 
-  .grain {
+  .bg-pattern {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 999;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 0;
+    opacity: 0.45;
+    background-image: radial-gradient(rgba(232, 86, 138, 0.16) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+
+  .petals-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -30px;
+    opacity: 0.55;
+    animation: drift linear infinite;
+    user-select: none;
+  }
+
+  @keyframes drift {
+    0%   { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+    12%  { opacity: 0.6; }
+    88%  { opacity: 0.5; }
+    100% { transform: translateY(105vh) translateX(40px) rotate(220deg); opacity: 0; }
   }
 
   .stage {
     position: relative;
+    z-index: 5;
     width: 100vw;
     height: 100dvh;
     display: flex;
@@ -51,31 +81,38 @@
     justify-content: center;
   }
 
-  .margin-col {
+  .side-note {
     display: none;
   }
 
-  @media (min-width: 960px) {
-    .margin-col {
+  @media (min-width: 980px) {
+    .side-note {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: fixed;
-      top: 30px;
-      bottom: 30px;
-      width: 225px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      line-height: 1.55;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
+      top: 32px;
+      bottom: 32px;
+      width: 228px;
       color: var(--desk-ink);
-      opacity: 0.72;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.6;
+      opacity: 0.85;
       transition: color 0.6s ease;
       pointer-events: none;
     }
-    .margin-col.left { left: 34px; }
-    .margin-col.right { right: 34px; text-align: right; align-items: flex-end; }
+    .side-note.left { left: 36px; }
+    .side-note.right { right: 36px; text-align: right; align-items: flex-end; }
+    .side-sticker {
+      background: rgba(255,255,255,0.74);
+      border: 1.5px dashed rgba(232, 86, 138, 0.45);
+      border-radius: 18px;
+      padding: 12px 14px;
+      backdrop-filter: blur(8px);
+      color: #5A3546;
+      box-shadow: 0 8px 20px rgba(232, 86, 138, 0.08);
+    }
   }
 
   .frame {
@@ -85,26 +122,38 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    background: #F6F1E7;
-    color: #161315;
-    transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+    background: #FFF6F9;
+    color: #4A2B3A;
+    transition: background-color 0.65s var(--ease), color 0.65s var(--ease);
   }
 
   @media (min-width: 500px) {
     .frame {
       width: var(--card-w);
       height: min(94dvh, var(--card-h));
-      border-radius: 26px;
-      border: 2px solid rgba(20, 17, 21, 0.2);
-      box-shadow: 0 34px 90px -24px rgba(0, 0, 0, 0.34);
+      border-radius: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 28px 70px -18px rgba(120, 48, 82, 0.25),
+        0 0 0 2px rgba(232, 86, 138, 0.22);
     }
   }
 
-  /* Top HUD */
+  .frame::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 26px;
+    border: 1.5px dashed currentColor;
+    opacity: 0.14;
+    pointer-events: none;
+    z-index: 4;
+  }
+
   .hud {
     position: relative;
     z-index: 50;
-    padding: 13px 16px 6px;
+    padding: 16px 18px 6px;
     display: flex;
     flex-direction: column;
     gap: 9px;
@@ -113,15 +162,15 @@
 
   .bars {
     display: flex;
-    gap: 3.5px;
+    gap: 3px;
   }
 
   .bar {
     flex: 1;
-    height: 3px;
+    height: 4px;
+    border-radius: 99px;
     background: currentColor;
-    opacity: 0.2;
-    border-radius: 2px;
+    opacity: 0.18;
     overflow: hidden;
     position: relative;
     cursor: pointer;
@@ -132,155 +181,127 @@
     inset: 0;
     width: 0%;
     background: currentColor;
+    border-radius: 99px;
   }
 
-  .bar.done { opacity: 0.9; }
+  .bar.done { opacity: 0.78; }
   .bar.done .bar-fill { width: 100%; }
-  .bar.active { opacity: 1; background: rgba(128,128,128,0.28); }
+  .bar.active { opacity: 1; background: rgba(150, 120, 135, 0.22); }
 
   .hud-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .hud-brand {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 11px;
     font-weight: 700;
-    white-space: nowrap;
   }
 
-  .hud-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
+  .couple-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.02em;
   }
 
-  .hud-actions {
+  .hud-btns {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
   }
 
-  .pill-btn {
+  .cute-btn {
     appearance: none;
-    background: transparent;
+    background: rgba(255, 255, 255, 0.45);
     color: inherit;
     border: 1.5px solid currentColor;
     border-radius: 99px;
-    padding: 3px 7px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
+    padding: 4px 10px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 10.5px;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    transition: transform 0.14s ease;
+    gap: 5px;
+    transition: transform 0.16s var(--ease), background 0.2s;
   }
+  .cute-btn:hover { transform: translateY(-1px) scale(1.02); }
+  .cute-btn:active { transform: scale(0.94); }
 
-  .pill-btn:hover { transform: translateY(-1px); }
-  .pill-btn:active { transform: scale(0.94); }
-
-  .music-bars {
+  .eq-mini {
     display: inline-flex;
     align-items: flex-end;
     gap: 1.5px;
-    height: 9px;
+    height: 10px;
   }
-  .music-bars i {
+  .eq-mini i {
     display: block;
-    width: 2px;
+    width: 2.2px;
     height: 3px;
     background: currentColor;
-    border-radius: 1px;
+    border-radius: 99px;
   }
-  .music-bars.playing i:nth-child(1) { animation: mEq 0.7s ease-in-out infinite alternate; }
-  .music-bars.playing i:nth-child(2) { animation: mEq 0.5s ease-in-out 0.15s infinite alternate; }
-  .music-bars.playing i:nth-child(3) { animation: mEq 0.65s ease-in-out 0.3s infinite alternate; }
+  .eq-mini.on i:nth-child(1) { animation: eqb 0.65s ease-in-out infinite alternate; }
+  .eq-mini.on i:nth-child(2) { animation: eqb 0.48s ease-in-out 0.15s infinite alternate; }
+  .eq-mini.on i:nth-child(3) { animation: eqb 0.58s ease-in-out 0.28s infinite alternate; }
+  @keyframes eqb { from { height: 2.5px; } to { height: 10px; } }
 
-  @keyframes mEq {
-    from { height: 2px; }
-    to { height: 9px; }
-  }
-
-  /* Music Drawer */
   .music-drawer {
     position: absolute;
-    top: 56px;
-    left: 14px;
-    right: 14px;
+    top: 62px;
+    left: 16px;
+    right: 16px;
     z-index: 80;
-    background: #161315;
-    color: #F6F1E7;
-    border: 1.5px solid rgba(255,255,255,0.22);
-    border-radius: 16px;
-    padding: 14px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.48);
+    background: #FFFDFB;
+    color: #4A2B3A;
+    border: 2px solid #FF9EC0;
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow: 0 18px 40px rgba(120, 48, 82, 0.22);
     display: none;
     flex-direction: column;
     gap: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 11.5px;
+    font-weight: 700;
   }
   .music-drawer.open { display: flex; }
 
-  .drawer-row {
+  .md-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 8px;
   }
 
-  .drawer-btn {
+  .md-btn {
     appearance: none;
-    border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(255,255,255,0.08);
-    color: #F6F1E7;
-    padding: 6px 9px;
-    border-radius: 8px;
+    border: 1.5px solid #FFB3CD;
+    background: #FFF2F7;
+    color: #4A2B3A;
+    border-radius: 12px;
+    padding: 6px 11px;
     font-family: inherit;
-    font-size: 9.5px;
+    font-size: 10.5px;
     font-weight: 700;
     cursor: pointer;
-    text-transform: uppercase;
   }
-  .drawer-btn.active {
-    background: #FFE566;
-    color: #161315;
-    border-color: #FFE566;
-  }
-
-  .scrub-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 9.5px;
-    opacity: 0.85;
+  .md-btn.primary {
+    background: #FF7BA9;
+    color: #fff;
+    border-color: #E8568A;
   }
 
-  /* Edge Tap Navigation */
   .edge-tap {
     position: absolute;
-    top: 66px;
-    bottom: 58px;
-    width: 11%;
+    top: 68px;
+    bottom: 62px;
+    width: 9%;
     z-index: 20;
     cursor: pointer;
   }
   .edge-prev { left: 0; }
   .edge-next { right: 0; }
 
-  /* Slides */
   .slides {
     position: relative;
     flex: 1;
@@ -290,7 +311,7 @@
   .slide {
     position: absolute;
     inset: 0;
-    padding: 8px 22px 16px;
+    padding: 8px 24px 16px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -299,406 +320,378 @@
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
-    transition: opacity 0.42s var(--ease), visibility 0.42s;
+    transition: opacity 0.45s var(--ease), visibility 0.45s;
   }
   .slide::-webkit-scrollbar { display: none; }
-
   .slide.active {
     opacity: 1;
     pointer-events: auto;
     visibility: visible;
   }
 
-  .reveal {
+  .pop {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.58s var(--ease), transform 0.58s var(--ease);
-    transition-delay: calc(var(--d, 0) * 75ms);
+    transform: translateY(16px) scale(0.98);
+    transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    transition-delay: calc(var(--d, 0) * 65ms);
   }
-  .slide.active .reveal {
+  .slide.active .pop {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 
-  .kicker {
-    font-family: 'JetBrains Mono', monospace;
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+  .hand { font-family: 'Patrick Hand', cursive; letter-spacing: 0.02em; }
+
+  .ribbon-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 8px;
-    opacity: 0.78;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1.5px solid currentColor;
+    margin-bottom: 9px;
+    align-self: flex-start;
   }
 
-  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
-
-  .h-xl {
-    font-size: 50px;
-    line-height: 0.89;
+  .title-lg {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 29px;
+    line-height: 1.07;
     font-weight: 800;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.02em;
   }
 
-  .h-lg {
-    font-size: 32px;
-    line-height: 1.01;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-  }
-
-  .sub {
-    font-size: 13.5px;
-    line-height: 1.46;
-    opacity: 0.84;
-    margin-top: 8px;
+  .desc {
+    font-size: 13px;
+    line-height: 1.48;
+    font-weight: 600;
+    opacity: 0.86;
+    margin-top: 7px;
   }
 
   /* SLIDE 0: COVER */
-  .ring-bg {
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    border: 1.5px solid rgba(214, 40, 73, 0.22);
-    border-radius: 50%;
-    top: 44%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    animation: spin 40s linear infinite;
-  }
-  .ring-bg::after {
-    content: '';
-    position: absolute;
-    inset: 22px;
-    border: 1px dashed rgba(22, 19, 21, 0.2);
-    border-radius: 50%;
-  }
-  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
-
-  .stamp {
-    display: inline-block;
-    border: 1.5px solid #D62849;
-    color: #D62849;
-    padding: 4px 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    transform: rotate(-1.8deg);
-    margin-bottom: 14px;
-  }
-
-  .cover-cta-stack {
+  .wings-hero {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 16px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .bow-float { animation: bob 3.2s ease-in-out infinite; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .cover-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 38px;
+    line-height: 0.98;
+    font-weight: 800;
+    text-align: center;
+    color: #4A2B3A;
+  }
+  .cover-title em {
+    display: block;
+    color: #E8568A;
+    font-style: italic;
+    font-size: 45px;
+    margin: 2px 0;
+  }
+  .cover-kaomoji {
+    text-align: center;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #C85C88;
+    margin-top: 8px;
+  }
+  .start-heart-btn {
+    margin-top: 15px;
+    width: 100%;
+    appearance: none;
+    border: 2px solid #E8568A;
+    background: linear-gradient(180deg, #FF94B9 0%, #F46296 100%);
+    color: #FFFFFF;
+    border-radius: 99px;
+    padding: 13px 18px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(232, 86, 138, 0.34), 0 3px 0 #C83E72;
+    position: relative;
+    z-index: 30;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .start-heart-btn:hover { transform: translateY(-2px); }
+  .start-heart-btn:active { transform: translateY(2px); box-shadow: 0 3px 10px rgba(232, 86, 138, 0.3); }
+
+  .cover-silent-btn {
+    margin-top: 8px;
+    width: 100%;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.65);
+    color: #8B4E69;
+    border: 1.5px dashed #E896B5;
+    border-radius: 99px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
     position: relative;
     z-index: 30;
   }
 
-  .start-primary {
-    background: #D62849;
-    color: #FFF9F2;
-    border: 2px solid #161315;
-    box-shadow: 4px 4px 0 #161315;
-    padding: 13px 16px;
-    border-radius: 12px;
-    font-family: 'JetBrains Mono', monospace;
+  /* SLIDE 1: CHAT BUBBLES + RAID */
+  .bubble-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 11px;
+    position: relative;
+    z-index: 30;
+  }
+  .bub {
+    padding: 9px 13px;
+    border-radius: 19px;
+    max-width: 86%;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    box-shadow: 0 5px 14px rgba(100, 60, 90, 0.08);
+  }
+  .bub.her {
+    align-self: flex-start;
+    background: #FFFFFF;
+    border: 2px solid #FFC2D8;
+    border-bottom-left-radius: 6px;
+    color: #542C41;
+  }
+  .bub.him {
+    align-self: flex-end;
+    background: #FFE5F0;
+    border: 2px solid #FF97BC;
+    border-bottom-right-radius: 6px;
+    color: #542C41;
+  }
+  .bub small {
+    display: block;
+    font-size: 9.5px;
+    opacity: 0.65;
+    margin-bottom: 2px;
+    font-weight: 700;
+  }
+
+  .pill-action {
+    margin-top: 12px;
+    appearance: none;
+    background: #FFFFFF;
+    color: #D4477B;
+    border: 2px solid #FF98BD;
+    border-radius: 99px;
+    padding: 10px 15px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #FFC0D7;
+    position: relative;
+    z-index: 30;
+    transition: transform 0.14s ease;
+  }
+  .pill-action:active { transform: translateY(2px); }
+
+  .float-sticker {
+    position: absolute;
+    background: #FFFDF9;
+    color: #C83E72;
+    border: 2px solid #FFA3C4;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(232, 86, 138, 0.22);
+    pointer-events: none;
+    z-index: 70;
+    animation: popSticker 1.6s ease-out forwards;
+  }
+  @keyframes popSticker {
+    0% { transform: scale(0.4) rotate(var(--r)); opacity: 0; }
+    22% { transform: scale(1.1) rotate(var(--r)); opacity: 1; }
+    100% { transform: translateY(-100px) scale(0.95) rotate(var(--r)); opacity: 0; }
+  }
+
+  /* SLIDE 2: 12-DATE TIMELINE RIBBON */
+  .date-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+    position: relative;
+    z-index: 30;
+  }
+  .d-chip {
+    appearance: none;
+    border: 1.5px solid #D9A7C7;
+    background: rgba(255,255,255,0.78);
+    color: #5A3546;
+    border-radius: 99px;
+    padding: 4.5px 9.5px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .d-chip.active {
+    background: #E8568A;
+    color: #FFFFFF;
+    border-color: #C93B6F;
+    transform: scale(1.05);
+  }
+
+  .memory-viewer {
+    margin-top: 11px;
+    background: #FFFDFB;
+    border: 2px solid #F3B6CF;
+    border-radius: 22px;
+    padding: 15px;
+    min-height: 192px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 26px rgba(150, 70, 105, 0.1);
+    position: relative;
+    z-index: 30;
+  }
+  .mv-date {
+    font-size: 10px;
+    font-weight: 700;
+    color: #E8568A;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .mv-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #4A2B3A;
+    margin: 4px 0 6px;
+  }
+  .mv-body {
+    font-size: 12.5px;
+    line-height: 1.46;
+    font-weight: 600;
+    color: #623E50;
+  }
+  .mv-quote {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1.5px dashed #F3C4D7;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 15px;
+    color: #C8477B;
+  }
+
+  /* SLIDE 3: 8-ROUND QUIZ */
+  .quiz-box {
+    margin-top: 12px;
+    background: #FFFDFB;
+    border: 2.5px solid #F5AE8B;
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: 0 12px 28px rgba(176, 94, 58, 0.12);
+    position: relative;
+    z-index: 30;
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    text-transform: uppercase;
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
-  }
-  .start-primary:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #161315; }
-  .start-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #161315; }
-
-  .cover-dual-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-  }
-
-  .start-secondary {
-    background: rgba(255,255,255,0.55);
-    color: #161315;
-    border: 1.5px solid #161315;
-    padding: 9px 8px;
-    border-radius: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    font-weight: 700;
-    cursor: pointer;
-    text-transform: uppercase;
-  }
-
-  .data-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: rgba(22, 19, 21, 0.07);
-    text-align: center;
-    margin-top: 2px;
-  }
-
-  .marquee {
-    margin: 16px -22px 0;
-    background: #161315;
-    color: #F6F1E7;
-    padding: 7px 0;
-    overflow: hidden;
-    white-space: nowrap;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-  }
-  .marquee-track {
-    display: inline-block;
-    animation: mq 18s linear infinite;
-  }
-  @keyframes mq { to { transform: translateX(-50%); } }
-
-  /* SLIDE 1: ORIGIN */
-  .slip-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 14px;
-    position: relative;
-    z-index: 30;
-  }
-
-  .slip {
-    background: #FAF7F0;
-    color: #111528;
-    border: 1.5px solid #111528;
-    box-shadow: 3.5px 3.5px 0 #0A1778;
-    padding: 10px 13px;
-    border-radius: 5px;
-    max-width: 88%;
-  }
-  .slip.r { align-self: flex-end; background: #FFE566; transform: rotate(0.8deg); }
-  .slip.l { align-self: flex-start; transform: rotate(-0.8deg); }
-  .slip-h {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    opacity: 0.65;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 2px;
-    text-transform: uppercase;
-  }
-  .slip-b { font-size: 15.5px; font-weight: 800; }
-
-  .raid-btn {
-    margin-top: 14px;
-    background: #FFE566;
-    color: #111528;
-    border: 2px solid #111528;
-    box-shadow: 3px 3px 0 #111528;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    font-weight: 700;
-    cursor: pointer;
-    position: relative;
-    z-index: 30;
-  }
-
-  .sticker-pop {
-    position: absolute;
-    background: #FAF7F0;
-    color: #111528;
-    border: 1.5px solid #111528;
-    padding: 5px 10px;
-    border-radius: 99px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 700;
-    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
-    pointer-events: none;
-    z-index: 60;
-    animation: popFloat 1.5s ease-out forwards;
-  }
-  @keyframes popFloat {
-    0% { transform: scale(0.4) rotate(var(--r)); opacity: 0; }
-    20% { transform: scale(1.08) rotate(var(--r)); opacity: 1; }
-    100% { transform: translateY(-90px) scale(0.95) rotate(var(--r)); opacity: 0; }
-  }
-
-  /* SLIDE 2: MONTHLY / ALL-TIME STATS */
-  .kpi-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-    margin-top: 12px;
-  }
-  .kpi-box {
-    border: 1.5px solid #161412;
-    background: rgba(255,255,255,0.42);
-    border-radius: 10px;
-    padding: 9px 8px;
-  }
-  .kpi-val { font-size: 20px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-  .kpi-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; text-transform: uppercase; margin-top: 4px; opacity: 0.78; }
-
-  .chart-panel {
-    margin-top: 12px;
-    background: #161412;
-    color: #F4F1EA;
-    border-radius: 14px;
-    padding: 13px;
-    position: relative;
-    z-index: 30;
-  }
-  .chart-top {
-    display: flex;
-    justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    opacity: 0.76;
+    color: #C96B44;
     margin-bottom: 10px;
   }
-  .day-bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 5px;
-    height: 94px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid rgba(255,255,255,0.16);
-  }
-  .day-col {
-    flex: 1;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-  }
-  .day-bar {
-    width: 100%;
-    background: #D8F352;
-    border-radius: 3px 3px 0 0;
-    height: 0%;
-    transition: height 0.75s var(--ease), background 0.2s;
-  }
-  .slide.active .day-bar { height: var(--h); }
-  .day-col.selected .day-bar { background: #FF4D79; }
-  .day-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8px; opacity: 0.65; text-transform: uppercase; }
-  .day-col.selected .day-lbl { color: #FF4D79; opacity: 1; font-weight: 700; }
-
-  .day-detail {
-    margin-top: 10px;
-    font-size: 12px;
-    line-height: 1.4;
-    min-height: 50px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .day-detail strong { color: #D8F352; font-family: 'JetBrains Mono', monospace; font-size: 10px; margin-bottom: 2px; }
-
-  /* SLIDE 3: MINI-GAME */
-  .quiz-card {
-    margin-top: 14px;
-    background: #FFFBF5;
-    color: #1A1412;
-    border: 2px solid #1A1412;
-    box-shadow: 5px 5px 0 #1A1412;
-    border-radius: 16px;
-    padding: 18px 16px;
-    position: relative;
-    z-index: 30;
-  }
-  .quiz-progress {
-    display: flex;
-    justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    font-weight: 700;
-    opacity: 0.65;
-    margin-bottom: 12px;
-  }
-  .quiz-quote {
-    font-family: 'Instrument Serif', serif;
+  .q-text {
+    font-family: 'Fraunces', serif;
     font-style: italic;
-    font-size: 25px;
-    line-height: 1.14;
-    min-height: 86px;
+    font-size: 19.5px;
+    line-height: 1.25;
+    color: #4A2B3A;
+    min-height: 98px;
     display: flex;
     align-items: center;
   }
-  .quiz-btns {
+  .q-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 13px;
   }
-  .q-choice {
+  .q-btn {
     appearance: none;
-    border: 2px solid #1A1412;
-    background: #F4EFE6;
-    color: #1A1412;
+    border: 2px solid #F3B396;
+    background: #FFF4EE;
+    color: #542F22;
+    border-radius: 16px;
     padding: 11px 8px;
-    border-radius: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-family: inherit;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
   }
-  .q-choice:hover { background: #FFE566; }
-  .q-choice.correct { background: #38B000; color: #fff; border-color: #1A1412; }
-  .q-choice.wrong { background: #D62849; color: #fff; border-color: #1A1412; }
-
-  .quiz-feedback {
-    margin-top: 11px;
-    font-size: 11.5px;
+  .q-btn:hover { background: #FFE2D2; }
+  .q-btn.ok { background: #64C27B; color: #fff; border-color: #47A15D; }
+  .q-btn.no { background: #EE6B88; color: #fff; border-color: #D44B6B; }
+  .q-fb {
+    margin-top: 10px;
+    font-size: 11.8px;
+    font-weight: 700;
+    color: #7A4B3A;
+    min-height: 38px;
     line-height: 1.4;
-    min-height: 36px;
-    font-family: 'JetBrains Mono', monospace;
   }
 
-  /* SLIDE 4: LOVE LEXICON */
-  .lex-grid {
+  /* SLIDE 4: LEXICON & KISS CANNON */
+  .word-cloud {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 12px;
+    margin-top: 10px;
   }
-  .lex-chip {
-    border: 1.5px solid rgba(255, 240, 245, 0.35);
-    background: rgba(255, 240, 245, 0.08);
-    padding: 6px 10px;
+  .w-pill {
+    background: rgba(255,255,255,0.86);
+    border: 1.5px solid #FFB3CF;
     border-radius: 99px;
-    font-size: 12px;
+    padding: 5.5px 10px;
+    font-size: 11.5px;
     font-weight: 700;
+    color: #542C41;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
-  .lex-chip b {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    background: #FF4D79;
-    color: #161015;
-    padding: 1px 6px;
+  .w-pill b {
+    background: #FF7BA9;
+    color: #fff;
+    font-size: 9.5px;
+    padding: 1.5px 6.5px;
     border-radius: 99px;
   }
 
-  .kiss-widget {
-    margin-top: 14px;
-    border: 1.5px solid #FF8FB1;
-    background: rgba(255, 77, 121, 0.14);
-    border-radius: 14px;
-    padding: 13px;
+  .kiss-box {
+    margin-top: 12px;
+    background: #FFFFFF;
+    border: 2px solid #FF8AB4;
+    border-radius: 22px;
+    padding: 12px 13px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -706,871 +699,1225 @@
     position: relative;
     z-index: 30;
   }
-  .kiss-btn {
-    background: #FF4D79;
-    color: #161015;
+  .kiss-go {
+    appearance: none;
+    background: #FF6B9E;
+    color: #fff;
     border: none;
-    border-radius: 10px;
-    padding: 10px 13px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
+    border-radius: 99px;
+    padding: 9px 13px;
+    font-family: inherit;
+    font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 3px 0 #D8487C;
     white-space: nowrap;
   }
+  .kiss-go:active { transform: translateY(2px); }
 
-  /* SLIDE 5: TIMEZONES */
-  .clocks {
+  /* SLIDE 5: STARLIGHT TIMEZONES & ALARMS */
+  .clock-duo {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 8px;
-    margin: 14px 0 12px;
+    margin: 10px 0;
   }
-  .clock-box {
-    background: rgba(255,245,232,0.06);
-    border: 1px solid rgba(255,198,138,0.28);
-    border-radius: 14px;
-    padding: 12px 8px;
+  .c-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 209, 229, 0.32);
+    border-radius: 20px;
+    padding: 10px 8px;
     text-align: center;
   }
-  .clock-box svg { width: 54px; height: 54px; margin-bottom: 6px; }
-  .clock-t { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #FFC68A; }
-  .clock-s { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; opacity: 0.72; text-transform: uppercase; margin-top: 2px; }
+  .c-card svg { width: 46px; height: 46px; margin-bottom: 3px; }
+  .c-time { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 700; color: #FFD2E4; }
+  .c-sub { font-size: 9.8px; opacity: 0.84; line-height: 1.35; margin-top: 2px; }
 
-  .alarm-wall {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 14px;
+  .alarm-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 209, 229, 0.25);
+    border-radius: 20px;
     padding: 11px 13px;
     position: relative;
     z-index: 30;
   }
-  .alarm-row {
+  .al-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    font-family: 'JetBrains Mono', monospace;
+    padding: 4.5px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
     font-size: 12px;
+    font-weight: 700;
   }
-  .alarm-row:last-child { border-bottom: none; }
-  .toggle {
+  .al-row:last-child { border-bottom: none; }
+  .sw-pill {
     width: 34px;
     height: 19px;
     border-radius: 99px;
-    background: #FFC68A;
+    background: #FF9EC0;
     position: relative;
     cursor: pointer;
     transition: background 0.2s;
   }
-  .toggle::after {
+  .sw-pill::after {
     content: '';
     position: absolute;
     top: 2.5px;
-    left: 17px;
+    left: 17.5px;
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: #131224;
+    background: #22192E;
     transition: left 0.2s;
   }
-  .toggle.off { background: rgba(255,255,255,0.2); }
-  .toggle.off::after { left: 2.5px; background: #FFF5E8; }
+  .sw-pill.off { background: rgba(255,255,255,0.2); }
+  .sw-pill.off::after { left: 2.5px; background: #FFF; }
 
-  /* SLIDE 6: CHAOS & TRANSLATION */
-  .lore-cards {
+  /* SCRAPBOOK STICKY NOTES GRID */
+  .note-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .sticky-note {
+    background: #FFFDFB;
+    border: 1.5px solid rgba(90, 53, 70, 0.16);
+    border-radius: 17px;
+    padding: 10px 11px;
+    box-shadow: 0 6px 16px rgba(90, 53, 70, 0.07);
+    position: relative;
+  }
+  .sticky-note.wide { grid-column: span 2; }
+  .sn-emoji { font-size: 17px; margin-bottom: 3px; display: block; }
+  .sn-title { font-size: 12px; font-weight: 800; color: #4A2B3A; margin-bottom: 2px; }
+  .sn-text { font-size: 11px; line-height: 1.38; font-weight: 600; color: #6B4A5A; }
+
+  /* DICTIONARY CARDS */
+  .dict-stack {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: 12px;
+    gap: 7px;
+    margin-top: 10px;
   }
-  .lore-item {
-    background: #FFFDF8;
-    color: #181412;
-    border: 1.5px solid #181412;
-    border-radius: 10px;
-    padding: 10px 12px;
+  .dict-card {
+    background: #FFFDF9;
+    border: 2px solid #EDD29B;
+    border-radius: 17px;
+    padding: 9px 12px;
+    color: #4D371F;
   }
-  .lore-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 8.5px;
-    font-weight: 700;
-    color: #C84B28;
-    text-transform: uppercase;
-    margin-bottom: 3px;
+  .dict-word {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: #C4682D;
   }
-  .lore-body { font-size: 12.5px; line-height: 1.38; }
+  .dict-def {
+    font-size: 11.4px;
+    line-height: 1.38;
+    font-weight: 600;
+    margin-top: 2px;
+  }
 
-  /* SLIDE 7: VINYL + QUOTE DECK */
-  .vinyl-wrap {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin: 12px 0;
-  }
-  .vinyl {
-    width: 104px;
-    height: 104px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at center, #F5EFE4 0 14%, #D62849 14.5% 36%, #181414 36.5% 38%, #26201E 38.5% 100%);
-    box-shadow: 0 12px 26px rgba(0,0,0,0.32);
-    animation: spinSimple 7s linear infinite;
-  }
-  @keyframes spinSimple { to { transform: rotate(360deg); } }
-
-  .quote-deck {
-    margin-top: 8px;
-    background: #1A1615;
-    color: #F7EFE3;
-    border-radius: 16px;
-    padding: 16px;
-    cursor: pointer;
+  /* SLIDE 10: PLAYABLE MINI PIANO */
+  .piano-card {
+    margin-top: 11px;
+    background: #FFFDFB;
+    border: 2px solid #C9B2EE;
+    border-radius: 22px;
+    padding: 13px;
+    box-shadow: 0 10px 24px rgba(102, 74, 150, 0.12);
     position: relative;
     z-index: 30;
-    box-shadow: 4px 4px 0 rgba(0,0,0,0.22);
-    transition: transform 0.15s ease;
   }
-  .quote-deck:active { transform: scale(0.98); }
-  .qd-text {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    font-size: 24px;
-    line-height: 1.15;
-    min-height: 76px;
+  .piano-keys {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    margin-top: 10px;
   }
-  .qd-meta {
+  .p-key {
+    appearance: none;
+    height: 92px;
+    border-radius: 0 0 12px 12px;
+    border: 2px solid #D9C8F5;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 100%);
+    color: #5C4285;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #DFCFFA;
+    transition: transform 0.08s ease, background 0.1s;
+  }
+  .p-key:active, .p-key.hit {
+    transform: translateY(3px);
+    background: #FFE4F0;
+    border-color: #FF8AB4;
+    color: #C83E72;
+    box-shadow: 0 1px 0 #FFB8D2;
+  }
+  .piano-foot {
     margin-top: 10px;
     display: flex;
     justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    color: #FFB899;
+    align-items: center;
+    gap: 8px;
   }
 
-  /* SLIDE 8: JUNE 7 WAVE */
-  .wave-stage {
+  /* SLIDE 11: VINYL & 10-QUOTE DECK */
+  .vinyl-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 9px 0 11px;
+  }
+  .pink-vinyl {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #FFFDF9 0 14%, #FF7BA9 14.5% 36%, #5A3546 36.5% 38.5%, #3C2230 39% 100%);
+    box-shadow: 0 10px 22px rgba(90, 53, 70, 0.25);
+    animation: spinV 8s linear infinite;
+  }
+  @keyframes spinV { to { transform: rotate(360deg); } }
+
+  .love-note-deck {
+    background: #FFFDFB;
+    border: 2.5px solid #FF9DC0;
+    border-radius: 24px;
+    padding: 17px 15px;
+    cursor: pointer;
+    box-shadow: 0 12px 26px rgba(232, 86, 138, 0.14);
+    position: relative;
+    z-index: 30;
+    transition: transform 0.14s ease;
+  }
+  .love-note-deck:active { transform: scale(0.98); }
+  .lnd-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.24;
+    color: #4A2B3A;
+    min-height: 92px;
+  }
+  .lnd-foot {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #D64D82;
+  }
+
+  /* SLIDE 12: WAVE OCEAN */
+  .wave-frame {
     position: relative;
     width: 100%;
-    height: 290px;
-    border: 1.5px solid rgba(255, 181, 209, 0.3);
-    border-radius: 14px;
-    background: #0B090D;
+    height: 274px;
+    border-radius: 24px;
+    border: 2px solid rgba(255, 186, 214, 0.42);
+    background: radial-gradient(circle at 50% 35%, #2D1D3B 0%, #160F1F 100%);
     overflow: hidden;
-    margin: 12px 0;
+    margin: 10px 0 8px;
     z-index: 30;
     touch-action: none;
     cursor: grab;
   }
   #waveCanvas { width: 100%; height: 100%; display: block; }
-  .wave-badge {
+  .wave-hint {
     position: absolute;
-    bottom: 9px;
-    left: 10px;
-    right: 10px;
+    bottom: 10px;
+    left: 14px;
+    right: 14px;
     display: flex;
     justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    color: #FFB5D1;
+    font-size: 10px;
+    font-weight: 700;
+    color: #FFB8D5;
     pointer-events: none;
   }
-
-  /* SLIDE 9: PET FAMILY */
-  .swiss-card {
-    border: 2px solid #1C1624;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #FAF8FD;
-    color: #1C1624;
-    margin-top: 10px;
-  }
-  .sw-top {
-    background: #FFE5EF;
-    padding: 10px 12px;
-    border-bottom: 1.5px solid #1C1624;
-  }
-  .sw-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .sw-cell {
-    padding: 10px 12px;
-    border-right: 1.5px solid #1C1624;
-  }
-  .sw-cell:last-child { border-right: none; }
-  .sw-k { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #6B5B7B; text-transform: uppercase; }
-  .sw-v { font-size: 14.5px; font-weight: 800; margin-top: 2px; }
-
-  .pet-widget {
-    margin-top: 10px;
-    background: #1C1624;
-    color: #FAF8FD;
-    border-radius: 14px;
-    padding: 12px;
+  .wave-toggle {
+    appearance: none;
+    align-self: center;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFD2E4;
+    border: 1.5px solid rgba(255, 184, 213, 0.55);
+    border-radius: 99px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
     position: relative;
     z-index: 30;
   }
-  .pet-pills {
+
+  /* SLIDE 13: SOULMATES, ZODIACS & PET ZOO */
+  .match-card {
+    background: #FFFDFB;
+    border: 2px solid #F3B396;
+    border-radius: 21px;
+    overflow: hidden;
+    margin-top: 9px;
+  }
+  .mc-head {
+    background: #FFF1E8;
+    padding: 9px 12px;
+    text-align: center;
+    border-bottom: 1.5px dashed #F3B396;
+  }
+  .mc-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .mc-col {
+    padding: 8px 10px;
+    text-align: center;
+    border-right: 1.5px dashed #F3B396;
+  }
+  .mc-col:last-child { border-right: none; }
+
+  .pet-box {
+    margin-top: 9px;
+    background: #FFFDFB;
+    border: 2px solid #F6B2CE;
+    border-radius: 21px;
+    padding: 11px 13px;
+    position: relative;
+    z-index: 30;
+  }
+  .pet-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin: 8px 0 10px;
+    gap: 5px;
+    margin: 7px 0 9px;
   }
-  .pet-chip {
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.22);
-    color: #fff;
-    padding: 5px 9px;
+  .pet-btn {
+    appearance: none;
+    background: #FFF2F7;
+    border: 1.5px solid #FFA3C4;
+    color: #542C41;
     border-radius: 99px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    padding: 4.5px 9px;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
     cursor: pointer;
   }
-  .pet-chip:hover { background: #F7B2D9; color: #1C1624; }
-  .gacha-row {
+  .pet-btn:hover { background: #FF7BA9; color: #fff; }
+
+  .egg-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    border-top: 1px dashed rgba(255,255,255,0.22);
-    padding-top: 9px;
+    border-top: 1.5px dashed #F3C4D7;
+    padding-top: 8px;
   }
-  .gacha-btn {
-    background: #FFE566;
-    color: #1C1624;
-    border: none;
-    border-radius: 8px;
-    padding: 7px 11px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+  .egg-btn {
+    appearance: none;
+    background: #FFE082;
+    color: #573B12;
+    border: 1.5px solid #E5B94C;
+    border-radius: 99px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 10.5px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
   }
 
-  /* SLIDE 10: SOUNDTRACK & SHARED LINKS */
-  .mix-list {
-    margin-top: 10px;
-    border-top: 2px solid #102033;
+  /* SLIDE 14 & 15: MIXTAPE & FUTURE */
+  .mix-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6.5px;
+    margin-top: 9px;
     position: relative;
     z-index: 30;
   }
-  .mix-row {
-    display: grid;
-    grid-template-columns: 28px 1fr auto;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 0;
-    border-bottom: 1px solid rgba(16,32,51,0.18);
-  }
-  .mix-n { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; opacity: 0.55; }
-  .mix-t { font-size: 13.5px; font-weight: 800; line-height: 1.15; }
-  .mix-s { font-size: 11px; opacity: 0.72; margin-top: 2px; }
-  .yt-link {
-    text-decoration: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    color: #102033;
-    border: 1.5px solid #102033;
-    border-radius: 6px;
-    padding: 4px 7px;
-    background: rgba(255,255,255,0.5);
-  }
-  .yt-link:hover { background: #102033; color: #DCEEFB; }
-
-  /* SLIDE 11: KEEPSAKE POSTER */
-  .poster {
-    border: 2px solid #161315;
-    border-radius: 16px;
-    padding: 16px;
-    background: var(--p-bg, #FFFBF3);
-    color: var(--p-ink, #161315);
-    box-shadow: 6px 6px 0 var(--p-shadow, #D62849);
-    transition: all 0.3s var(--ease);
-  }
-  .p-head {
+  .mix-item {
+    background: rgba(255,255,255,0.88);
+    border: 1.5px solid #B6D8F2;
+    border-radius: 15px;
+    padding: 8.5px 11px;
     display: flex;
     justify-content: space-between;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
+    align-items: center;
+    gap: 8px;
+  }
+  .yt-pill {
+    text-decoration: none;
+    background: #67B0E8;
+    color: #fff;
+    border-radius: 99px;
+    padding: 5px 10px;
+    font-size: 10px;
     font-weight: 700;
-    border-bottom: 1.5px solid currentColor;
+    white-space: nowrap;
+  }
+
+  /* SLIDE 16: POLAROID WALL */
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin-top: 11px;
+    position: relative;
+    z-index: 30;
+  }
+  .polaroid {
+    background: #FFFFFF;
+    padding: 8px 8px 11px;
+    border-radius: 10px;
+    box-shadow: 0 10px 22px rgba(100, 55, 78, 0.12);
+    border: 1px solid rgba(232, 86, 138, 0.2);
+    transform: rotate(var(--rot, 0deg));
+    position: relative;
+    transition: transform 0.2s var(--ease);
+  }
+  .polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 5; }
+  .polaroid::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 14px;
+    background: rgba(255, 179, 207, 0.65);
+    border-radius: 3px;
+  }
+  .pol-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #FFF0F5;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .pol-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .pol-fallback {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    color: #C85C88;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pol-img-wrap.missing img { display: none; }
+  .pol-img-wrap.missing .pol-fallback { display: flex; }
+  .pol-cap {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 14px;
+    text-align: center;
+    color: #5A3546;
+    margin-top: 6px;
+  }
+
+  /* SLIDE 17: KEEPSAKE CERTIFICATE */
+  .cert-card {
+    background: var(--c-bg, #FFFDF9);
+    color: var(--c-ink, #4A2B3A);
+    border: 2.5px solid var(--c-border, #FF8FB8);
+    border-radius: 26px;
+    padding: 15px;
+    box-shadow: 0 14px 32px rgba(150, 60, 100, 0.16);
+    position: relative;
+    transition: all 0.3s var(--ease);
+  }
+  .cert-top {
+    text-align: center;
+    border-bottom: 1.5px dashed var(--c-border, #FF8FB8);
     padding-bottom: 8px;
     margin-bottom: 10px;
   }
-  .p-title {
-    font-family: 'Instrument Serif', serif;
-    font-size: 29px;
-    line-height: 0.98;
-    margin-bottom: 10px;
-  }
-  .p-grid {
+  .cert-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px 12px;
-    margin-bottom: 12px;
+    gap: 8px 10px;
+    margin-bottom: 10px;
   }
-  .p-k { font-family: 'JetBrains Mono', monospace; font-size: 8px; opacity: 0.65; text-transform: uppercase; }
-  .p-v { font-size: 13px; font-weight: 800; }
-  .p-foot {
-    border-top: 1px dashed currentColor;
+  .cg-k { font-size: 9px; font-weight: 700; opacity: 0.65; text-transform: uppercase; }
+  .cg-v { font-size: 12px; font-weight: 800; }
+  .cert-foot {
+    border-top: 1.5px dashed var(--c-border, #FF8FB8);
     padding-top: 8px;
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    font-size: 15px;
     text-align: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13.5px;
   }
 
   .swatches {
     display: flex;
     justify-content: center;
-    gap: 9px;
-    margin: 12px 0 10px;
+    gap: 10px;
+    margin: 11px 0 9px;
     position: relative;
     z-index: 30;
   }
-  .sw-btn {
-    width: 24px;
-    height: 24px;
+  .sw-dot {
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    border: 2px solid #161315;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 2px rgba(90, 53, 70, 0.25);
     cursor: pointer;
     transition: transform 0.15s;
   }
-  .sw-btn.active { transform: scale(1.18); box-shadow: 0 0 0 3px rgba(22,19,21,0.2); }
+  .sw-dot.active { transform: scale(1.2); box-shadow: 0 0 0 2.5px #E8568A; }
 
-  .final-btns {
+  .end-btns {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     position: relative;
     z-index: 30;
   }
-  .f-btn {
+  .end-btn {
     appearance: none;
-    border: 2px solid #161315;
-    background: #161315;
-    color: #F6F1E7;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    border: 2px solid #E8568A;
+    background: #FF7BA9;
+    color: #fff;
+    border-radius: 99px;
+    padding: 11px 10px;
+    font-family: inherit;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 11px 8px;
-    border-radius: 10px;
     cursor: pointer;
-    text-transform: uppercase;
   }
-  .f-btn.alt { background: transparent; color: #161315; }
+  .end-btn.alt {
+    background: #FFFDFB;
+    color: #C8477B;
+  }
 
-  /* Footer Nav */
+  /* FOOTER NAV */
   .foot {
     position: relative;
     z-index: 50;
-    padding: 8px 18px 14px;
+    padding: 8px 20px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
+    font-size: 11.5px;
+    font-weight: 700;
     flex-shrink: 0;
   }
-  .nav-btn {
-    width: 34px;
-    height: 34px;
+  .nav-circle {
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     border: 1.5px solid currentColor;
-    background: transparent;
+    background: rgba(255, 255, 255, 0.35);
     color: inherit;
     display: grid;
     place-items: center;
     cursor: pointer;
     transition: transform 0.14s ease;
   }
-  .nav-btn:hover { transform: scale(1.08); }
-  .nav-btn:active { transform: scale(0.92); }
+  .nav-circle:hover { transform: scale(1.08); }
+  .nav-circle:active { transform: scale(0.92); }
 </style>
 </head>
 <body>
 
-<div class="grain"></div>
+<div class="bg-pattern"></div>
+<div class="petals-layer" id="petals"></div>
 <audio id="bgMusic" src="./love.mp3" preload="auto" loop></audio>
-<input type="file" id="mp3Picker" accept="audio/*" hidden>
-<input type="file" id="chatPicker" accept=".txt,text/plain" hidden>
 
 <div class="stage">
-  <aside class="margin-col left">
-    <div id="deskSpan">ARCHIVE NO. 2026<br>CHRISHY × ANGEL EDDA<br>ALL MONTHS EDITION</div>
-    <div>AUTO-LOADS ./CHAT.TXT<br>&amp; ./LOVE.MP3 ON GITHUB<br>+ LOCAL .TXT UPLOAD</div>
+  <aside class="side-note left">
+    <div class="side-sticker">
+      ˚₊‧꒰ა FULL 2026 ARCHIVE ໒꒱ ‧₊˚<br>
+      Chrishy × My Angel Edda<br>
+      May 19 – Nov 15, 2026
+    </div>
+    <div class="side-sticker">
+      ♫ Soundtrack:<br>
+      ./love.mp3 (Main Branch)<br>
+      ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡
+    </div>
   </aside>
 
-  <aside class="margin-col right">
-    <div>WIB ↔ CEST (+5H)<br>｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡</div>
-    <div>← / → NAVIGATE<br>SPACE PAUSE AUTO<br>M TOGGLE MUSIC</div>
+  <aside class="side-note right">
+    <div class="side-sticker">
+      WIB ↔ CEST · 5 Hours Apart<br>
+      48h Call Record · Cancer × Virgo<br>
+      Madoka to My Homura ♡
+    </div>
+    <div class="side-sticker">
+      ← / → Flip Pages<br>
+      Space: Auto-Play<br>
+      M: Toggle Music
+    </div>
   </aside>
 
   <main class="frame" id="frame">
-    <!-- Top HUD -->
     <header class="hud">
       <div class="bars" id="bars"></div>
       <div class="hud-row">
-        <div class="hud-brand">
-          <span class="hud-dot"></span>
-          <span>CHRISHY × EDDA</span>
+        <div class="couple-pill">
+          <span>🎀</span>
+          <span>Chrishy &amp; Angel Edda</span>
         </div>
-        <div class="hud-actions">
-          <button class="pill-btn" id="hudLoadChat" type="button" title="Load full WhatsApp .txt export">+ CHAT.TXT</button>
-          <button class="pill-btn" id="musicToggle" type="button">
-            <span class="music-bars" id="musicBars"><i></i><i></i><i></i></span>
-            <span id="musicLabel">LOVE.MP3</span>
+        <div class="hud-btns">
+          <button class="cute-btn" id="musicBtn" type="button">
+            <span class="eq-mini" id="eqMini"><i></i><i></i><i></i></span>
+            <span id="musicLbl">love.mp3</span>
           </button>
-          <button class="pill-btn" id="autoBtn" type="button">AUTO: ON</button>
+          <button class="cute-btn" id="autoBtn" type="button">Auto: On</button>
         </div>
       </div>
     </header>
 
-    <!-- Music Drawer -->
     <div class="music-drawer" id="musicDrawer">
-      <div class="drawer-row">
-        <span style="color:#FFE566; font-weight:700;">♫ SOUNDTRACK PLAYER</span>
-        <button class="drawer-btn" id="closeDrawer" type="button">CLOSE</button>
+      <div class="md-row">
+        <span style="color:#E8568A;">♫ Our Soundtrack</span>
+        <button class="md-btn" id="closeDrawer" type="button">Close ✕</button>
       </div>
-      <div style="opacity:0.85; font-size:10px;" id="nowPlayingText">Ready: love.mp3 (main branch)</div>
-      <div class="scrub-wrap">
-        <span id="timeCur">0:00</span>
-        <input type="range" id="seekSlider" min="0" max="100" step="0.5" value="0" style="flex:1; accent-color:#FFE566;">
-        <span id="timeDur">--:--</span>
+      <div style="font-size:11px; opacity:0.8;" id="trackStatus">Ready: ./love.mp3</div>
+      <div class="md-row">
+        <span id="tCur" style="font-size:10px;">0:00</span>
+        <input type="range" id="seekBar" min="0" max="100" step="0.5" value="0" style="flex:1; accent-color:#FF7BA9;">
+        <span id="tDur" style="font-size:10px;">--:--</span>
       </div>
-      <div class="drawer-row">
-        <button class="drawer-btn active" id="playPauseMusic" type="button">PLAY / PAUSE</button>
-        <button class="drawer-btn" id="useGithubMp3Btn" type="button">LOVE.MP3</button>
-        <button class="drawer-btn" id="useSynthBtn" type="button">LO-FI SYNTH</button>
-        <button class="drawer-btn" id="pickMp3Btn" type="button">OTHER MP3</button>
+      <div class="md-row">
+        <button class="md-btn primary" id="togglePlayBtn" type="button">Play / Pause</button>
+        <button class="md-btn" id="btnLoveMp3" type="button">love.mp3</button>
+        <button class="md-btn" id="btnMusicBox" type="button">Music Box</button>
       </div>
-      <div class="drawer-row">
-        <span style="font-size:9.5px; opacity:0.7;">VOL</span>
-        <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.7" style="flex:1; accent-color:#FFE566;">
+      <div class="md-row">
+        <span style="font-size:10px; opacity:0.75;">Volume</span>
+        <input type="range" id="volBar" min="0" max="1" step="0.05" value="0.7" style="flex:1; accent-color:#FF7BA9;">
       </div>
     </div>
 
-    <!-- Edge Tap Navigation -->
     <div class="edge-tap edge-prev" id="edgePrev" aria-label="Previous"></div>
     <div class="edge-tap edge-next" id="edgeNext" aria-label="Next"></div>
 
-    <!-- Slides -->
+    <!-- 18 HANDCRAFTED SLIDES: MAY – NOVEMBER 2026 -->
     <section class="slides">
 
-      <!-- SLIDE 0: COVER -->
-      <article class="slide active" data-theme="cover">
-        <div class="ring-bg"></div>
-        <div class="reveal" style="--d:0">
-          <span class="stamp" id="coverSpanBadge">ISSUE 01 • MAY 19 – DEC 2026</span>
+      <!-- SLIDE 0: ANGELCORE COVER -->
+      <article class="slide active" data-theme="strawberry">
+        <div class="wings-hero pop" style="--d:0">
+          <svg class="bow-float" width="168" height="72" viewBox="0 0 168 72" fill="none">
+            <path d="M58 38C36 16 14 14 8 24C4 30 14 38 26 40C16 42 12 50 18 54C26 58 46 50 58 42" fill="#FFFDF9" stroke="#FF8EB8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M110 38C132 16 154 14 160 24C164 30 154 38 142 40C152 42 156 50 150 54C142 58 122 50 110 42" fill="#FFFDF9" stroke="#FF8EB8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M84 42C72 26 56 26 56 38C56 48 70 50 84 44C98 50 112 48 112 38C112 26 96 26 84 42Z" fill="#FF9BC0" stroke="#E8568A" stroke-width="2"/>
+            <path d="M82 44L72 64L80 58L84 64" fill="#FFB5D0" stroke="#E8568A" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M86 44L96 64L88 58L84 64" fill="#FFB5D0" stroke="#E8568A" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="84" cy="42" r="6" fill="#FFE6EF" stroke="#E8568A" stroke-width="2"/>
+            <path d="M84 18C84 12 78 10 78 15C78 19 84 23 84 23C84 23 90 19 90 15C90 10 84 12 84 18Z" fill="#E8568A"/>
+          </svg>
         </div>
-        <h1 class="h-xl reveal" style="--d:1">
-          OUR LOVE
-          <span class="serif" style="display:block; font-style:italic; font-size:62px; color:#D62849; line-height:0.84; margin:3px 0;">Wrapped</span>
-          IN PIXELS.
+
+        <div class="pop" style="--d:1; text-align:center;">
+          <span class="ribbon-tag" style="margin:0 auto 9px;">✦ MAY – NOVEMBER 2026 · ALL MONTHS ✦</span>
+        </div>
+
+        <h1 class="cover-title pop" style="--d:2">
+          Our Love
+          <em>Wrapped</em>
+          Scrapbook
         </h1>
-        <p class="sub reveal" style="--d:2" id="coverLead">
-          Every month from our first May 19 "Haiiii" through late-night sleep calls, 500-line love waves, virtual pets, and beating a 5-hour time difference.
+
+        <div class="cover-kaomoji pop" style="--d:3">
+          ˚₊‧꒰ა Chrishy &amp; My Angel Edda ໒꒱ ‧₊˚<br>
+          <span style="font-size:13px; opacity:0.82;">｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡ · 7 Months &amp; Counting</span>
+        </div>
+
+        <p class="desc pop" style="--d:4; text-align:center;">
+          From Day One's instant wifey speedrun to Aerith face reveals, 48-hour Discord calls, Mega Neon ducks, Bocchi cosplays, and midnight piano covers—all kept safe here for you.
         </p>
 
-        <div class="cover-cta-stack reveal" style="--d:3">
-          <button class="start-primary" id="startWithMusic" type="button">♫ PLAY LOVE.MP3 &amp; START WRAPPED →</button>
-          <div class="cover-dual-row">
-            <button class="start-secondary" id="coverLoadChat" type="button">📂 LOAD FULL .TXT</button>
-            <button class="start-secondary" id="startSilent" type="button">START SILENT →</button>
-          </div>
-          <div class="data-pill" id="dataStatus">
-            Checking ./chat.txt • Or tap "Load Full .TXT" to parse all months!
-          </div>
-        </div>
-
-        <div class="marquee reveal" style="--d:4">
-          <div class="marquee-track">
-            &nbsp;✦ CHRISHY &amp; 𝑀𝓎 𝒜𝓃𝑔𝑒𝓁 𝐸𝒹𝒹𝒶 ✦ ALL MONTHS EDITION ✦ BUTTERFLIES EVERY DAY ✦ HERA • EEVEE • BOBBY • DUCKIE ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡ &nbsp;✦ CHRISHY &amp; 𝑀𝓎 𝒜𝓃𝑔𝑒𝓁 𝐸𝒹𝒹𝒶 ✦ ALL MONTHS EDITION ✦ BUTTERFLIES EVERY DAY ✦ HERA • EEVEE • BOBBY • DUCKIE ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡
-          </div>
-        </div>
-      </article>
-
-      <!-- SLIDE 1: ORIGIN + STICKER RAID -->
-      <article class="slide" data-theme="origin">
-        <div class="kicker reveal" style="--d:0" id="originKicker">01 / MAY 19, 2026 — WHERE IT BEGAN</div>
-        <h2 class="h-lg reveal" style="--d:1">
-          Claimed each other in <span class="serif" style="font-style:italic; font-size:40px; color:#FFE566;">60 seconds.</span>
-        </h2>
-        <p class="sub reveal" style="--d:2">
-          Zero small talk. Straight into marriage, 15 mystery deleted texts, and a 90+ sticker flood in 11 minutes flat.
-        </p>
-
-        <div class="slip-list">
-          <div class="slip l reveal" style="--d:3">
-            <div class="slip-h"><span>Angel Edda</span><span>20:16</span></div>
-            <div class="slip-b">Haiiii</div>
-          </div>
-          <div class="slip r reveal" style="--d:4">
-            <div class="slip-h"><span>Chrishy</span><span>20:16</span></div>
-            <div class="slip-b">Hellow who is thiss</div>
-          </div>
-          <div class="slip l reveal" style="--d:5">
-            <div class="slip-h"><span>Angel Edda</span><span>20:17</span></div>
-            <div class="slip-b">Your wifeeeee</div>
-          </div>
-          <div class="slip r reveal" style="--d:6">
-            <div class="slip-h"><span>Chrishy</span><span>20:17</span></div>
-            <div class="slip-b">AAAA YAAYAA HAII WIFEEE</div>
-          </div>
-        </div>
-
-        <button class="raid-btn reveal" style="--d:7" id="raidBtn" type="button">
-          ⚡ TAP TO REPLAY EDDA'S STICKER RAID (<span id="raidCount">0</span>)
+        <button class="start-heart-btn pop" style="--d:5" id="startMusicBtn" type="button">
+          ♫ Play love.mp3 &amp; Open Our Story ♡
+        </button>
+        <button class="cover-silent-btn pop" style="--d:6" id="startSilentBtn" type="button">
+          Open quietly without music →
         </button>
       </article>
 
-      <!-- SLIDE 2: ALL-MONTH INTERACTIVE CHART -->
-      <article class="slide" data-theme="pulse">
-        <div class="kicker reveal" style="--d:0">02 / ALL MONTHS BY THE NUMBERS</div>
-        <h2 class="h-lg reveal" style="--d:1" id="statsHeadline">Every month together.</h2>
-
-        <div class="kpi-row reveal" style="--d:2">
-          <div class="kpi-box">
-            <div class="kpi-val" id="kpiTotal">1,900+</div>
-            <div class="kpi-lbl">Total Texts</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-val" id="kpiSplit">51 / 49</div>
-            <div class="kpi-lbl">Chrishy / Edda</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-val" id="kpiStreak">22d</div>
-            <div class="kpi-lbl" id="kpiStreakLbl">Active Span</div>
-          </div>
-        </div>
-
-        <div class="chart-panel reveal" style="--d:3">
-          <div class="chart-top">
-            <span id="chartPrompt">TAP ANY BAR TO INSPECT</span>
-            <span style="color:#FF4D79;" id="peakBadge">PEAK: JUNE</span>
-          </div>
-          <div class="day-bars" id="dayBars"></div>
-          <div class="day-detail" id="dayDetail"></div>
-        </div>
-
-        <p class="sub reveal" style="--d:4" style="font-size:11.5px;" id="statsFooter">
-          Load your full WhatsApp <strong>.txt</strong> export to expand all months from May to December!
-        </p>
-      </article>
-
-      <!-- SLIDE 3: MINI-GAME — WHO SAID IT? -->
-      <article class="slide" data-theme="quiz">
-        <div class="kicker reveal" style="--d:0">03 / MINI-GAME — ALL-TIME QUOTES</div>
-        <h2 class="h-lg reveal" style="--d:1">Who actually said it?</h2>
-
-        <div class="quiz-card reveal" style="--d:2">
-          <div class="quiz-progress">
-            <span id="qRound">QUOTE 1 / 4</span>
-            <span id="qScore">SCORE: 0</span>
-          </div>
-          <div class="quiz-quote" id="qText">“Bird escaped the zoo I think lmao … No wait I'm dumb, its one of the water birds from the lake 💔”</div>
-          <div class="quiz-btns">
-            <button class="q-choice" id="btnChrishy" type="button">CHRISHY</button>
-            <button class="q-choice" id="btnEdda" type="button">ANGEL EDDA</button>
-          </div>
-          <div class="quiz-feedback" id="qFeedback">Tap a name to guess! (Auto-advance pauses while playing.)</div>
-        </div>
-      </article>
-
-      <!-- SLIDE 4: LOVE LEXICON + KISS CANNON -->
-      <article class="slide" data-theme="lexicon">
-        <div class="kicker reveal" style="--d:0">04 / OUR ALL-TIME VOCABULARY</div>
-        <h2 class="h-lg reveal" style="--d:1">Affection on <span class="serif" style="font-style:italic; font-size:40px; color:#FF8FB1;">repeat.</span></h2>
-        <p class="sub reveal" style="--d:2">
-          Live word &amp; nickname frequencies counted across your chat history:
+      <!-- SLIDE 1: DAY ONE SPEEDRUN -->
+      <article class="slide" data-theme="blush">
+        <span class="ribbon-tag pop" style="--d:0">🌸 01 / MAY 19, 2026</span>
+        <h2 class="title-lg pop" style="--d:1">Speedrunning marriage in 60 seconds.</h2>
+        <p class="desc pop" style="--d:2">
+          Zero small talk—instant wife status, 15 mysterious deleted texts (<em>Chrishy: "T-T"</em>), and a 90+ sticker avalanche in eleven minutes flat.
         </p>
 
-        <div class="lex-grid reveal" style="--d:3" id="lexGrid">
-          <span class="lex-chip">baby / babyy <b>260+</b></span>
-          <span class="lex-chip">I love you / ilysm <b>125+</b></span>
-          <span class="lex-chip">mwah / mwahmwah <b>82+</b></span>
-          <span class="lex-chip">hwhwhwh <b>45+</b></span>
-          <span class="lex-chip">missed you <b>38+</b></span>
-          <span class="lex-chip">cuddle <b>30+</b></span>
-          <span class="lex-chip">husband / wife <b>20+</b></span>
-          <span class="lex-chip">good kitty / puppy <b>26+</b></span>
+        <div class="bubble-stack">
+          <div class="bub her pop" style="--d:3"><small>My Angel Edda · 20:16</small>Haiiii</div>
+          <div class="bub him pop" style="--d:4"><small>Chrishy · 20:16</small>Hellow who is thiss</div>
+          <div class="bub her pop" style="--d:5"><small>My Angel Edda · 20:17</small>Your wifeeeee</div>
+          <div class="bub him pop" style="--d:6"><small>Chrishy · 20:17</small>AAAA YAAYAA HAII WIFEEE</div>
         </div>
 
-        <div class="kiss-widget reveal" style="--d:4">
+        <button class="pill-action pop" style="--d:7" id="raidBtn" type="button">
+          🎀 Tap to replay Edda's Sticker Raid (<span id="raidNum">0</span>)
+        </button>
+      </article>
+
+      <!-- SLIDE 2: 12-DATE FULL-YEAR TIMELINE -->
+      <article class="slide" data-theme="lavender">
+        <span class="ribbon-tag pop" style="--d:0">📖 02 / MAY – NOV TIMELINE</span>
+        <h2 class="title-lg pop" style="--d:1">Seven months of our favorite days.</h2>
+        <p class="desc pop" style="--d:2">Tap any ribbon from May through November to revisit that chapter:</p>
+
+        <div class="date-chips pop" style="--d:3" id="dateChips"></div>
+
+        <div class="memory-viewer pop" style="--d:4">
           <div>
-            <div style="font-family:'JetBrains Mono'; font-size:10px; color:#FF8FB1; font-weight:700;">VIRTUAL KISS DELIVERY</div>
-            <div style="font-size:12.5px; margin-top:2px;" id="kissStatus">"I'm sending kisses!!" → Tap to deliver!</div>
+            <div class="mv-date" id="mvDate"></div>
+            <div class="mv-title" id="mvTitle"></div>
+            <div class="mv-body" id="mvBody"></div>
           </div>
-          <button class="kiss-btn" id="kissBtn" type="button">MWAH (<span id="kissNum">0</span>)</button>
+          <div class="mv-quote" id="mvQuote"></div>
         </div>
       </article>
 
-      <!-- SLIDE 5: TIMEZONES & INTERACTIVE ALARM WALL -->
-      <article class="slide" data-theme="timezone">
-        <div class="kicker reveal" style="--d:0">05 / FIVE HOURS APART</div>
-        <h2 class="h-lg reveal" style="--d:1">
-          Your midnight, my <span class="serif" style="font-style:italic; font-size:40px; color:#FFC68A;">5 AM rush.</span>
-        </h2>
+      <!-- SLIDE 3: 8-ROUND "WHO SAID IT?" QUIZ -->
+      <article class="slide" data-theme="peach">
+        <span class="ribbon-tag pop" style="--d:0">🎲 03 / FULL-YEAR MEMORY QUIZ</span>
+        <h2 class="title-lg pop" style="--d:1">Who actually typed this?</h2>
 
-        <div class="clocks reveal" style="--d:2">
-          <div class="clock-box">
+        <div class="quiz-box pop" style="--d:2">
+          <div class="q-top">
+            <span id="qStep">Question 1 / 8</span>
+            <span id="qScore">Score: 0 ♡</span>
+          </div>
+          <div class="q-text" id="qText"></div>
+          <div class="q-grid">
+            <button class="q-btn" id="pickC" type="button">🐶 Chrishy</button>
+            <button class="q-btn" id="pickE" type="button">🐱 Angel Edda</button>
+          </div>
+          <div class="q-fb" id="qFb">Guess who typed this line in our chat! ♡</div>
+        </div>
+      </article>
+
+      <!-- SLIDE 4: FULL-YEAR LOVE LEXICON & KISS CANNON -->
+      <article class="slide" data-theme="rose">
+        <span class="ribbon-tag pop" style="--d:0">💌 04 / OUR LOVE LANGUAGE</span>
+        <h2 class="title-lg pop" style="--d:1">4,600+ logged texts of pure affection.</h2>
+        <p class="desc pop" style="--d:2">
+          Across May, June, July, September &amp; November, we traded <strong>1,000+ stickers &amp; voice notes</strong> and never stopped saying:
+        </p>
+
+        <div class="word-cloud pop" style="--d:3">
+          <span class="w-pill">baby / honeybun <b>800+</b></span>
+          <span class="w-pill">I love you / ilysm <b>320+</b></span>
+          <span class="w-pill">mwah / mwahmwah <b>240+</b></span>
+          <span class="w-pill">hwhwhwh <b>140+</b></span>
+          <span class="w-pill">missed you <b>110+</b></span>
+          <span class="w-pill">good boy / good girl <b>65+</b></span>
+          <span class="w-pill">cuddle <b>55+</b></span>
+          <span class="w-pill">wifebun / husband <b>VIP</b></span>
+          <span class="w-pill">Honig Bienchen <b>🐝</b></span>
+          <span class="w-pill">300-O "TOOOOOO" <b>Nov 10</b></span>
+        </div>
+
+        <div class="kiss-box pop" style="--d:4">
+          <div>
+            <div style="font-size:10px; font-weight:800; color:#E8568A;">VIRTUAL KISS &amp; CUDDLE EXPRESS</div>
+            <div style="font-size:12px; font-weight:700; margin-top:2px;" id="kissMsg">"Feel cuddled and kissed" → Tap to send!</div>
+          </div>
+          <button class="kiss-go" id="kissBtn" type="button">💋 Mwah (<span id="kissCount">0</span>)</button>
+        </div>
+      </article>
+
+      <!-- SLIDE 5: TIMEZONES, 48H CALLS & LIVE LOCATIONS -->
+      <article class="slide" data-theme="starlight">
+        <span class="ribbon-tag pop" style="--d:0; background:rgba(255,255,255,0.12);">🌙 05 / BEATING FIVE HOURS</span>
+        <h2 class="title-lg pop" style="--d:1">48-hour calls &amp; pinned maps.</h2>
+        <p class="desc pop" style="--d:2">
+          On July 7, Edda even guided her mom to reconnect her PC on Discord so our call hit <strong>2 full days</strong>—plus pinned live locations so neither of us ever worried.
+        </p>
+
+        <div class="clock-duo pop" style="--d:3">
+          <div class="c-card">
             <svg viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="44" fill="none" stroke="#FFC68A" stroke-width="2" opacity="0.45"/>
-              <line x1="50" y1="50" x2="67" y2="67" stroke="#FFF5E8" stroke-width="4" stroke-linecap="round"/>
-              <line x1="50" y1="50" x2="54" y2="20" stroke="#FFC68A" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="50" cy="50" r="4" fill="#FFC68A"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#FFD2E4" stroke-width="2.5" opacity="0.5"/>
+              <line x1="50" y1="50" x2="68" y2="66" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+              <line x1="50" y1="50" x2="54" y2="20" stroke="#FF9EC0" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="50" cy="50" r="4" fill="#FF9EC0"/>
             </svg>
-            <div class="clock-t" id="peakHourLeft">05:05</div>
-            <div class="clock-s">Chrishy • Early Mornings<br>&amp; Late-Night Goodnights</div>
+            <div class="c-time">05:00 WIB</div>
+            <div class="c-sub">Chrishy ☀️<br>School · 3D Lab · Goodmornings</div>
           </div>
-
-          <div style="font-family:'JetBrains Mono'; font-size:11px; color:#FFC68A; text-align:center;">
-            +5H<br>↔
-          </div>
-
-          <div class="clock-box">
+          <div style="text-align:center; font-size:12.5px; font-weight:700; color:#FFD2E4;">+5h<br>💞<br><small style="font-size:9px;">48h</small></div>
+          <div class="c-card">
             <svg viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="44" fill="none" stroke="#9EA8FF" stroke-width="2" opacity="0.45"/>
-              <line x1="50" y1="50" x2="50" y2="24" stroke="#FFF5E8" stroke-width="4" stroke-linecap="round"/>
-              <line x1="50" y1="50" x2="56" y2="18" stroke="#9EA8FF" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="50" cy="50" r="4" fill="#9EA8FF"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#C7B9FF" stroke-width="2.5" opacity="0.5"/>
+              <line x1="50" y1="50" x2="50" y2="24" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+              <line x1="50" y1="50" x2="56" y2="18" stroke="#C7B9FF" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="50" cy="50" r="4" fill="#C7B9FF"/>
             </svg>
-            <div class="clock-t" style="color:#9EA8FF;" id="peakHourRight">00:05</div>
-            <div class="clock-s">Edda • Berlin Walks<br>23k+ Steps &amp; Night Air</div>
+            <div class="c-time" style="color:#C7B9FF;">00:00 CET</div>
+            <div class="c-sub">Angel Edda 🌙<br>"husband" ↔ CarPlay stealth "Chris"</div>
           </div>
         </div>
 
-        <div class="alarm-wall reveal" style="--d:3">
-          <div style="font-family:'JetBrains Mono'; font-size:9px; color:#FFC68A; margin-bottom:6px; display:flex; justify-content:space-between;">
-            <span>EDDA'S EVERY-MINUTE ALARM WALL (TAP TO TOGGLE)</span>
-            <span id="alarmCount">4 ON</span>
+        <div class="alarm-box pop" style="--d:4">
+          <div style="font-size:9.8px; color:#FFD2E4; display:flex; justify-content:space-between; margin-bottom:4px; font-weight:700;">
+            <span>EDDA'S ALARM &amp; REMINDER WALL (TAP!)</span>
+            <span id="alStatus">4 ON</span>
           </div>
-          <div class="alarm-row"><span>07:00 <small style="opacity:0.6;">wake up for husband</small></span><div class="toggle" data-alarm></div></div>
-          <div class="alarm-row"><span>07:01 <small style="opacity:0.6;">fr wake up</small></span><div class="toggle" data-alarm></div></div>
-          <div class="alarm-row"><span>07:02 <small style="opacity:0.6;">pls no oversleep</small></span><div class="toggle" data-alarm></div></div>
-          <div class="alarm-row"><span>07:03 <small style="opacity:0.6;">"U think I have enough?"</small></span><div class="toggle" data-alarm></div></div>
-        </div>
-      </article>
-
-      <!-- SLIDE 6: CHAOS & TRANSLATION LORE -->
-      <article class="slide" data-theme="chaos">
-        <div class="kicker reveal" style="--d:0">06 / HALL OF COMEDY &amp; TYPOS</div>
-        <h2 class="h-lg reveal" style="--d:1">Lost in translation.</h2>
-
-        <div class="lore-cards">
-          <div class="lore-item reveal" style="--d:2">
-            <div class="lore-tag">GERMAN LESSONS 101</div>
-            <div class="lore-body"><strong>"Brotal"</strong> (brutal, but it's bread — Chrishy: <em>"brontal??"</em>), <strong>"Doch."</strong> (untranslatable attitude), and the 3-way spelling duel: <em>dopelganger → doppelganger → Dopelgänger</em>.</div>
-          </div>
-          <div class="lore-item reveal" style="--d:3">
-            <div class="lore-tag">EDDA VS. LAGGING KEYBOARD</div>
-            <div class="lore-body"><strong>"Good bot"</strong> → Boy. <strong>"Jess"</strong> → JEEZ. <strong>"Wat"</strong> → Eat. <strong>"cyddles"</strong> → Cuddles. Plus Chrishy Googling the phrase <em>"on purpose"</em> mid-sentence.</div>
-          </div>
-          <div class="lore-item reveal" style="--d:4">
-            <div class="lore-tag">SUNDAY IN GERMANY TRAGEDY</div>
-            <div class="lore-body">Craving strawberry milk after finishing the last pack, only to realize: <em>"FUCK Its sunday I can't buy any today."</em></div>
-          </div>
-          <div class="lore-item reveal" style="--d:5">
-            <div class="lore-tag">CHRISHY'S FLU RECORD</div>
-            <div class="lore-body">Survived <strong>60+ tissues</strong> and <strong>40–50 sneezes</strong> while still texting updates and cooking mushroom dinner.</div>
-          </div>
+          <div class="al-row"><span>07:00 <small style="opacity:0.65;">wake up for husband</small></span><div class="sw-pill" data-al></div></div>
+          <div class="al-row"><span>07:01 <small style="opacity:0.65;">no oversleeping!</small></span><div class="sw-pill" data-al></div></div>
+          <div class="al-row"><span>08:00 <small style="opacity:0.65;">"I'll call you at 8. Sharp."</small></span><div class="sw-pill" data-al></div></div>
+          <div class="al-row"><span>📌 Pin <small style="opacity:0.65;">"Warming pads &amp; black contacts"</small></span><div class="sw-pill" data-al></div></div>
         </div>
       </article>
 
-      <!-- SLIDE 7: VOICE, CALLS & MEMORY DECK -->
-      <article class="slide" data-theme="voice">
-        <div class="kicker reveal" style="--d:0">07 / CALLS &amp; SOFTEST LINES</div>
-        <h2 class="h-lg reveal" style="--d:1">Voice memorised.</h2>
+      <!-- SLIDE 6: JULY MAGIC — FACE REVEAL, BIRTHDAY & REAL NAME -->
+      <article class="slide" data-theme="blush">
+        <span class="ribbon-tag pop" style="--d:0">🎂 06 / JULY 5–7 MILESTONES</span>
+        <h2 class="title-lg pop" style="--d:1">The week that changed everything.</h2>
 
-        <div class="vinyl-wrap reveal" style="--d:2">
-          <div class="vinyl"></div>
-          <div style="font-size:12.5px; line-height:1.45;">
-            <strong>The 3-Minute Rule:</strong><br>
-            Friend sends a 16-minute voice note → Edda: <em>"I don't listen to voice messages over 3 minutes unless it's yours."</em>
+        <div class="note-grid">
+          <div class="sticky-note pop" style="--d:2">
+            <span class="sn-emoji">✨</span>
+            <div class="sn-title">Jul 5: Face Reveal</div>
+            <div class="sn-text"><em>"Best early birthday gift ever!"</em> Chrishy melted &amp; said she looks like <strong>Aerith from Final Fantasy</strong>.</div>
+          </div>
+          <div class="sticky-note pop" style="--d:3">
+            <span class="sn-emoji">🎁</span>
+            <div class="sn-title">Jul 7: Double Birthday</div>
+            <div class="sn-text">Wished happy 17th at <strong>00:00 WIB</strong> (<em>"Finally 16! Oops Fossil"</em>) AND again at <strong>00:00 CEST</strong>!</div>
+          </div>
+          <div class="sticky-note pop" style="--d:4">
+            <span class="sn-emoji">📱</span>
+            <div class="sn-title">Secret TikTok Gift</div>
+            <div class="sn-text"><strong>1lovehimmorethananything</strong>—wiped clean &amp; rebuilt just for Chrishy: <em>"The account is all for you."</em></div>
+          </div>
+          <div class="sticky-note pop" style="--d:5">
+            <span class="sn-emoji">💌</span>
+            <div class="sn-title">Ella → My Edda</div>
+            <div class="sn-text">July 7 at 00:38: trusted him with her real name &amp; real Snap. Chrishy: <em>"My Edda ♡"</em></div>
+          </div>
+          <div class="sticky-note wide pop" style="--d:6; background:#FFF8FB;">
+            <span class="sn-emoji" style="display:inline;">🏡</span>
+            <strong class="sn-title">Mom Approved! (Jul 5–7)</strong>
+            <div class="sn-text">Edda's mom said Chrishy can stay rent-free for an exchange visit &amp; always smiles when Edda yaps: <em>"omg he's so sweet."</em></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 7: EDDA'S BERLIN & COSPLAY ADVENTURES -->
+      <article class="slide" data-theme="mint">
+        <span class="ribbon-tag pop" style="--d:0">🌿 07 / BERLIN &amp; COSPLAY ERA</span>
+        <h2 class="title-lg pop" style="--d:1">Edda's 30k-step side quests.</h2>
+
+        <div class="note-grid">
+          <div class="sticky-note pop" style="--d:2">
+            <span class="sn-emoji">🎀</span>
+            <div class="sn-title">Pink Hair &amp; Wigs</div>
+            <div class="sn-text">June pink hair reveal, November teal/pink plans, <strong>Mesmerizer Miku</strong> &amp; bathtub-sized <strong>Bocchi</strong> wig!</div>
+          </div>
+          <div class="sticky-note pop" style="--d:3">
+            <span class="sn-emoji">🦔</span>
+            <div class="sn-title">Berlin Walks &amp; Birds</div>
+            <div class="sn-text">TV Tower, museums, a midnight hedgehog, the "escaped zoo bird", and snowy 1°C breath clouds.</div>
+          </div>
+          <div class="sticky-note pop" style="--d:4">
+            <span class="sn-emoji">🦕</span>
+            <div class="sn-title">Pusheen &amp; Pretzels</div>
+            <div class="sn-text">Flexing her Pusheen ramen bowl of Dino nuggies, warm pretzel sticks, matcha &amp; Flammkuchen.</div>
+          </div>
+          <div class="sticky-note pop" style="--d:5">
+            <span class="sn-emoji">💃</span>
+            <div class="sn-title">Cosplay Chaos</div>
+            <div class="sn-text">Eating burgers as Bocchi &amp; Ena, karaoke, Gangnam Style &amp; <em>"Miku's hair falls off in 4k!"</em></div>
+          </div>
+          <div class="sticky-note wide pop" style="--d:6; background:#FFFDF7;">
+            <span class="sn-emoji" style="display:inline;">🐝</span>
+            <strong class="sn-title">Childhood Nickname Lore (Nov 6)</strong>
+            <div class="sn-text">Mom calls her <strong>Honig Bienchen</strong> (Honey Bee) &amp; <strong>Moppi</strong>; Grandma calls her <strong>Schnatterienchen</strong>—plus a heart-shaped rock from a pirate hotel!</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 8: CHRISHY'S DAILY DEVOTION -->
+      <article class="slide" data-theme="sky">
+        <span class="ribbon-tag pop" style="--d:0">☁️ 08 / CHRISHY'S DEVOTION</span>
+        <h2 class="title-lg pop" style="--d:1">Always showing up for his wifey.</h2>
+
+        <div class="note-grid">
+          <div class="sticky-note pop" style="--d:2">
+            <span class="sn-emoji">⚙️</span>
+            <div class="sn-title">School &amp; 3D Lab</div>
+            <div class="sn-text">86.67 Math, library stacks, 3D printing, Katakana drills &amp; live-calling her during moving-door lab!</div>
+          </div>
+          <div class="sticky-note pop" style="--d:3">
+            <span class="sn-emoji">💪</span>
+            <div class="sn-title">The 40kg Gallon Proof</div>
+            <div class="sn-text">Proved he carries two 20kg water gallons upstairs 5× so he can definitely carry her to catch her train.</div>
+          </div>
+          <div class="sticky-note pop" style="--d:4">
+            <span class="sn-emoji">✍️</span>
+            <div class="sn-title">Name on His Hand</div>
+            <div class="sn-text"><em>"I even write your name on my hand everyday so I keep remembering about you."</em> (Nov 9)</div>
+          </div>
+          <div class="sticky-note pop" style="--d:5">
+            <span class="sn-emoji">🤧</span>
+            <div class="sn-title">100-Sneeze Survivor</div>
+            <div class="sn-text">60-tissue June flu &amp; 100+ Nov sneezes, still editing TikToks &amp; planning a green Edda YouTube Music app!</div>
+          </div>
+          <div class="sticky-note wide pop" style="--d:6; background:#FFFDF6;">
+            <span class="sn-emoji" style="display:inline;">⏳</span>
+            <strong class="sn-title">Madoka to My Homura (Nov 3)</strong>
+            <div class="sn-text">Daydreamed in class about turning back time just to treat her even better. Edda: <em>"Homura 2.0"</em>—and switched to a Madoka pfp!</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 9: COMEDY HALL, TYPOS & BRAINROT -->
+      <article class="slide" data-theme="butter">
+        <span class="ribbon-tag pop" style="--d:0">🍞 09 / FUNNIEST ARCHIVE MOMENTS</span>
+        <h2 class="title-lg pop" style="--d:1">Brotal, kirkentine &amp; pure chaos.</h2>
+
+        <div class="dict-stack">
+          <div class="dict-card pop" style="--d:2">
+            <div class="dict-word">German Class · Brotal · Ohne Spaß</div>
+            <div class="dict-def"><strong>"Brotal"</strong> (brutal bread), <strong>"Doch."</strong> (attitude), Grandpa's <strong>"Erst die Arbeit, dann das Vergnügen"</strong>, and Toothless (<em>Ohne Zahn</em>) turned into <strong>"Ohne Spaß"</strong> (no fun)!</div>
+          </div>
+          <div class="dict-card pop" style="--d:3">
+            <div class="dict-word">Hall of Legendary Typos</div>
+            <div class="dict-def"><strong>"Vegetable app"</strong> (Widgetable) · <strong>"What'd U but?!"</strong> ×4 · <strong>"Good bot / Jess"</strong> · <strong>"isollepemy / msshjamwagwnwm"</strong> · <strong>"bibe / Vine / Vibe"</strong> · <strong>"Iklnsleepnolwokeomite"</strong>.</div>
+          </div>
+          <div class="dict-card pop" style="--d:4">
+            <div class="dict-word">akito's left toe · Tutankhamun · 6 7</div>
+            <div class="dict-def">Grandma's iPad PJSK account, Chrishy's <strong>"Mom-safe Tutankhamun"</strong> voice test, Grandma texting Edda about <strong>6 7</strong>, and <strong>Smart / Yellow Car</strong> bonk warfare!</div>
+          </div>
+          <div class="dict-card pop" style="--d:5">
+            <div class="dict-word">Sneow · Snat · Pearcato · Kirkentine</div>
+            <div class="dict-def">Peak Sept–Nov brainrot chains, <em>"wanna be my kirkentine"</em>, and bus Wi-Fi requiring Wi-Fi to open the login page 🤡.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 10: INTERACTIVE NOVEMBER PIANO CORNER -->
+      <article class="slide" data-theme="lavender">
+        <span class="ribbon-tag pop" style="--d:0">🎹 10 / NOVEMBER PIANO ERA</span>
+        <h2 class="title-lg pop" style="--d:1">You play right hand, I'll play left.</h2>
+        <p class="desc pop" style="--d:2">
+          From learning <strong>Alex G</strong> in 20 minutes to <em>DDLC</em>, <em>Gravity Falls</em>, <em>Bosu 8</em>, and even <em>Thick of It</em> (<em>"Why not"</em>)—while your dad smiled listening from his room.
+        </p>
+
+        <div class="piano-card pop" style="--d:3">
+          <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:800; color:#7A56B8;">
+            <span>MINI DUET KEYBOARD (TAP KEYS!)</span>
+            <span id="pianoNote">READY ♫</span>
+          </div>
+          <div class="piano-keys" id="pianoKeys">
+            <button class="p-key" data-f="261.63" data-n="C4" type="button">C</button>
+            <button class="p-key" data-f="293.66" data-n="D4" type="button">D</button>
+            <button class="p-key" data-f="329.63" data-n="E4" type="button">E</button>
+            <button class="p-key" data-f="349.23" data-n="F4" type="button">F</button>
+            <button class="p-key" data-f="392.00" data-n="G4" type="button">G</button>
+            <button class="p-key" data-f="440.00" data-n="A4" type="button">A</button>
+            <button class="p-key" data-f="493.88" data-n="B4" type="button">B</button>
+            <button class="p-key" data-f="523.25" data-n="C5" type="button">C5</button>
+          </div>
+          <div class="piano-foot">
+            <span style="font-size:11px; font-weight:700; color:#5C4285;">"I wanna learn piano with you"</span>
+            <button class="md-btn primary" id="demoTuneBtn" type="button">✨ Play Lullaby</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 11: VOICE NOTES & 10-QUOTE LOVE DECK -->
+      <article class="slide" data-theme="rose">
+        <span class="ribbon-tag pop" style="--d:0">💿 11 / SOFTEST PROMISES</span>
+        <h2 class="title-lg pop" style="--d:1">Memorised by heart.</h2>
+
+        <div class="vinyl-row pop" style="--d:2">
+          <div class="pink-vinyl"></div>
+          <div style="font-size:12px; line-height:1.43; font-weight:600;">
+            <strong>The 3-Minute Rule &amp; Safe Haven:</strong><br>
+            <em>"I don't listen to voice messages over 3 minutes unless it's yours."</em> — plus Nov 3: <em>"I think this is my first healthy relationship."</em>
           </div>
         </div>
 
-        <div class="quote-deck reveal" style="--d:3" id="quoteDeck">
-          <div class="qd-text" id="qdText">“The fact that you exist helps.”</div>
-          <div class="qd-meta">
-            <span id="qdAuthor">ANGEL EDDA • JUNE 3, 22:30</span>
-            <span id="qdTap">TAP FOR NEXT (1/5) →</span>
+        <div class="love-note-deck pop" style="--d:3" id="quoteDeck">
+          <div class="lnd-quote" id="qdText">“The fact that you exist helps.”</div>
+          <div class="lnd-foot">
+            <span id="qdWho">Angel Edda · June 3</span>
+            <span id="qdNext">Tap for next (1/10) ♡</span>
           </div>
         </div>
 
-        <p class="sub reveal" style="--d:4" style="font-size:12px;">
-          Plus staying on Instagram sleep calls straight through morning prep just to stay close a little longer.
+        <p class="desc pop" style="--d:4; font-size:11.5px; text-align:center;">
+          Tap the card above to flip through 10 of our softest lines from May to November 💌
         </p>
       </article>
 
-      <!-- SLIDE 8: INTERACTIVE JUNE 7 WAVE -->
-      <article class="slide" data-theme="wave">
-        <div class="kicker reveal" style="--d:0">08 / MOST DEVOTED TEXT • JUNE 7, 16:15</div>
-        <h2 class="h-lg reveal" style="--d:1">
-          The <span class="serif" style="font-style:italic; font-size:40px; color:#FFB5D1;">500-Line</span> Wave.
-        </h2>
-        <p class="sub reveal" style="--d:2">
-          When the call disconnected, Chrishy crafted a giant scrolling ocean of love—then modestly added <em>"you dont have to open it :3"</em>.
+      <!-- SLIDE 12: INTERACTIVE ELLA / EDDA WAVE OCEAN -->
+      <article class="slide" data-theme="starlight">
+        <span class="ribbon-tag pop" style="--d:0; background:rgba(255,255,255,0.12);">🌊 12 / JUNE 7 → FOREVER</span>
+        <h2 class="title-lg pop" style="--d:1">The 500-Line Love Ocean.</h2>
+        <p class="desc pop" style="--d:2">
+          Started on June 7 as <em>"I love you soo much Ella"</em> (<em>"you dont have to open it :3"</em>)—and grew into calling you <strong>My Edda</strong> forever.
         </p>
 
-        <div class="wave-stage reveal" style="--d:3" id="waveStage">
+        <div class="wave-frame pop" style="--d:3" id="waveStage">
           <canvas id="waveCanvas"></canvas>
-          <div class="wave-badge">
-            <span>DRAG / MOVE TO RIPPLE THE WAVE</span>
-            <span>6/7/26 • 16:15</span>
+          <div class="wave-hint">
+            <span>✨ Drag or touch to ripple</span>
+            <span id="waveStamp">6/7/26 · 16:15</span>
+          </div>
+        </div>
+
+        <button class="wave-toggle pop" style="--d:4" id="waveNameBtn" type="button">
+          ✨ Switch Wave: Ella ↔ Edda
+        </button>
+      </article>
+
+      <!-- SLIDE 13: SOULMATES, ZODIACS & PET ZOO -->
+      <article class="slide" data-theme="peach">
+        <span class="ribbon-tag pop" style="--d:0">🦋 13 / SOULMATES &amp; OUR ZOO</span>
+        <h2 class="title-lg pop" style="--d:1">Officially meant to be.</h2>
+
+        <div class="match-card pop" style="--d:2">
+          <div class="mc-head">
+            <div style="font-size:9.5px; font-weight:700; color:#C4643B;">POOMANG EXACT MATCH · ZODIAC HIGH COMPATIBILITY</div>
+            <div class="serif" style="font-size:18px; font-weight:800; color:#D6457E; margin-top:2px;">The Butterflies-Every-Day Lover 🦋</div>
+          </div>
+          <div class="mc-pair">
+            <div class="mc-col">
+              <div style="font-size:9px; font-weight:700; opacity:0.65;">CHRISHY · JUL 7 (CANCER ♋)</div>
+              <div style="font-size:13.5px; font-weight:800;">Free-Spirit Mutt 🐶</div>
+            </div>
+            <div class="mc-col">
+              <div style="font-size:9px; font-weight:700; opacity:0.65;">EDDA · SEP 17 (VIRGO ♍)</div>
+              <div style="font-size:13.5px; font-weight:800;">Shy Kitty 🐱</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pet-box pop" style="--d:3">
+          <div style="display:flex; justify-content:space-between; font-size:9.8px; font-weight:800; color:#D4477B;">
+            <span>FAMILY ROLL CALL (TAP TO PET!)</span>
+            <span id="petStatus">ALL HAPPY ♡</span>
+          </div>
+          <div class="pet-row">
+            <button class="pet-btn" data-pet="Hera" type="button">🐾 Hera</button>
+            <button class="pet-btn" data-pet="Eevee" type="button">✨ Eevee</button>
+            <button class="pet-btn" data-pet="Bobby" type="button">🐻 Bobby</button>
+            <button class="pet-btn" data-pet="Mega Neon Duck" type="button">🦆 Mega Duck</button>
+            <button class="pet-btn" data-pet="Pancake Guinea Pig" type="button">🐹 Guinea Pig</button>
+            <button class="pet-btn" data-pet="Emma the Blind Cat" type="button">🐈 Emma</button>
+            <button class="pet-btn" data-pet="Chinchillas Luna &amp; Ella" type="button">🐭 Luna &amp; Ella</button>
+          </div>
+          <div class="egg-row">
+            <div style="font-size:11px; font-weight:700;" id="eggOut"><strong>Fox Hunt:</strong> "all i get is bear &amp; duck"</div>
+            <button class="egg-btn" id="hatchBtn" type="button">🥚 Hatch Egg</button>
+          </div>
+        </div>
+
+        <div class="pop" style="--d:4; text-align:center; font-size:14.5px; font-weight:700; margin-top:7px; color:#A85038;">
+          ໒꒰˶• ༝ •˶꒱১₊˚ &nbsp; ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡ &nbsp; "ussss"
+        </div>
+      </article>
+
+      <!-- SLIDE 14: SHARED MIXTAPE, GAMES & FOOD SWAP -->
+      <article class="slide" data-theme="sky">
+        <span class="ribbon-tag pop" style="--d:0">🎧 14 / SONGS, GAMES &amp; SNACKS</span>
+        <h2 class="title-lg pop" style="--d:1">Our shared universe.</h2>
+
+        <div class="mix-stack">
+          <div class="mix-item pop" style="--d:2">
+            <div>
+              <div style="font-size:12.5px; font-weight:800;">Chrishy's Hatsune Miku MV</div>
+              <div style="font-size:10.5px; opacity:0.75;">"I'll add it to my playlist actually :)"</div>
+            </div>
+            <a class="yt-pill" href="https://youtu.be/2BwBBh5A7eY" target="_blank" rel="noopener">Listen ↗</a>
+          </div>
+          <div class="mix-item pop" style="--d:3">
+            <div>
+              <div style="font-size:12.5px; font-weight:800;">Edda's 12-Year-Old Hidden Gem</div>
+              <div style="font-size:10.5px; opacity:0.75;">"terrifying, but instrument &amp; vocal is so good"</div>
+            </div>
+            <a class="yt-pill" href="https://youtu.be/XdSQ2VR6O44" target="_blank" rel="noopener">Listen ↗</a>
+          </div>
+          <div class="mix-item pop" style="--d:4">
+            <div>
+              <div style="font-size:12.5px; font-weight:800;">Late-Night Call Tracks (May &amp; Jul)</div>
+              <div style="font-size:10.5px; opacity:0.75;">Laufey · <em>Von hier an blind</em> · <em>Sienna</em> · <em>No One Noticed</em></div>
+            </div>
+            <a class="yt-pill" href="https://youtu.be/WzeRO0z2IoM" target="_blank" rel="noopener">Play ↗</a>
+          </div>
+          <div class="mix-item pop" style="--d:5">
+            <div>
+              <div style="font-size:12.5px; font-weight:800;">🎮 Game Night Rotation</div>
+              <div style="font-size:10.5px; opacity:0.75;">PJSK (<em>Jinsei</em> &amp; <em>Yaminabe</em>) · Adopt Me (16-duck Mega Neon!) · Morimens · Gakuran · Sword × Staff · YanSim</div>
+            </div>
+          </div>
+          <div class="mix-item pop" style="--d:6; background:#FFF6FA; border-color:#FFB3CF;">
+            <div>
+              <div style="font-size:12.5px; font-weight:800; color:#D4477B;">🍜 ID ↔ DE Food Swap List</div>
+              <div style="font-size:10.5px; opacity:0.85;">Mie Tek Tek, fried rice &amp; KitKat drinks ↔ Flammkuchen, garden berries, pretzel sticks, matcha &amp; Wiener Würstchen!</div>
+            </div>
           </div>
         </div>
       </article>
 
-      <!-- SLIDE 9: SOULMATES, PETS & FOX GACHA -->
-      <article class="slide" data-theme="soulmate">
-        <div class="kicker reveal" style="--d:0">09 / SOULMATE REPORT &amp; VIRTUAL KIDS</div>
-        <h2 class="h-lg reveal" style="--d:1">Certified match.</h2>
+      <!-- SLIDE 15: FUTURE PROMISES & OUR HOME -->
+      <article class="slide" data-theme="mint">
+        <span class="ribbon-tag pop" style="--d:0">💍 15 / OUR FUTURE BUCKET LIST</span>
+        <h2 class="title-lg pop" style="--d:1">Everything waiting for us IRL.</h2>
 
-        <div class="swiss-card reveal" style="--d:2">
-          <div class="sw-top">
-            <div class="sw-k">POOMANG LOVE TEST • EXACT SAME RESULT</div>
-            <div class="sw-v" style="font-size:17px; color:#C91D48;">The Butterflies-Every-Day Lover 🦋</div>
+        <div class="note-grid">
+          <div class="sticky-note pop" style="--d:2">
+            <span class="sn-emoji">💇‍♀️</span>
+            <div class="sn-title">VIP Braiding Rights</div>
+            <div class="sn-text"><em>"I hate people braiding my hair, but I'd let you. Rights only you and my grandma have."</em></div>
           </div>
-          <div class="sw-row">
-            <div class="sw-cell">
-              <div class="sw-k">CHRISHY</div>
-              <div class="sw-v">Free-Spirit Mutt 🐶</div>
-            </div>
-            <div class="sw-cell">
-              <div class="sw-k">ANGEL EDDA</div>
-              <div class="sw-v">Shy Kitty 🐱</div>
-            </div>
+          <div class="sticky-note pop" style="--d:3">
+            <span class="sn-emoji">🎭</span>
+            <div class="sn-title">Couple Cosplays</div>
+            <div class="sn-text">Kangel &amp; Ame, +Boy &amp; Rotten Girl, and filling our camera roll with silly dance videos!</div>
           </div>
-        </div>
-
-        <div class="pet-widget reveal" style="--d:3">
-          <div style="font-family:'JetBrains Mono'; font-size:9px; color:#F7B2D9; display:flex; justify-content:space-between;">
-            <span>CO-PARENTING ROLL CALL (TAP TO PET)</span>
-            <span id="petStatus">ALL HAPPY ♥</span>
+          <div class="sticky-note pop" style="--d:4">
+            <span class="sn-emoji">🐍</span>
+            <div class="sn-title">Our Future Pet House</div>
+            <div class="sn-text">Raising kittens together, a fluffy chinchilla, a puppy, and a tiny white snake!</div>
           </div>
-          <div class="pet-pills">
-            <button class="pet-chip" data-pet="Hera" type="button">🐾 Hera</button>
-            <button class="pet-chip" data-pet="Eevee" type="button">✨ Eevee</button>
-            <button class="pet-chip" data-pet="Bobby" type="button">🐻 Bobby</button>
-            <button class="pet-chip" data-pet="Duckie" type="button">🦆 Duckie</button>
+          <div class="sticky-note pop" style="--d:5">
+            <span class="sn-emoji">💎</span>
+            <div class="sn-title">Shinier Than Diamond</div>
+            <div class="sn-text">A shiny ring, mysterious old museums, Christmas markets &amp; watching YouTube with English subs.</div>
           </div>
-          <div class="gacha-row">
-            <div style="font-size:11px; line-height:1.35;" id="gachaOut">
-              <strong>Fox Hunt:</strong> "all i get is bear and duck"
-            </div>
-            <button class="gacha-btn" id="hatchBtn" type="button">🥚 HATCH EGG</button>
-          </div>
-        </div>
-
-        <div class="reveal" style="--d:4; text-align:center; font-family:'JetBrains Mono'; font-size:15px; margin-top:10px; font-weight:700;">
-          ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡ &nbsp;·&nbsp; "ussss"
-        </div>
-      </article>
-
-      <!-- SLIDE 10: SOUNDTRACK & SHARED UNIVERSE -->
-      <article class="slide" data-theme="universe">
-        <div class="kicker reveal" style="--d:0">10 / SHARED MIXTAPE &amp; SIDE QUESTS</div>
-        <h2 class="h-lg reveal" style="--d:1">Everything we traded.</h2>
-
-        <div class="mix-list">
-          <div class="mix-row reveal" style="--d:2">
-            <span class="mix-n">01</span>
-            <div>
-              <div class="mix-t">Chrishy's Hatsune Miku MV</div>
-              <div class="mix-s">"I'll add it to my playlist actually"</div>
-            </div>
-            <a class="yt-link" href="https://youtu.be/2BwBBh5A7eY" target="_blank" rel="noopener">OPEN ↗</a>
-          </div>
-          <div class="mix-row reveal" style="--d:3">
-            <span class="mix-n">02</span>
-            <div>
-              <div class="mix-t">Edda's 12-Year-Old Hidden Gem</div>
-              <div class="mix-s">"terrifying, but instrument &amp; vocal is so good"</div>
-            </div>
-            <a class="yt-link" href="https://youtu.be/XdSQ2VR6O44" target="_blank" rel="noopener">OPEN ↗</a>
-          </div>
-          <div class="mix-row reveal" style="--d:4">
-            <span class="mix-n">03</span>
-            <div>
-              <div class="mix-t">Edda's May 26 Track Share</div>
-              <div class="mix-s">Mid-call music swap</div>
-            </div>
-            <a class="yt-link" href="https://youtu.be/b2NTglk9tvI" target="_blank" rel="noopener">OPEN ↗</a>
-          </div>
-          <div class="mix-row reveal" style="--d:5">
-            <span class="mix-n">04</span>
-            <div>
-              <div class="mix-t">PJSK, Sonolus &amp; Morimens</div>
-              <div class="mix-s">Clearing Jinsei, playing Propose, Saya pull &amp; figurines</div>
-            </div>
-            <span style="font-family:'JetBrains Mono'; font-size:9px; font-weight:700;">GAMES</span>
-          </div>
-          <div class="mix-row reveal" style="--d:6; border-bottom:none;">
-            <span class="mix-n">05</span>
-            <div>
-              <div class="mix-t">Future Bucket List</div>
-              <div class="mix-s">Teleportation, old museum dates, wedding &amp; IRL cuddles</div>
-            </div>
-            <span style="font-family:'JetBrains Mono'; font-size:9px; font-weight:700;">SOON</span>
+          <div class="sticky-note wide pop" style="--d:6; background:#FFF8FB;">
+            <span class="sn-emoji" style="display:inline;">🤍</span>
+            <strong class="sn-title">The Softest Promise of All</strong>
+            <div class="sn-text">Safe touch whenever you want it, bathroom gossip sessions, endless IRL cuddles, and celebrating every birthday alone together.</div>
           </div>
         </div>
       </article>
 
-      <!-- SLIDE 11: KEEPSAKE POSTER -->
-      <article class="slide" data-theme="poster">
-        <div class="kicker reveal" style="--d:0">11 / COLLECTIBLE KEEPSAKE</div>
+      <!-- SLIDE 16: POLAROID MEMORY WALL -->
+      <article class="slide" data-theme="blush">
+        <span class="ribbon-tag pop" style="--d:0">📸 16 / LITTLE POLAROIDS</span>
+        <h2 class="title-lg pop" style="--d:1">Moments I keep close.</h2>
 
-        <div class="poster reveal" style="--d:1" id="posterCard">
-          <div class="p-head">
-            <span>WHATSAPP WRAPPED '26</span>
-            <span id="posterDateRange">MAY 19 – DEC 2026</span>
+        <div class="polaroid-grid">
+          <div class="polaroid pop" style="--d:2; --rot:-2.5deg;">
+            <div class="pol-img-wrap" id="pol1">
+              <img src="./photo1.jpg" alt="Memory 1" onerror="this.parentElement.classList.add('missing')">
+              <div class="pol-fallback">
+                <span style="font-size:28px;">🎀</span>
+                <span>Pink Hair &amp;<br>Bocchi Fits</span>
+              </div>
+            </div>
+            <div class="pol-cap">my gorgeous wife ♡</div>
           </div>
-          <div class="p-title">
-            Chrishy <span style="font-style:italic; color:var(--p-accent, #D62849);">&amp;</span> Angel Edda
+
+          <div class="polaroid pop" style="--d:3; --rot:2deg;">
+            <div class="pol-img-wrap" id="pol2">
+              <img src="./photo2.jpg" alt="Memory 2" onerror="this.parentElement.classList.add('missing')">
+              <div class="pol-fallback">
+                <span style="font-size:28px;">🌙</span>
+                <span>48-Hour Calls<br>&amp; Video Dates</span>
+              </div>
+            </div>
+            <div class="pol-cap">sleeping on call</div>
           </div>
-          <div class="p-grid">
-            <div><div class="p-k">TOTAL TEXTS</div><div class="p-v" id="posterTotal">1,900+ (51/49)</div></div>
-            <div><div class="p-k">LOVE QUIZ</div><div class="p-v">Butterflies Lover</div></div>
-            <div><div class="p-k">ANIMAL DUO</div><div class="p-v">Mutt × Shy Kitty</div></div>
-            <div><div class="p-k">VIRTUAL FAMILY</div><div class="p-v">Hera, Eevee, Bobby</div></div>
-            <div><div class="p-k">PEAK MONTH</div><div class="p-v" id="posterPeak">June • Pink Hair</div></div>
-            <div><div class="p-k">ACTIVE STREAK</div><div class="p-v" id="posterStreak">22 Days &amp; Counting</div></div>
+
+          <div class="polaroid pop" style="--d:4; --rot:1.8deg;">
+            <div class="pol-img-wrap" id="pol3">
+              <img src="./photo3.jpg" alt="Memory 3" onerror="this.parentElement.classList.add('missing')">
+              <div class="pol-fallback">
+                <span style="font-size:28px;">🐾</span>
+                <span>Hera, Mega Duck<br>&amp; Emma the Cat</span>
+              </div>
+            </div>
+            <div class="pol-cap">our cute zoo</div>
           </div>
-          <div class="p-foot">
-            “I love every part of you, every side of you, every thing of you.”
+
+          <div class="polaroid pop" style="--d:5; --rot:-1.8deg;">
+            <div class="pol-img-wrap" id="pol4">
+              <img src="./photo4.jpg" alt="Memory 4" onerror="this.parentElement.classList.add('missing')">
+              <div class="pol-fallback">
+                <span style="font-size:28px;">💌</span>
+                <span>May – Nov 2026<br>&amp; Forever More</span>
+              </div>
+            </div>
+            <div class="pol-cap">｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 17: OFFICIAL 2026 LOVE CERTIFICATE + PNG EXPORT -->
+      <article class="slide" data-theme="strawberry">
+        <span class="ribbon-tag pop" style="--d:0">🎀 17 / 2026 LOVE CERTIFICATE</span>
+
+        <div class="cert-card pop" style="--d:1" id="certCard">
+          <div class="cert-top">
+            <div style="font-size:9.8px; font-weight:800; letter-spacing:0.1em; color:var(--c-accent,#E8568A);">˚₊‧꒰ა OFFICIAL LOVE WRAPPED · ALL MONTHS ໒꒱ ‧₊˚</div>
+            <div class="serif" style="font-size:26px; font-weight:800; margin-top:2px;">Chrishy &amp; Angel Edda</div>
+            <div style="font-size:10px; opacity:0.72; font-weight:700;">May 19 – Nov 15, 2026 · Cancer ♋ × Virgo ♍</div>
+          </div>
+
+          <div class="cert-grid">
+            <div><div class="cg-k">Logged Archive</div><div class="cg-v">4,600+ Texts · 7 Mos</div></div>
+            <div><div class="cg-k">Longest Call</div><div class="cg-v">48 Hours (2 Days!)</div></div>
+            <div><div class="cg-k">Soulmate Match</div><div class="cg-v">Butterflies Lover 🦋</div></div>
+            <div><div class="cg-k">Our Dynamic</div><div class="cg-v">Madoka × Homura 🎀</div></div>
+            <div><div class="cg-k">VIP Perks</div><div class="cg-v">Braiding &amp; Piano Duets</div></div>
+            <div><div class="cg-k">Next Quest</div><div class="cg-v">Berlin &amp; IRL Cuddles</div></div>
+          </div>
+
+          <div class="cert-foot">
+            “In a room full of people dear to me, I'd look for you first.”
           </div>
         </div>
 
-        <div class="swatches reveal" style="--d:2">
-          <button class="sw-btn active" data-p="cream" style="background:linear-gradient(135deg,#FFFBF3 50%,#D62849 50%)" title="Archival Cherry"></button>
-          <button class="sw-btn" data-p="midnight" style="background:linear-gradient(135deg,#141118 50%,#FFB5D1 50%)" title="Midnight Rose"></button>
-          <button class="sw-btn" data-p="matcha" style="background:linear-gradient(135deg,#D8F352 50%,#161412 50%)" title="Acid Matcha"></button>
-          <button class="sw-btn" data-p="cobalt" style="background:linear-gradient(135deg,#1D3EFF 50%,#FFE566 50%)" title="Cobalt Pop"></button>
-          <button class="sw-btn" data-p="news" style="background:linear-gradient(135deg,#EAE6DF 50%,#161315 50%)" title="Berlin Newsprint"></button>
+        <div class="swatches pop" style="--d:2" aria-label="Choose card style">
+          <button class="sw-dot active" data-c="strawberry" style="background:linear-gradient(135deg,#FFF6F9 50%,#FF7BA9 50%)" title="Strawberry Milk"></button>
+          <button class="sw-dot" data-c="angel" style="background:linear-gradient(135deg,#F3EEFF 50%,#9B7EE8 50%)" title="Angel Cloud"></button>
+          <button class="sw-dot" data-c="matcha" style="background:linear-gradient(135deg,#F2FAE8 50%,#6BBF73 50%)" title="Matcha Cream"></button>
+          <button class="sw-dot" data-c="starlight" style="background:linear-gradient(135deg,#22192E 50%,#FF9EC0 50%)" title="Starlight Plum"></button>
         </div>
 
-        <div class="final-btns reveal" style="--d:3">
-          <button class="f-btn" id="savePng" type="button">SAVE POSTER PNG</button>
-          <button class="f-btn alt" id="replayAll" type="button">REPLAY ↻</button>
+        <div class="end-btns pop" style="--d:3">
+          <button class="end-btn" id="savePng" type="button">♡ Save Card PNG</button>
+          <button class="end-btn alt" id="replayBtn" type="button">↻ Replay Story</button>
         </div>
       </article>
 
     </section>
 
-    <!-- Bottom Controls -->
     <footer class="foot">
-      <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous">
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button class="nav-circle" id="prevBtn" type="button" aria-label="Previous">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <span id="counter">01 / 12</span>
-      <button class="nav-btn" id="nextBtn" type="button" aria-label="Next">
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="counter">01 / 18</span>
+      <button class="nav-circle" id="nextBtn" type="button" aria-label="Next">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </footer>
   </main>
@@ -1578,514 +1925,182 @@
 
 <script>
   /* =====================================================================
-     1. PER-SLIDE EDITORIAL PALETTES
+     1. SOFT KAWAII PASTEL PALETTES
      ===================================================================== */
   const THEMES = {
-    cover:    { fBg: '#F6F1E7', fInk: '#161315', pBg: '#E5DCD0', dInk: '#161315' },
-    origin:   { fBg: '#1D3EFF', fInk: '#FAF7F0', pBg: '#10249E', dInk: '#FAF7F0' },
-    pulse:    { fBg: '#D8F352', fInk: '#161412', pBg: '#BCD63C', dInk: '#161412' },
-    quiz:     { fBg: '#FF784F', fInk: '#1A1412', pBg: '#DC5C36', dInk: '#FFF5EB' },
-    lexicon:  { fBg: '#1C1119', fInk: '#FFF0F5', pBg: '#10090E', dInk: '#FF8FB1' },
-    timezone: { fBg: '#131224', fInk: '#FFF5E8', pBg: '#0A0914', dInk: '#FFC68A' },
-    chaos:    { fBg: '#F4CE59', fInk: '#181412', pBg: '#D8B342', dInk: '#181412' },
-    voice:    { fBg: '#E56B4E', fInk: '#1A1615', pBg: '#C45338', dInk: '#FFF4EB' },
-    wave:     { fBg: '#141118', fInk: '#F7EEF2', pBg: '#09070B', dInk: '#FFB5D1' },
-    soulmate: { fBg: '#E3D5FA', fInk: '#1C1624', pBg: '#C9B3ED', dInk: '#1C1624' },
-    universe: { fBg: '#DCEEFB', fInk: '#102033', pBg: '#BDDDF5', dInk: '#102033' },
-    poster:   { fBg: '#F3EDE2', fInk: '#161315', pBg: '#E4DACB', dInk: '#161315' }
+    strawberry: { fBg: '#FFF4F8', fInk: '#4A2B3A', pBg: '#FCE2EC', dInk: '#5A3546' },
+    blush:      { fBg: '#FFEAF2', fInk: '#542C41', pBg: '#F9D6E4', dInk: '#542C41' },
+    lavender:   { fBg: '#F3EEFF', fInk: '#3D2B56', pBg: '#E4D8FC', dInk: '#3D2B56' },
+    peach:      { fBg: '#FFF0E6', fInk: '#542F22', pBg: '#FBDCCE', dInk: '#542F22' },
+    rose:       { fBg: '#FFE7F0', fInk: '#52273B', pBg: '#F7D0DF', dInk: '#52273B' },
+    starlight:  { fBg: '#22192E', fInk: '#FFF2F8', pBg: '#161020', dInk: '#FFD2E4' },
+    mint:       { fBg: '#EFFAE8', fInk: '#2B4736', pBg: '#DDF1D2', dInk: '#2B4736' },
+    sky:        { fBg: '#EAF6FF', fInk: '#243C54', pBg: '#D5EBFA', dInk: '#243C54' },
+    butter:     { fBg: '#FFF9E4', fInk: '#4D371F', pBg: '#F7ECC9', dInk: '#4D371F' }
   };
 
-  const POSTER_THEMES = {
-    cream:    { bg: '#FFFBF3', ink: '#161315', accent: '#D62849', shadow: '#D62849' },
-    midnight: { bg: '#141118', ink: '#FAF5F7', accent: '#FFB5D1', shadow: '#FFB5D1' },
-    matcha:   { bg: '#D8F352', ink: '#161412', accent: '#D62849', shadow: '#161412' },
-    cobalt:   { bg: '#1D3EFF', ink: '#FAF7F0', accent: '#FFE566', shadow: '#FFE566' },
-    news:     { bg: '#EAE6DF', ink: '#161315', accent: '#161315', shadow: '#161315' }
+  const CERT_THEMES = {
+    strawberry: { bg: '#FFFDF9', ink: '#4A2B3A', border: '#FF8FB8', accent: '#E8568A' },
+    angel:      { bg: '#FAF7FF', ink: '#3D2B56', border: '#B99CF0', accent: '#835FD4' },
+    matcha:     { bg: '#FAFFF5', ink: '#2B4736', border: '#8FD196', accent: '#4C9A56' },
+    starlight:  { bg: '#22192E', ink: '#FFF2F8', border: '#FF9EC0', accent: '#FFB8D5' }
   };
 
-  const MONTH_NAMES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-  const MONTH_FULL  = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-  /* =====================================================================
-     2. FULL MULTI-MONTH WHATSAPP .TXT PARSER (AUTO ./CHAT.TXT + FILE PICKER)
-     ===================================================================== */
-  let PARSED_STATS = {
-    rangeLabel: 'MAY 19 – JUN 09, 2026',
-    totalLabel: '1,900+',
-    splitLabel: '51 / 49',
-    streakLabel: '22d',
-    peakMonthLabel: 'June 2026',
-    posterTotal: '1,900+ (51/49)',
-    posterPeak: 'June • Pink Hair',
-    posterStreak: '22 Days & Counting'
-  };
-
-  const FALLBACK_BARS = [
-    { label: '5/19', pct: 42, title: 'MAY 19 • DAY ONE', desc: 'First "Haiiii" → "Your wifeeeee" in 60 seconds, 15 mystery deleted messages, and ~90 stickers dropped in 11 minutes.' },
-    { label: '5/26', pct: 60, title: 'MAY 26 • WEDDING & TELEPORTATION', desc: '"TELEPORTTTTTT" / "Lets marry" + traditional or weird wedding debate + "dopelganger" spelling battle.' },
-    { label: '5/31', pct: 48, title: 'MAY 31 • SOULMATE SYNC', desc: 'Sent the exact same sticker at the exact same second ("definitely are soulmate") + Dress-Up Darling.' },
-    { label: '6/01', pct: 76, title: 'JUNE 1 • 60-TISSUE FLU', desc: 'Chrishy sneezes 40–50 times, Edda translates "Brotal" (brutal bread), "I love imagining your voice to sleep".' },
-    { label: '6/03', pct: 72, title: 'JUNE 3 • 86.67 MATH & BERLIN WALK', desc: 'Chrishy scores 86.67 in math, Edda walks 23k+ steps past Berlin TV Tower & museums.' },
-    { label: '6/04', pct: 100, title: 'JUNE 4 • PEAK DAY (350+ MSGS)', desc: 'Pink hair reveal, English exam (only 3 wrong!), Morimens Saya pull, Miku MV added to playlist.' },
-    { label: '6/05', pct: 68, title: 'JUNE 5 • OFFICIAL SOULMATE TESTS', desc: 'Both score "Butterflies-Every-Day Lover" on Poomang, Free-Spirit Mutt × Shy Kitty, ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡.' },
-    { label: '6/07', pct: 56, title: 'JUNE 7 • THE 500-LINE WAVE', desc: 'Sunday strawberry milk tragedy in Germany + Chrishy sends the 500-line "I love you soo much Ella" wave.' },
-    { label: '6/09', pct: 66, title: 'JUNE 9 • ALARM WALL & STICKER DUMP', desc: 'Edda sets every-minute alarms ("husband" contact spotted!) and drops 45+ stickers in 1 minute.' }
-  ];
-
-  let activeBarsData = FALLBACK_BARS;
-  let activeQuizData = [
-    { q: '“Bird escaped the zoo I think lmao … No wait I\'m dumb, its one of the water birds from the lake 💔”', a: 'edda', note: 'Angel Edda on June 3 during her 23k-step Berlin adventure!' },
-    { q: '“I FORGOT THE \'ON PURPOSE\' WORD SO I SEARCHED IT … im so dumdum”', a: 'chrishy', note: 'Chrishy on June 3 — followed by Edda calling him "my dumb puppy".' },
-    { q: '“I don\'t listen to voice messages over 3 minutes unless it\'s yours”', a: 'edda', note: 'Angel Edda on June 5 after her friend sent a 16-minute voice message.' },
-    { q: '“im only in for the story … the slice of life on the game is so fun”', a: 'chrishy', note: 'Chrishy defending his visual novel on June 3 (Edda: "SUUUUURE").' }
-  ];
-
-  function renderChartBars(items, defaultIdx = null) {
-    const container = document.getElementById('dayBars');
-    const detailEl = document.getElementById('dayDetail');
-    container.innerHTML = '';
-    const pickIdx = defaultIdx !== null ? defaultIdx : items.reduce((best, cur, idx, arr) => cur.pct > arr[best].pct ? idx : best, 0);
-
-    items.forEach((item, idx) => {
-      const col = document.createElement('div');
-      col.className = 'day-col' + (idx === pickIdx ? ' selected' : '');
-      col.innerHTML = `<div class="day-bar" style="--h:${Math.max(12, item.pct)}%;"></div><span class="day-lbl">${item.label}</span>`;
-      col.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setAuto(false);
-        container.querySelectorAll('.day-col').forEach(c => c.classList.remove('selected'));
-        col.classList.add('selected');
-        detailEl.innerHTML = `<strong>${item.title}</strong><span>${item.desc}</span>`;
-      });
-      container.appendChild(col);
-    });
-
-    if (items[pickIdx]) {
-      detailEl.innerHTML = `<strong>${items[pickIdx].title}</strong><span>${items[pickIdx].desc}</span>`;
-    }
+  /* Floating Petals */
+  const petalsEl = document.getElementById('petals');
+  const PETAL_ICONS = ['🌸', '♡', '✦', '🎀', '✿'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = PETAL_ICONS[i % PETAL_ICONS.length];
+    p.style.left = (Math.random() * 96) + 'vw';
+    p.style.fontSize = (11 + Math.random() * 9) + 'px';
+    p.style.color = i % 2 === 0 ? '#FF8AB4' : '#C89DF2';
+    p.style.animationDuration = (11 + Math.random() * 12) + 's';
+    p.style.animationDelay = (-Math.random() * 18) + 's';
+    petalsEl.appendChild(p);
   }
 
-  function parseWhatsAppText(rawText, sourceName = 'chat.txt') {
-    const lines = rawText.split(/\r?\n/);
-    const reAndroid = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4}),\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM|am|pm)?\s*-\s*([^:]+):\s*(.*)$/;
-    const reIOS     = /^\[(\d{1,2})\/(\d{1,2})\/(\d{2,4}),\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM|am|pm)?\]\s*([^:]+):\s*(.*)$/;
-
-    const messages = [];
-    let currentMsg = null;
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-      const m = line.match(reAndroid) || line.match(reIOS);
-      if (m) {
-        if (currentMsg) messages.push(currentMsg);
-        const month = parseInt(m[1], 10);
-        const day   = parseInt(m[2], 10);
-        let year    = parseInt(m[3], 10);
-        if (year < 100) year += 2000;
-        let hour    = parseInt(m[4], 10);
-        const min   = parseInt(m[5], 10);
-        const ampm  = (m[6] || '').toUpperCase();
-        if (ampm === 'PM' && hour < 12) hour += 12;
-        if (ampm === 'AM' && hour === 12) hour = 0;
-
-        const senderRaw = m[7].trim();
-        const isChrishy = /chrishy/i.test(senderRaw);
-        currentMsg = {
-          year, month, day, hour, min,
-          dateKey: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-          monthKey: `${year}-${String(month).padStart(2, '0')}`,
-          sender: isChrishy ? 'chrishy' : 'edda',
-          senderName: isChrishy ? 'Chrishy' : 'Angel Edda',
-          text: m[8] || ''
-        };
-      } else if (currentMsg && !/^\d{1,2}\/\d{1,2}\/\d{2,4},\s*\d{1,2}:\d{2}\s*-/.test(line)) {
-        currentMsg.text += '\n' + line;
-      }
-    }
-    if (currentMsg) messages.push(currentMsg);
-    if (messages.length < 10) return false;
-
-    // Aggregate across ALL months
-    let chrishyCount = 0, eddaCount = 0, mediaCount = 0;
-    const monthMap = new Map();
-    const daySet = new Set();
-    const dayCounts = {};
-    const hourCountsC = new Array(24).fill(0);
-    const hourCountsE = new Array(24).fill(0);
-
-    const wordCounts = {
-      baby: 0, love: 0, mwah: 0, miss: 0, cuddle: 0,
-      wife: 0, husband: 0, kitty: 0, puppy: 0, laugh: 0
-    };
-
-    const candidateQuotes = [];
-
-    for (const msg of messages) {
-      if (msg.sender === 'chrishy') {
-        chrishyCount++;
-        hourCountsC[msg.hour]++;
-      } else {
-        eddaCount++;
-        hourCountsE[msg.hour]++;
-      }
-
-      daySet.add(msg.dateKey);
-      dayCounts[msg.dateKey] = (dayCounts[msg.dateKey] || 0) + 1;
-
-      if (!monthMap.has(msg.monthKey)) {
-        monthMap.set(msg.monthKey, {
-          key: msg.monthKey,
-          year: msg.year,
-          month: msg.month,
-          count: 0,
-          cCount: 0,
-          eCount: 0,
-          days: new Set(),
-          sampleQuote: null
-        });
-      }
-      const mObj = monthMap.get(msg.monthKey);
-      mObj.count++;
-      if (msg.sender === 'chrishy') mObj.cCount++; else mObj.eCount++;
-      mObj.days.add(msg.dateKey);
-
-      const t = msg.text.trim();
-      const lower = t.toLowerCase();
-
-      if (lower.includes('<media omitted>') || lower.includes('voice message omitted')) {
-        mediaCount++;
-      } else {
-        if (/\bbab[yi]+/i.test(lower)) wordCounts.baby++;
-        if (/i love you|ilysm|i live you/i.test(lower)) wordCounts.love++;
-        if (/mwah|nwah/i.test(lower)) wordCounts.mwah++;
-        if (/miss(ed)?\s+(you|u)/i.test(lower)) wordCounts.miss++;
-        if (/cuddle|cyddle/i.test(lower)) wordCounts.cuddle++;
-        if (/wifey|wife/i.test(lower)) wordCounts.wife++;
-        if (/husband/i.test(lower)) wordCounts.husband++;
-        if (/kitty/i.test(lower)) wordCounts.kitty++;
-        if (/puppy/i.test(lower)) wordCounts.puppy++;
-        if (/hwhw|whwh|haha|lmao/i.test(lower)) wordCounts.laugh++;
-
-        // Collect clean, expressive quotes across all months
-        if (t.length >= 28 && t.length <= 125 && !t.includes('\n') && !t.startsWith('http') && !lower.includes('deleted this message') && !lower.includes('message was deleted')) {
-          if (!mObj.sampleQuote && (lower.includes('love') || lower.includes('miss') || lower.includes('cute') || lower.includes('happy') || lower.includes('call') || lower.includes('sleep'))) {
-            mObj.sampleQuote = `${msg.senderName}: "${t}"`;
-          }
-          if (candidateQuotes.length < 80 && Math.random() < 0.18) {
-            candidateQuotes.push({
-              q: `“${t}”`,
-              a: msg.sender,
-              note: `${msg.senderName} on ${MONTH_FULL[msg.month - 1]} ${msg.day}, ${msg.year}`
-            });
-          }
-        }
-      }
-    }
-
-    const first = messages[0];
-    const last  = messages[messages.length - 1];
-    const rangeStr = `${MONTH_NAMES[first.month - 1]} ${first.day} – ${MONTH_NAMES[last.month - 1]} ${last.day}, ${last.year}`;
-
-    // Longest consecutive day streak
-    const sortedDays = Array.from(daySet).sort();
-    let bestStreak = 1, curStreak = 1;
-    for (let i = 1; i < sortedDays.length; i++) {
-      const prevD = new Date(sortedDays[i - 1] + 'T00:00:00Z');
-      const curD  = new Date(sortedDays[i] + 'T00:00:00Z');
-      const diff  = Math.round((curD - prevD) / 86400000);
-      if (diff === 1) { curStreak++; bestStreak = Math.max(bestStreak, curStreak); }
-      else { curStreak = 1; }
-    }
-
-    // Monthly Bars
-    const monthsArr = Array.from(monthMap.values()).sort((a, b) => a.key.localeCompare(b.key));
-    const maxM = Math.max(...monthsArr.map(m => m.count), 1);
-    let peakM = monthsArr[0];
-    monthsArr.forEach(m => { if (m.count > peakM.count) peakM = m; });
-
-    activeBarsData = monthsArr.map(m => ({
-      label: MONTH_NAMES[m.month - 1],
-      pct: Math.round((m.count / maxM) * 100),
-      title: `${MONTH_FULL[m.month - 1].toUpperCase()} ${m.year} • ${m.count.toLocaleString()} MESSAGES`,
-      desc: `Chrishy: ${m.cCount.toLocaleString()} • Edda: ${m.eCount.toLocaleString()} across ${m.days.size} active days.${m.sampleQuote ? ' Highlight: ' + m.sampleQuote : ''}`
-    }));
-
-    const cPct = Math.round((chrishyCount / messages.length) * 100);
-    const ePct = 100 - cPct;
-
-    // Peak hours
-    const bestHourC = hourCountsC.indexOf(Math.max(...hourCountsC));
-    const bestHourE = hourCountsE.indexOf(Math.max(...hourCountsE));
-    document.getElementById('peakHourLeft').textContent  = `${String(bestHourC).padStart(2, '0')}:00`;
-    document.getElementById('peakHourRight').textContent = `${String(bestHourE).padStart(2, '0')}:00`;
-
-    // Update UI across all slides
-    document.getElementById('coverSpanBadge').textContent = `ALL MONTHS • ${rangeStr}`;
-    document.getElementById('deskSpan').innerHTML = `ARCHIVE: ${rangeStr}<br>CHRISHY × ANGEL EDDA<br>${monthsArr.length} MONTHS • ${messages.length.toLocaleString()} MSGS`;
-    document.getElementById('coverLead').textContent =
-      `${monthsArr.length} months (${rangeStr}) — ${messages.length.toLocaleString()} messages, ${mediaCount.toLocaleString()} stickers & voice notes, and a ${bestStreak}-day longest streak.`;
-
-    document.getElementById('statsHeadline').textContent = `${monthsArr.length} months of nonstop lore.`;
-    document.getElementById('kpiTotal').textContent = messages.length.toLocaleString();
-    document.getElementById('kpiSplit').textContent = `${cPct} / ${ePct}`;
-    document.getElementById('kpiStreak').textContent = `${bestStreak}d`;
-    document.getElementById('kpiStreakLbl').textContent = 'Best Streak';
-    document.getElementById('chartPrompt').textContent = 'TAP ANY MONTH BAR';
-    document.getElementById('peakBadge').textContent = `PEAK: ${MONTH_NAMES[peakM.month - 1]} (${peakM.count.toLocaleString()})`;
-    document.getElementById('statsFooter').innerHTML =
-      `Parsed <strong>${messages.length.toLocaleString()} messages</strong> across <strong>${daySet.size} active days</strong> (${mediaCount.toLocaleString()} media/stickers).`;
-
-    renderChartBars(activeBarsData);
-
-    // Update Lexicon Chips with real all-month counts
-    const lexGrid = document.getElementById('lexGrid');
-    lexGrid.innerHTML = `
-      <span class="lex-chip">baby / babyy <b>${wordCounts.baby}</b></span>
-      <span class="lex-chip">I love you / ilysm <b>${wordCounts.love}</b></span>
-      <span class="lex-chip">mwah / nwah <b>${wordCounts.mwah}</b></span>
-      <span class="lex-chip">missed you <b>${wordCounts.miss}</b></span>
-      <span class="lex-chip">cuddle <b>${wordCounts.cuddle}</b></span>
-      <span class="lex-chip">hwhw / haha <b>${wordCounts.laugh}</b></span>
-      <span class="lex-chip">wife / wifey <b>${wordCounts.wife}</b></span>
-      <span class="lex-chip">husband <b>${wordCounts.husband}</b></span>
-      <span class="lex-chip">kitty / puppy <b>${wordCounts.kitty + wordCounts.puppy}</b></span>
-    `;
-
-    // Mix parsed quotes from later months into the quiz
-    if (candidateQuotes.length >= 2) {
-      const shuffled = candidateQuotes.sort(() => Math.random() - 0.5).slice(0, 3);
-      activeQuizData = [activeQuizData[0], ...shuffled];
-      qIdx = 0; qScore = 0;
-      document.getElementById('qScore').textContent = 'SCORE: 0';
-      loadQ();
-    }
-
-    // Update Poster & Export State
-    PARSED_STATS = {
-      rangeLabel: rangeStr,
-      totalLabel: messages.length.toLocaleString(),
-      splitLabel: `${cPct} / ${ePct}`,
-      streakLabel: `${bestStreak}d`,
-      peakMonthLabel: `${MONTH_FULL[peakM.month - 1]} ${peakM.year}`,
-      posterTotal: `${messages.length.toLocaleString()} (${cPct}/${ePct})`,
-      posterPeak: `${MONTH_FULL[peakM.month - 1]} (${peakM.count.toLocaleString()})`,
-      posterStreak: `${bestStreak} Consecutive Days`
-    };
-    document.getElementById('posterDateRange').textContent = rangeStr;
-    document.getElementById('posterTotal').textContent = PARSED_STATS.posterTotal;
-    document.getElementById('posterPeak').textContent = PARSED_STATS.posterPeak;
-    document.getElementById('posterStreak').textContent = PARSED_STATS.posterStreak;
-
-    document.getElementById('dataStatus').innerHTML =
-      `✓ Loaded <strong>${sourceName}</strong>: <strong>${messages.length.toLocaleString()} msgs</strong> (${rangeStr})`;
-
-    return true;
-  }
-
-  // Render default chart bars immediately, then attempt auto-fetch of ./chat.txt from GitHub
-  renderChartBars(FALLBACK_BARS);
-
-  fetch('./chat.txt')
-    .then(res => res.ok ? res.text() : Promise.reject())
-    .then(txt => {
-      if (!parseWhatsAppText(txt, 'chat.txt')) {
-        document.getElementById('dataStatus').textContent = 'Default May–Jun preview • Tap "Load Full .TXT" for all months';
-      }
-    })
-    .catch(() => {
-      document.getElementById('dataStatus').textContent = 'Previewing May–Jun • Tap "Load Full .TXT" for all months!';
-    });
-
-  // Manual .txt file picker triggers
-  const chatPicker = document.getElementById('chatPicker');
-  document.getElementById('coverLoadChat').addEventListener('click', (e) => { e.stopPropagation(); chatPicker.click(); });
-  document.getElementById('hudLoadChat').addEventListener('click', (e) => { e.stopPropagation(); chatPicker.click(); });
-  chatPicker.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const ok = parseWhatsAppText(reader.result, file.name);
-      if (!ok) {
-        document.getElementById('dataStatus').textContent = 'Could not read WhatsApp messages from that file.';
-      }
-    };
-    reader.readAsText(file);
-  });
-
   /* =====================================================================
-     3. GITHUB ./LOVE.MP3 AUDIO ENGINE + LO-FI FALLBACK
+     2. AUDIO ENGINE: ./LOVE.MP3 + MUSIC BOX + PLAYABLE MINI PIANO
      ===================================================================== */
-  const GITHUB_TRACK = './love.mp3';
   const bgMusic = document.getElementById('bgMusic');
-  const musicToggle = document.getElementById('musicToggle');
-  const musicLabel = document.getElementById('musicLabel');
+  const musicBtn = document.getElementById('musicBtn');
+  const musicLbl = document.getElementById('musicLbl');
+  const eqMini = document.getElementById('eqMini');
   const musicDrawer = document.getElementById('musicDrawer');
-  const musicBars = document.getElementById('musicBars');
-  const nowPlayingText = document.getElementById('nowPlayingText');
-  const seekSlider = document.getElementById('seekSlider');
-  const timeCur = document.getElementById('timeCur');
-  const timeDur = document.getElementById('timeDur');
-  const volSlider = document.getElementById('volSlider');
-  const mp3Picker = document.getElementById('mp3Picker');
+  const trackStatus = document.getElementById('trackStatus');
+  const seekBar = document.getElementById('seekBar');
+  const tCur = document.getElementById('tCur');
+  const tDur = document.getElementById('tDur');
+  const volBar = document.getElementById('volBar');
 
   let audioMode = 'mp3';
-  let currentTrackName = 'love.mp3';
-  let isMusicPlaying = false;
-  let volume = 0.7;
-  bgMusic.volume = volume;
+  let musicOn = false;
+  let vol = 0.7;
+  bgMusic.volume = vol;
 
-  let actx = null, masterGain = null, synthTimer = null, stepIdx = 0;
-  const CHORDS = [
-    [174.61, 220.00, 261.63, 329.63],
-    [164.81, 196.00, 246.94, 293.66],
-    [146.83, 174.61, 220.00, 261.63],
-    [130.81, 196.00, 246.94, 329.63]
-  ];
-  const MELODY = [
-    523.25, 0, 659.25, 587.33, 523.25, 0, 440.00, 0,
-    493.88, 0, 587.33, 523.25, 392.00, 0, 440.00, 0,
-    440.00, 0, 523.25, 659.25, 587.33, 0, 523.25, 0,
-    523.25, 493.88, 440.00, 0, 392.00, 0, 0, 0
+  let actx = null, mGain = null, boxTimer = null, noteIdx = 0;
+  const BOX_NOTES = [
+    523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 783.99, 880.00,
+    783.99, 659.25, 587.33, 523.25, 440.00, 523.25, 659.25, 587.33
   ];
 
-  function fmtTime(sec) {
-    if (!isFinite(sec) || sec < 0) return '0:00';
-    return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
-  }
-
-  function ensureAudioCtx() {
+  function ensureCtx() {
     if (!actx) {
       actx = new (window.AudioContext || window.webkitAudioContext)();
-      masterGain = actx.createGain();
-      masterGain.gain.value = volume * 0.45;
-      const filter = actx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = 1850;
-      masterGain.connect(filter);
-      filter.connect(actx.destination);
+      mGain = actx.createGain();
+      mGain.gain.value = vol * 0.25;
+      mGain.connect(actx.destination);
     }
     if (actx.state === 'suspended') actx.resume();
   }
 
-  function playNote(freq, dur, gainPeak, type = 'triangle', detune = 0) {
-    if (!actx || !freq) return;
+  function playTone(freq, dur = 0.85, type = 'triangle', amp = 0.28) {
+    ensureCtx();
     const now = actx.currentTime;
     const osc = actx.createOscillator();
     const g = actx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
-    osc.detune.setValueAtTime(detune, now);
     g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(gainPeak, now + 0.04);
+    g.gain.linearRampToValueAtTime(amp, now + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(g);
-    g.connect(masterGain);
+    g.connect(actx.destination);
     osc.start(now);
-    osc.stop(now + dur + 0.05);
+    osc.stop(now + dur + 0.04);
   }
 
-  function startSynth() {
-    ensureAudioCtx();
-    stopSynth();
+  function fmt(s) {
+    if (!isFinite(s) || s < 0) return '0:00';
+    return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  }
+
+  function startMusicBox() {
+    ensureCtx();
+    stopMusicBox();
     const tick = () => {
-      if (!isMusicPlaying || audioMode !== 'synth') return;
-      if (stepIdx % 8 === 0) {
-        const chord = CHORDS[Math.floor(stepIdx / 8) % CHORDS.length];
-        chord.forEach((f, i) => playNote(f, 2.7, 0.085, 'sine', (i - 1.5) * 4));
-      }
-      const m = MELODY[stepIdx % MELODY.length];
-      if (m) playNote(m, 0.72, 0.09, 'triangle', 3);
-      stepIdx = (stepIdx + 1) % 32;
+      if (!musicOn || audioMode !== 'box') return;
+      const now = actx.currentTime;
+      const osc = actx.createOscillator();
+      const g = actx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(BOX_NOTES[noteIdx % BOX_NOTES.length], now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.35, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      osc.connect(g);
+      g.connect(mGain);
+      osc.start(now);
+      osc.stop(now + 0.95);
+      noteIdx++;
     };
     tick();
-    synthTimer = setInterval(tick, 360);
+    boxTimer = setInterval(tick, 440);
   }
+  function stopMusicBox() { if (boxTimer) { clearInterval(boxTimer); boxTimer = null; } }
 
-  function stopSynth() {
-    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
-  }
-
-  function switchToSynthFallback(reason) {
-    audioMode = 'synth';
-    musicLabel.textContent = 'LO-FI';
-    nowPlayingText.textContent = reason || 'Playing: Built-in Dreamy Lo-Fi';
-    startSynth();
-  }
-
-  function startMusic() {
-    isMusicPlaying = true;
-    musicBars.classList.add('playing');
+  function playMusic() {
+    musicOn = true;
+    eqMini.classList.add('on');
     if (audioMode === 'mp3') {
-      stopSynth();
-      bgMusic.volume = volume;
-      musicLabel.textContent = currentTrackName === 'love.mp3' ? 'LOVE.MP3' : 'MP3';
-      nowPlayingText.textContent = `♫ Playing: ${currentTrackName}`;
+      stopMusicBox();
+      bgMusic.volume = vol;
+      musicLbl.textContent = 'love.mp3';
+      trackStatus.textContent = '♫ Playing: ./love.mp3';
       const p = bgMusic.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(() => switchToSynthFallback('Playing: Lo-Fi Fallback (love.mp3 unavailable)'));
+        p.catch(() => {
+          audioMode = 'box';
+          musicLbl.textContent = 'Music Box';
+          trackStatus.textContent = '♫ Playing: Music Box (love.mp3 not found locally)';
+          startMusicBox();
+        });
       }
     } else {
       bgMusic.pause();
-      switchToSynthFallback('♫ Playing: Built-in Dreamy Lo-Fi');
+      musicLbl.textContent = 'Music Box';
+      trackStatus.textContent = '♫ Playing: Dreamy Music Box';
+      startMusicBox();
     }
   }
 
   function pauseMusic() {
-    isMusicPlaying = false;
-    musicBars.classList.remove('playing');
+    musicOn = false;
+    eqMini.classList.remove('on');
     bgMusic.pause();
-    stopSynth();
-    nowPlayingText.textContent = `Paused: ${audioMode === 'mp3' ? currentTrackName : 'Lo-Fi Synth'}`;
+    stopMusicBox();
+    trackStatus.textContent = 'Paused ♡';
   }
 
-  bgMusic.addEventListener('loadedmetadata', () => { timeDur.textContent = fmtTime(bgMusic.duration); });
   bgMusic.addEventListener('timeupdate', () => {
     if (!bgMusic.duration) return;
-    timeCur.textContent = fmtTime(bgMusic.currentTime);
-    timeDur.textContent = fmtTime(bgMusic.duration);
-    seekSlider.value = (bgMusic.currentTime / bgMusic.duration) * 100;
+    tCur.textContent = fmt(bgMusic.currentTime);
+    tDur.textContent = fmt(bgMusic.duration);
+    seekBar.value = (bgMusic.currentTime / bgMusic.duration) * 100;
   });
-  bgMusic.addEventListener('error', () => {
-    if (isMusicPlaying && audioMode === 'mp3') switchToSynthFallback('Playing: Lo-Fi Fallback');
-  });
-
-  seekSlider.addEventListener('input', (e) => {
+  seekBar.addEventListener('input', (e) => {
     e.stopPropagation();
     if (audioMode === 'mp3' && bgMusic.duration) {
-      bgMusic.currentTime = (parseFloat(seekSlider.value) / 100) * bgMusic.duration;
+      bgMusic.currentTime = (parseFloat(seekBar.value) / 100) * bgMusic.duration;
     }
   });
+  volBar.addEventListener('input', (e) => {
+    e.stopPropagation();
+    vol = parseFloat(e.target.value);
+    bgMusic.volume = vol;
+    if (mGain) mGain.gain.value = vol * 0.25;
+  });
 
-  musicToggle.addEventListener('click', (e) => { e.stopPropagation(); musicDrawer.classList.toggle('open'); });
+  musicBtn.addEventListener('click', (e) => { e.stopPropagation(); musicDrawer.classList.toggle('open'); });
   document.getElementById('closeDrawer').addEventListener('click', (e) => { e.stopPropagation(); musicDrawer.classList.remove('open'); });
-  document.getElementById('playPauseMusic').addEventListener('click', (e) => { e.stopPropagation(); isMusicPlaying ? pauseMusic() : startMusic(); });
-  document.getElementById('useGithubMp3Btn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    bgMusic.src = GITHUB_TRACK;
-    currentTrackName = 'love.mp3';
-    audioMode = 'mp3';
-    startMusic();
-  });
-  document.getElementById('useSynthBtn').addEventListener('click', (e) => { e.stopPropagation(); audioMode = 'synth'; startMusic(); });
-  document.getElementById('pickMp3Btn').addEventListener('click', (e) => { e.stopPropagation(); mp3Picker.click(); });
-  mp3Picker.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    bgMusic.src = URL.createObjectURL(file);
-    currentTrackName = file.name;
-    audioMode = 'mp3';
-    startMusic();
-  });
-  volSlider.addEventListener('input', (e) => {
-    e.stopPropagation();
-    volume = parseFloat(e.target.value);
-    bgMusic.volume = volume;
-    if (masterGain) masterGain.gain.value = volume * 0.45;
-  });
+  document.getElementById('togglePlayBtn').addEventListener('click', (e) => { e.stopPropagation(); musicOn ? pauseMusic() : playMusic(); });
+  document.getElementById('btnLoveMp3').addEventListener('click', (e) => { e.stopPropagation(); audioMode = 'mp3'; bgMusic.src = './love.mp3'; playMusic(); });
+  document.getElementById('btnMusicBox').addEventListener('click', (e) => { e.stopPropagation(); audioMode = 'box'; playMusic(); });
 
   /* =====================================================================
-     4. STORY ENGINE
+     3. STORY ENGINE (18 SLIDES)
      ===================================================================== */
   const frame = document.getElementById('frame');
   const slides = Array.from(document.querySelectorAll('.slide'));
@@ -2099,26 +2114,26 @@
   let startTs = performance.now();
   let carried = 0;
 
-  const barItems = slides.map((_, idx) => {
+  const barItems = slides.map((_, i) => {
     const b = document.createElement('div');
     b.className = 'bar';
     const f = document.createElement('div');
     f.className = 'bar-fill';
     b.appendChild(f);
-    b.addEventListener('click', (e) => { e.stopPropagation(); goTo(idx); });
+    b.addEventListener('click', (e) => { e.stopPropagation(); goTo(i); });
     barsEl.appendChild(b);
     return { b, f };
   });
 
-  function setAuto(state) {
-    autoOn = state;
-    autoBtn.textContent = autoOn ? 'AUTO: ON' : 'AUTO: OFF';
+  function setAuto(on) {
+    autoOn = on;
+    autoBtn.textContent = autoOn ? 'Auto: On' : 'Auto: Off';
     if (autoOn) startTs = performance.now();
     else carried += performance.now() - startTs;
   }
 
-  function applyTheme(key) {
-    const t = THEMES[key] || THEMES.cover;
+  function applyTheme(name) {
+    const t = THEMES[name] || THEMES.strawberry;
     frame.style.backgroundColor = t.fBg;
     frame.style.color = t.fInk;
     document.body.style.backgroundColor = t.pBg;
@@ -2131,339 +2146,421 @@
       s.classList.toggle('active', i === current);
       if (i === current) s.scrollTop = 0;
     });
-    barItems.forEach((item, i) => {
-      item.b.classList.remove('done', 'active');
-      if (i < current) { item.b.classList.add('done'); item.f.style.width = '100%'; }
-      else if (i === current) { item.b.classList.add('active'); item.f.style.width = autoOn ? '0%' : '100%'; }
-      else { item.f.style.width = '0%'; }
+    barItems.forEach((it, i) => {
+      it.b.classList.remove('done', 'active');
+      if (i < current) { it.b.classList.add('done'); it.f.style.width = '100%'; }
+      else if (i === current) { it.b.classList.add('active'); it.f.style.width = autoOn ? '0%' : '100%'; }
+      else { it.f.style.width = '0%'; }
     });
     applyTheme(slides[current].dataset.theme);
     counterEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     startTs = performance.now();
     carried = 0;
     musicDrawer.classList.remove('open');
-    if (current === 3 && autoOn) setAuto(false);
+    if ((current === 2 || current === 3 || current === 10) && autoOn) setAuto(false);
   }
 
   function next() { if (current < slides.length - 1) goTo(current + 1); else setAuto(false); }
   function prev() { goTo(current > 0 ? current - 1 : 0); }
 
-  function loop(now) {
+  function tick(now) {
     if (autoOn && current > 0) {
       const pct = Math.min(100, ((carried + (now - startTs)) / SLIDE_MS) * 100);
       barItems[current].f.style.width = pct + '%';
       if (pct >= 100) next();
     }
-    requestAnimationFrame(loop);
+    requestAnimationFrame(tick);
   }
 
-  document.getElementById('startWithMusic').addEventListener('click', (e) => {
-    e.stopPropagation();
-    startMusic();
-    setAuto(true);
-    goTo(1);
-  });
-  document.getElementById('startSilent').addEventListener('click', (e) => {
-    e.stopPropagation();
-    setAuto(true);
-    goTo(1);
-  });
+  document.getElementById('startMusicBtn').addEventListener('click', (e) => { e.stopPropagation(); playMusic(); setAuto(true); goTo(1); });
+  document.getElementById('startSilentBtn').addEventListener('click', (e) => { e.stopPropagation(); setAuto(true); goTo(1); });
   autoBtn.addEventListener('click', (e) => { e.stopPropagation(); setAuto(!autoOn); });
   document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); next(); });
   document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); prev(); });
   document.getElementById('edgeNext').addEventListener('click', next);
   document.getElementById('edgePrev').addEventListener('click', prev);
-  document.getElementById('replayAll').addEventListener('click', (e) => { e.stopPropagation(); goTo(0); });
+  document.getElementById('replayBtn').addEventListener('click', (e) => { e.stopPropagation(); goTo(0); });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') next();
     if (e.key === 'ArrowLeft') prev();
     if (e.key === ' ') { e.preventDefault(); setAuto(!autoOn); }
-    if (e.key.toLowerCase() === 'm') { isMusicPlaying ? pauseMusic() : startMusic(); }
+    if (e.key.toLowerCase() === 'm') { musicOn ? pauseMusic() : playMusic(); }
   });
 
   let sx = 0;
   frame.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
   frame.addEventListener('touchend', (e) => {
-    if (e.target.closest('#waveStage')) return;
+    if (e.target.closest('#waveStage') || e.target.closest('#pianoKeys')) return;
     const dx = e.changedTouches[0].clientX - sx;
     if (Math.abs(dx) > 54) dx < 0 ? next() : prev();
   }, { passive: true });
 
   /* =====================================================================
-     5. INTERACTIVE WIDGETS
+     4. INTERACTIVE MOMENTS ACROSS ALL 7 MONTHS
      ===================================================================== */
-  let raidCount = 0;
-  const STICKER_LABELS = [
-    '<Media omitted>', 'mwahmwah!', 'YURI YURI', 'cutie patootie',
-    'MEMEMEMME', 'cat w/ camera', 'Natsuki & Yuri?!', 'good kitty :3', 'wife energy'
-  ];
+
+  // Slide 1: Sticker Raid
+  let raidN = 0;
+  const STICKERS = ['🎀 mwahmwah!', '💌 cutie patootie', '🐱 MEMEMEMME', '💗 wife energy', '🦆 Mega Duck', '🎹 Alex G', '✨ Honig Bienchen'];
   document.getElementById('raidBtn').addEventListener('click', (e) => {
     e.stopPropagation();
-    raidCount++;
-    document.getElementById('raidCount').textContent = raidCount;
+    raidN++;
+    document.getElementById('raidNum').textContent = raidN;
     for (let i = 0; i < 4; i++) {
-      const el = document.createElement('div');
-      el.className = 'sticker-pop';
-      el.textContent = STICKER_LABELS[Math.floor(Math.random() * STICKER_LABELS.length)];
-      el.style.left = (12 + Math.random() * 62) + '%';
-      el.style.bottom = (110 + Math.random() * 140) + 'px';
-      el.style.setProperty('--r', (Math.random() * 20 - 10) + 'deg');
-      frame.appendChild(el);
-      setTimeout(() => el.remove(), 1550);
+      const s = document.createElement('div');
+      s.className = 'float-sticker';
+      s.textContent = STICKERS[Math.floor(Math.random() * STICKERS.length)];
+      s.style.left = (12 + Math.random() * 58) + '%';
+      s.style.bottom = (110 + Math.random() * 140) + 'px';
+      s.style.setProperty('--r', (Math.random() * 18 - 9) + 'deg');
+      frame.appendChild(s);
+      setTimeout(() => s.remove(), 1600);
     }
   });
 
-  // Mini-game
-  let qIdx = 0, qScore = 0, qLocked = false;
-  const qRound = document.getElementById('qRound');
-  const qScoreEl = document.getElementById('qScore');
-  const qText = document.getElementById('qText');
-  const qFeedback = document.getElementById('qFeedback');
-  const btnChrishy = document.getElementById('btnChrishy');
-  const btnEdda = document.getElementById('btnEdda');
+  // Slide 2: 12-Date Full-Year Timeline
+  const TIMELINE = [
+    { chip: 'May 19', date: 'MAY 19, 2026', title: 'Instant Wifey & Sticker Flood', body: 'Opened with "Haiiii", claimed "Your wifeeeee" within 60 seconds, deleted 15 mystery texts, and unleashed ~90 stickers in 11 minutes.', quote: '“AAAA YAAYAA HAII WIFEEE”' },
+    { chip: 'May 26', date: 'MAY 26, 2026', title: 'Teleportation & Wedding Plans', body: 'Planned traditional-or-weird weddings, rushed home for our first call, thanked each other for raising Hera, and fought over spelling "Dopelgänger".', quote: '“TELEPORTTTTTT” — “I WILL LEARN IT!!”' },
+    { chip: 'Jun 3',  date: 'JUNE 3, 2026', title: '86.67 Math & Berlin 23k Steps', body: 'Edda cleared Jinsei on PJSK, walked 23k steps past Berlin TV Tower & the "zoo bird", and Chrishy set a custom ringtone just for her.', quote: '“The fact that you exist helps.”' },
+    { chip: 'Jun 5',  date: 'JUNE 5, 2026', title: 'Poomang Match & 3-Min Rule', body: 'Called from 5 AM till 8 AM, established the 3-minute voice note rule, both matched "Butterflies-Every-Day Lover", and dropped ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡.', quote: '“I don\'t listen to VMs over 3 mins unless it\'s yours”' },
+    { chip: 'Jun 7',  date: 'JUNE 7, 2026', title: 'Sunday Milk & 500-Line Ocean', body: 'Tragic German Sunday strawberry milk shortage, revenge manhwa storytime with ice cream, and Chrishy\'s 500-line "I love you soo much Ella" wave.', quote: '“you dont have to open it :3”' },
+    { chip: 'Jul 1',  date: 'JULY 1, 2026', title: 'Hypnotizing Eyes & Quiet Love', body: 'Edda sent eye photos, caught Chrishy\'s battery on "Vegetable app", had Spandau boba rescue, and promised to stay long past the honeymoon phase.', quote: '“In a room full of people dear to me, I\'d look for you first.”' },
+    { chip: 'Jul 5',  date: 'JULY 5, 2026', title: 'Aerith Face Reveal & Chinchillas', body: 'Edda\'s nervous face reveal made Chrishy melt ("looks like Aerith!"), grandma picked WxS for "akito\'s left toe", and aunt\'s chinchillas were named Luna & Ella!', quote: '“You just gave me the best early birthday gift ever.”' },
+    { chip: 'Jul 7',  date: 'JULY 7, 2026', title: '17th Birthday, 48h Call & "My Edda"', body: 'Double-timezone birthday wishes, secret TikTok (1lovehimmorethananything), real name reveal (Ella → Edda), and Edda\'s mom saving our 2-day Discord call!', quote: '“My real name is Edda” — “My Edda ♡”' },
+    { chip: 'Sep 2',  date: 'SEPTEMBER 2, 2026', title: 'Machinery Lab & Laufey Twins', body: 'Video calling during Chrishy\'s moving-door maintenance class, memorizing Katakana to Laufey while thinking of each other, and CarPlay stealth mode.', quote: '“I love ur voice so much when you speak Indonesian”' },
+    { chip: 'Sep 4',  date: 'SEPTEMBER 4–5, 2026', title: 'Mega Neon Duck & Emma the Cat', body: 'Edda raised 16 ducks into a Mega Neon Duck, befriended old blind cat Emma, shared bus X37 routes to calm overthinking, and started "Sneow / Snat".', quote: '“I\'ll be chilling in the bathroom to tell you all the gossip asap”' },
+    { chip: 'Nov 3',  date: 'NOVEMBER 3–6, 2026', title: 'Piano Era, Bocchi Wig & Homura', body: 'Learning Alex G & DDLC on piano, Bocchi & Miku cosplays ("Miku\'s hair falls off in 4k"), Madoka × Homura, Honig Bienchen lore & pinned warming pads.', quote: '“I think this is my first healthy relationship actually.”' },
+    { chip: 'Nov 13', date: 'NOVEMBER 9–13, 2026', title: 'Name on Hand & Braiding Rights', body: 'Chrishy writing Edda\'s name on his hand daily, proving he can lift 40kg gallons, Mom-safe "Tutankhamun", and earning exclusive hair-braiding rights.', quote: '“Rights only you and my grandma have.”' }
+  ];
 
-  function loadQ() {
-    qLocked = false;
-    btnChrishy.className = 'q-choice';
-    btnEdda.className = 'q-choice';
-    qRound.textContent = `QUOTE ${qIdx + 1} / ${activeQuizData.length}`;
-    qText.textContent = activeQuizData[qIdx].q;
-    qFeedback.textContent = 'Tap who said it!';
+  const chipsWrap = document.getElementById('dateChips');
+  function showMemory(idx) {
+    const m = TIMELINE[idx];
+    document.getElementById('mvDate').textContent = m.date;
+    document.getElementById('mvTitle').textContent = m.title;
+    document.getElementById('mvBody').textContent = m.body;
+    document.getElementById('mvQuote').textContent = m.quote;
+    chipsWrap.querySelectorAll('.d-chip').forEach((c, i) => c.classList.toggle('active', i === idx));
   }
+  TIMELINE.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'd-chip' + (i === 0 ? ' active' : '');
+    b.textContent = m.chip;
+    b.addEventListener('click', (e) => { e.stopPropagation(); showMemory(i); });
+    chipsWrap.appendChild(b);
+  });
+  showMemory(0);
 
-  function answerQ(pick, btn) {
-    if (qLocked) return;
-    qLocked = true;
-    const item = activeQuizData[qIdx];
-    if (pick === item.a) {
-      qScore++;
-      btn.classList.add('correct');
-      qFeedback.textContent = `✓ SPOT ON! ${item.note}`;
+  // Slide 3: 8-Round Full-Year Quiz
+  const QUIZ = [
+    { q: '“Bird escaped the zoo I think lmao … No wait I\'m dumb, its one of the water birds from the lake 💔”', a: 'e', fb: 'Angel Edda on June 3 during her Berlin walk!' },
+    { q: '“I FORGOT THE \'ON PURPOSE\' WORD SO I SEARCHED IT … im so dumdum”', a: 'c', fb: 'Chrishy on June 3 — right before becoming Edda\'s "dumb puppy"!' },
+    { q: '“Btw I named the acc \'akito\'s left toe\'”', a: 'e', fb: 'Angel Edda on July 5 making a PJSK account on her grandma\'s iPad!' },
+    { q: '“My brain told me to tell you that you sound Asian when you speak Indonesian”', a: 'e', fb: 'Angel Edda on September 2 during Chrishy\'s machinery class video call!' },
+    { q: '“I couldn\'t connect to the public bus wifi cuz the login website wouldn\'t open cuz I have no wifi 🤡”', a: 'e', fb: 'Angel Edda on September 5 heading to her friend\'s place!' },
+    { q: '“i could lift 2 galloon of water 4-5 times and walk it up to my bathroom… 20 times 2 = 40!”', a: 'c', fb: 'Chrishy on November 9 doing water-gallon math to prove he can carry her!' },
+    { q: '“Epic fail — Miku\'s hair falls off in 4k”', a: 'e', fb: 'Angel Edda on November 8 sending cosplay blooper videos!' },
+    { q: '“WHAT AM I TEXTING LAST NIGHT, im speaking gibberish”', a: 'c', fb: 'Chrishy on November 12 reading back his sleepy "isollepemy / msshjamwagwnwm" texts!' }
+  ];
+  let qi = 0, qscore = 0, qlock = false;
+  const pickC = document.getElementById('pickC');
+  const pickE = document.getElementById('pickE');
+  function renderQ() {
+    qlock = false;
+    pickC.className = 'q-btn';
+    pickE.className = 'q-btn';
+    document.getElementById('qStep').textContent = `Question ${qi + 1} / ${QUIZ.length}`;
+    document.getElementById('qText').textContent = QUIZ[qi].q;
+    document.getElementById('qFb').textContent = 'Tap who said it! ♡';
+  }
+  function guess(who, btn) {
+    if (qlock) return;
+    qlock = true;
+    const item = QUIZ[qi];
+    if (who === item.a) {
+      qscore++;
+      btn.classList.add('ok');
+      document.getElementById('qFb').textContent = `✨ Correct! ${item.fb}`;
     } else {
-      btn.classList.add('wrong');
-      qFeedback.textContent = `✗ CLOSE! ${item.note}`;
+      btn.classList.add('no');
+      document.getElementById('qFb').textContent = `🎀 Close! ${item.fb}`;
     }
-    qScoreEl.textContent = `SCORE: ${qScore}`;
+    document.getElementById('qScore').textContent = `Score: ${qscore} ♡`;
     setTimeout(() => {
-      qIdx = (qIdx + 1) % activeQuizData.length;
-      if (qIdx === 0) {
-        qFeedback.textContent = `Final Score: ${qScore}/${activeQuizData.length}! Tap again to replay.`;
-        qScore = 0;
-        qScoreEl.textContent = 'SCORE: 0';
+      qi = (qi + 1) % QUIZ.length;
+      if (qi === 0) {
+        const final = qscore;
+        qscore = 0;
+        document.getElementById('qScore').textContent = 'Score: 0 ♡';
+        renderQ();
+        document.getElementById('qFb').textContent = `You scored ${final}/${QUIZ.length}! Tap to play again ♡`;
+      } else {
+        renderQ();
       }
-      loadQ();
-    }, 2200);
+    }, 2000);
   }
-  btnChrishy.addEventListener('click', (e) => { e.stopPropagation(); answerQ('chrishy', btnChrishy); });
-  btnEdda.addEventListener('click', (e) => { e.stopPropagation(); answerQ('edda', btnEdda); });
+  pickC.addEventListener('click', (e) => { e.stopPropagation(); guess('c', pickC); });
+  pickE.addEventListener('click', (e) => { e.stopPropagation(); guess('e', pickE); });
+  renderQ();
 
-  // Virtual Kisses
-  let kisses = 0;
-  const KISS_LINES = [
-    '"they arrived!!"', '"i feel your kisses okay"', '"mwahmwahmwahmwahmwah!!"',
-    '"Mwahmwahmsahmwhamwah!!!"', '"overloaded with your lovee :3"'
+  // Slide 4: Virtual Kiss Delivery
+  let kissN = 0;
+  const KISSES = [
+    '"they arrived!!"',
+    '"Feel cuddled and kissed ♡"',
+    '"I\'m mentally kissing you"',
+    '"I LOVE YOU TOOOOOOOOOOO!!"',
+    '"Ich liebe dich auch honig ❤️"'
   ];
   document.getElementById('kissBtn').addEventListener('click', (e) => {
     e.stopPropagation();
-    kisses++;
-    document.getElementById('kissNum').textContent = kisses;
-    document.getElementById('kissStatus').textContent = KISS_LINES[kisses % KISS_LINES.length];
+    kissN++;
+    document.getElementById('kissCount').textContent = kissN;
+    document.getElementById('kissMsg').textContent = KISSES[kissN % KISSES.length];
     const pop = document.createElement('div');
-    pop.className = 'sticker-pop';
-    pop.textContent = '💋 MWAH!';
-    pop.style.left = (35 + Math.random() * 35) + '%';
-    pop.style.bottom = '130px';
-    pop.style.setProperty('--r', (Math.random() * 16 - 8) + 'deg');
+    pop.className = 'float-sticker';
+    pop.textContent = kissN % 3 === 0 ? '🐝 honig mwah!' : '💋 mwah!';
+    pop.style.left = (30 + Math.random() * 38) + '%';
+    pop.style.bottom = '135px';
+    pop.style.setProperty('--r', (Math.random() * 14 - 7) + 'deg');
     frame.appendChild(pop);
-    setTimeout(() => pop.remove(), 1400);
+    setTimeout(() => pop.remove(), 1450);
   });
 
-  // Alarm Wall
-  document.querySelectorAll('[data-alarm]').forEach(t => {
-    t.addEventListener('click', (e) => {
+  // Slide 5: Alarm Wall
+  document.querySelectorAll('[data-al]').forEach(sw => {
+    sw.addEventListener('click', (e) => {
       e.stopPropagation();
-      t.classList.toggle('off');
-      const onCount = document.querySelectorAll('[data-alarm]:not(.off)').length;
-      document.getElementById('alarmCount').textContent = `${onCount} ON`;
+      sw.classList.toggle('off');
+      const cnt = document.querySelectorAll('[data-al]:not(.off)').length;
+      document.getElementById('alStatus').textContent = `${cnt} ON`;
     });
   });
 
-  // Quote Deck
-  const QUOTES = [
-    ['“The fact that you exist helps.”', 'ANGEL EDDA • JUNE 3, 22:30'],
-    ['“I love imagining your voice to sleep. I have it memorised too good.”', 'ANGEL EDDA • JUNE 1, 05:41'],
-    ['“I\'ll always reassure you. That\'s the bare minimum.”', 'ANGEL EDDA • JUNE 3, 20:44'],
-    ['“I love every part of you, every side of you, every thing of you.”', 'CHRISHY • JUNE 4, 23:44'],
-    ['“This pillow feels like you… I\'m really hugging you though.”', 'CHRISHY • JUNE 3, 22:16']
-  ];
-  let qdIdx = 0;
-  document.getElementById('quoteDeck').addEventListener('click', (e) => {
-    e.stopPropagation();
-    qdIdx = (qdIdx + 1) % QUOTES.length;
-    document.getElementById('qdText').textContent = QUOTES[qdIdx][0];
-    document.getElementById('qdAuthor').textContent = QUOTES[qdIdx][1];
-    document.getElementById('qdTap').textContent = `TAP FOR NEXT (${qdIdx + 1}/${QUOTES.length}) →`;
+  // Slide 10: Playable Mini Piano
+  const pianoKeys = Array.from(document.querySelectorAll('.p-key'));
+  const pianoNote = document.getElementById('pianoNote');
+  pianoKeys.forEach(k => {
+    k.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playTone(parseFloat(k.dataset.f), 0.7, 'triangle', 0.28);
+      pianoNote.textContent = `PLAYED ${k.dataset.n} ♫`;
+      k.classList.add('hit');
+      setTimeout(() => k.classList.remove('hit'), 160);
+    });
   });
 
-  // June 7 Wave Canvas
+  let demoBusy = false;
+  document.getElementById('demoTuneBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (demoBusy) return;
+    demoBusy = true;
+    const seq = [0, 2, 4, 7, 5, 4, 2, 4, 0];
+    seq.forEach((idx, step) => {
+      setTimeout(() => {
+        const k = pianoKeys[idx];
+        playTone(parseFloat(k.dataset.f), 0.75, 'sine', 0.25);
+        pianoNote.textContent = `DUET: ${k.dataset.n} ♡`;
+        k.classList.add('hit');
+        setTimeout(() => k.classList.remove('hit'), 210);
+        if (step === seq.length - 1) {
+          setTimeout(() => { demoBusy = false; pianoNote.textContent = 'SO PROUD OF YOU ♫'; }, 260);
+        }
+      }, step * 250);
+    });
+  });
+
+  // Slide 11: 10-Quote Full-Year Love Deck
+  const NOTES = [
+    ['“The fact that you exist helps.”', 'Angel Edda · June 3'],
+    ['“I love imagining your voice to sleep. I have it memorised too good.”', 'Angel Edda · June 1'],
+    ['“I love every part of you, every side of you, every thing of you.”', 'Chrishy · June 4'],
+    ['“In a room full of people that are or were dear to me, I\'d look for you first.”', 'Angel Edda · July 1'],
+    ['“My arms are always open for comfort even if it\'s not needed, just wanted.”', 'Angel Edda · July 1'],
+    ['“Those songs used to make me feel bad when I was lonely, now they make me smile because they make me think of you.”', 'Angel Edda · July 11'],
+    ['“You are Madoka to my Homura.”', 'Chrishy · November 3'],
+    ['“I think this is my first healthy relationship actually.”', 'Angel Edda · November 3'],
+    ['“I even write your name on my hand everyday so I keep remembering about you.”', 'Chrishy · November 9'],
+    ['“I\'m real baby. I\'m here. You will never be alone.”', 'Chrishy · September 7']
+  ];
+  let ni = 0;
+  document.getElementById('quoteDeck').addEventListener('click', (e) => {
+    e.stopPropagation();
+    ni = (ni + 1) % NOTES.length;
+    document.getElementById('qdText').textContent = NOTES[ni][0];
+    document.getElementById('qdWho').textContent = NOTES[ni][1];
+    document.getElementById('qdNext').textContent = `Tap for next (${ni + 1}/${NOTES.length}) ♡`;
+  });
+
+  // Slide 12: Interactive Ella / Edda Ocean Canvas
   const waveCanvas = document.getElementById('waveCanvas');
   const waveStage = document.getElementById('waveStage');
   const wCtx = waveCanvas.getContext('2d');
-  let wavePhase = 0, pointerAmp = 0, pointerY = -999;
+  let phase = 0, ampBoost = 0, py = -999;
+  let waveUseEdda = false;
 
-  function resizeWave() {
-    const rect = waveCanvas.getBoundingClientRect();
+  document.getElementById('waveNameBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    waveUseEdda = !waveUseEdda;
+    ampBoost = 38;
+    document.getElementById('waveStamp').textContent = waveUseEdda ? '7/7/26 · MY EDDA ♡' : '6/7/26 · 16:15';
+  });
+
+  function sizeWave() {
+    const r = waveCanvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    waveCanvas.width = (rect.width || 360) * dpr;
-    waveCanvas.height = (rect.height || 290) * dpr;
+    waveCanvas.width = (r.width || 360) * dpr;
+    waveCanvas.height = (r.height || 274) * dpr;
     wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   waveStage.addEventListener('pointermove', (e) => {
     const r = waveCanvas.getBoundingClientRect();
-    pointerY = e.clientY - r.top;
-    pointerAmp = Math.min(48, pointerAmp + 7);
+    py = e.clientY - r.top;
+    ampBoost = Math.min(46, ampBoost + 7);
   });
-  waveStage.addEventListener('pointerleave', () => { pointerY = -999; });
+  waveStage.addEventListener('pointerleave', () => { py = -999; });
 
-  function drawWave() {
+  function drawOcean() {
     const w = waveCanvas.clientWidth || 360;
-    const h = waveCanvas.clientHeight || 290;
+    const h = waveCanvas.clientHeight || 274;
     wCtx.clearRect(0, 0, w, h);
-    const rows = 20;
-    const lh = h / (rows + 1);
-    wCtx.font = '600 10.5px "JetBrains Mono", monospace';
+    const rows = 18;
+    const step = h / (rows + 1);
+    wCtx.font = '700 11.5px "Quicksand", sans-serif';
     wCtx.textBaseline = 'middle';
+    const label = waveUseEdda ? 'I love you soo much Edda ♡' : 'I love you soo much Ella ♡';
 
     for (let r = 0; r < rows; r++) {
-      const y = (r + 1) * lh;
-      const dist = Math.abs(y - pointerY);
-      const boost = dist < 80 ? Math.cos((dist / 80) * Math.PI * 0.5) * pointerAmp : 0;
-      const x = Math.sin(wavePhase + r * 0.42) * (50 + boost) + 64;
-      const a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(wavePhase * 1.15 + r * 0.42));
-      wCtx.fillStyle = r % 5 === 0 ? `rgba(255, 229, 102, ${a})` : `rgba(255, 181, 209, ${a})`;
-      wCtx.fillText('I love you soo much Ella', x, y);
+      const y = (r + 1) * step;
+      const d = Math.abs(y - py);
+      const bump = d < 80 ? Math.cos((d / 80) * Math.PI * 0.5) * ampBoost : 0;
+      const x = Math.sin(phase + r * 0.42) * (54 + bump) + 72;
+      const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(phase * 1.1 + r * 0.42));
+      wCtx.fillStyle = r % 5 === 0 ? `rgba(255, 229, 138, ${a})` : `rgba(255, 184, 213, ${a})`;
+      wCtx.fillText(label, x, y);
     }
-    wavePhase += 0.034;
-    pointerAmp *= 0.93;
-    requestAnimationFrame(drawWave);
+    phase += 0.032;
+    ampBoost *= 0.93;
+    requestAnimationFrame(drawOcean);
   }
-  window.addEventListener('resize', resizeWave);
-  resizeWave();
-  requestAnimationFrame(drawWave);
+  window.addEventListener('resize', sizeWave);
+  sizeWave();
+  requestAnimationFrame(drawOcean);
 
-  // Pet Care & Fox Gacha
-  document.querySelectorAll('.pet-chip').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  // Slide 13: Pet Roll Call & Fox Gacha
+  document.querySelectorAll('.pet-btn').forEach(b => {
+    b.addEventListener('click', (e) => {
       e.stopPropagation();
-      document.getElementById('petStatus').textContent = `${btn.dataset.pet.toUpperCase()} LOVED THAT ♥`;
+      document.getElementById('petStatus').textContent = `${b.dataset.pet.toUpperCase()} PURRED ♡`;
     });
   });
 
-  let hatchTries = 0;
+  let eggs = 0;
   document.getElementById('hatchBtn').addEventListener('click', (e) => {
     e.stopPropagation();
-    hatchTries++;
-    const out = document.getElementById('gachaOut');
-    if (hatchTries < 3) {
-      const roll = hatchTries % 2 === 1 ? '🐻 Bear' : '🦆 Duck';
-      out.innerHTML = `<strong>Egg #${hatchTries}:</strong> Hatched a ${roll} again! T-T`;
-    } else if (hatchTries === 3) {
-      out.innerHTML = `<strong style="color:#FFE566;">🎉 LEGENDARY FOX!!</strong> Finally hatched the fox!`;
+    eggs++;
+    const out = document.getElementById('eggOut');
+    if (eggs === 1) {
+      out.innerHTML = `<strong>Egg #1:</strong> Hatched a 🐻 Bear again T-T`;
+    } else if (eggs === 2) {
+      out.innerHTML = `<strong>Egg #2:</strong> 🦆 Duck #16 — MEGA NEON UNLOCKED!`;
+    } else if (eggs === 3) {
+      out.innerHTML = `<strong style="color:#D4477B;">🦊 FINALLY A FOX!!</strong> Mission accomplished!`;
     } else {
-      out.innerHTML = `<strong>Egg #${hatchTries}:</strong> 🦊 Fox squad growing (${hatchTries - 2}x)!`;
+      out.innerHTML = `<strong>Egg #${eggs}:</strong> 🦊 Baby Fox #${eggs - 2} joined the zoo!`;
     }
   });
 
-  // Poster Swatches & Dynamic PNG Exporter
-  let activePoster = 'cream';
-  const posterCard = document.getElementById('posterCard');
-  document.querySelectorAll('.sw-btn').forEach(btn => {
+  // Slide 17: Certificate Theme Switcher + 1080x1350 PNG Export
+  let activeCert = 'strawberry';
+  const certCard = document.getElementById('certCard');
+  document.querySelectorAll('.sw-dot').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.sw-dot').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      activePoster = btn.dataset.p;
-      const p = POSTER_THEMES[activePoster];
-      posterCard.style.setProperty('--p-bg', p.bg);
-      posterCard.style.setProperty('--p-ink', p.ink);
-      posterCard.style.setProperty('--p-accent', p.accent);
-      posterCard.style.setProperty('--p-shadow', p.shadow);
+      activeCert = btn.dataset.c;
+      const t = CERT_THEMES[activeCert];
+      certCard.style.setProperty('--c-bg', t.bg);
+      certCard.style.setProperty('--c-ink', t.ink);
+      certCard.style.setProperty('--c-border', t.border);
+      certCard.style.setProperty('--c-accent', t.accent);
     });
   });
 
   document.getElementById('savePng').addEventListener('click', (e) => {
     e.stopPropagation();
-    const p = POSTER_THEMES[activePoster];
+    const t = CERT_THEMES[activeCert];
     const c = document.createElement('canvas');
     c.width = 1080; c.height = 1350;
     const ctx = c.getContext('2d');
 
-    ctx.fillStyle = p.bg;
+    ctx.fillStyle = t.bg;
     ctx.fillRect(0, 0, c.width, c.height);
-    ctx.strokeStyle = p.ink;
-    ctx.lineWidth = 8;
-    ctx.strokeRect(54, 54, c.width - 108, c.height - 108);
 
-    ctx.fillStyle = p.ink;
-    ctx.font = '700 26px "JetBrains Mono", monospace';
-    ctx.fillText("WHATSAPP LOVE WRAPPED '26", 104, 130);
-    ctx.textAlign = 'right';
-    ctx.fillText(PARSED_STATS.rangeLabel, c.width - 104, 130);
-    ctx.textAlign = 'left';
+    ctx.strokeStyle = t.border;
+    ctx.lineWidth = 10;
+    ctx.strokeRect(48, 48, c.width - 96, c.height - 96);
+    ctx.setLineDash([14, 12]);
+    ctx.lineWidth = 4;
+    ctx.strokeRect(72, 72, c.width - 144, c.height - 144);
+    ctx.setLineDash([]);
 
-    ctx.beginPath();
-    ctx.moveTo(104, 160);
-    ctx.lineTo(c.width - 104, 160);
-    ctx.lineWidth = 3;
-    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = t.accent;
+    ctx.font = '700 26px "Quicksand", sans-serif';
+    ctx.fillText('˚₊‧꒰ა LOVE WRAPPED 2026 · ALL MONTHS EDITION ໒꒱ ‧₊˚', c.width / 2, 160);
 
-    ctx.font = '400 108px "Instrument Serif", Georgia, serif';
-    ctx.fillText('Chrishy', 104, 290);
-    ctx.fillStyle = p.accent;
-    ctx.font = 'italic 400 112px "Instrument Serif", Georgia, serif';
-    ctx.fillText('& Angel Edda', 104, 400);
+    ctx.fillStyle = t.ink;
+    ctx.font = '800 92px "Fraunces", Georgia, serif';
+    ctx.fillText('Chrishy &', c.width / 2, 286);
+    ctx.fillStyle = t.accent;
+    ctx.font = 'italic 700 94px "Fraunces", Georgia, serif';
+    ctx.fillText('My Angel Edda', c.width / 2, 392);
 
-    const rows = [
-      ['TOTAL TEXTS', PARSED_STATS.posterTotal],
+    ctx.fillStyle = t.ink;
+    ctx.globalAlpha = 0.72;
+    ctx.font = '700 26px "Quicksand", sans-serif';
+    ctx.fillText('MAY 19 – NOV 15, 2026  ·  CANCER × VIRGO  ·  ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡', c.width / 2, 460);
+    ctx.globalAlpha = 1;
+
+    const stats = [
+      ['LOGGED ARCHIVE', '4,600+ Texts · 7 Months'],
+      ['LONGEST CALL', '48 Hours (2 Full Days!)'],
       ['SOULMATE QUIZ', 'Butterflies-Every-Day'],
-      ['ANIMAL DUO', 'Free-Spirit Mutt × Shy Kitty'],
-      ['VIRTUAL KIDS', 'Hera, Eevee, Bobby, Duckie'],
-      ['PEAK MONTH', PARSED_STATS.posterPeak],
-      ['BEST STREAK', PARSED_STATS.posterStreak]
+      ['OUR DYNAMIC', 'Madoka × Homura'],
+      ['VIP RIGHTS', 'Braiding & Piano Duets'],
+      ['NEXT QUEST', 'Berlin & Infinite Cuddles']
     ];
-    rows.forEach(([k, v], i) => {
-      const x = 104 + (i % 2) * 448;
-      const y = 530 + Math.floor(i / 2) * 172;
-      ctx.fillStyle = p.ink;
-      ctx.globalAlpha = 0.62;
-      ctx.font = '700 21px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    stats.forEach(([k, v], i) => {
+      const x = 128 + (i % 2) * 442;
+      const y = 588 + Math.floor(i / 2) * 165;
+      ctx.fillStyle = t.accent;
+      ctx.font = '700 22px "Quicksand", sans-serif';
       ctx.fillText(k, x, y);
-      ctx.globalAlpha = 1;
-      ctx.font = '800 32px "Bricolage Grotesque", sans-serif';
-      ctx.fillText(v, x, y + 46);
+      ctx.fillStyle = t.ink;
+      ctx.font = '700 31px "Quicksand", sans-serif';
+      ctx.fillText(v, x, y + 44);
     });
 
-    ctx.fillStyle = p.ink;
-    ctx.fillRect(104, 1055, c.width - 208, 84);
-    ctx.fillStyle = p.bg;
-    ctx.font = '700 32px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡   —   US', c.width / 2, 1108);
-
-    ctx.fillStyle = p.ink;
-    ctx.font = 'italic 400 37px "Instrument Serif", Georgia, serif';
-    ctx.fillText('“I love every part of you, every side of you, every thing of you.”', c.width / 2, 1230);
+    ctx.fillStyle = t.accent;
+    ctx.font = 'italic 600 35px "Fraunces", Georgia, serif';
+    ctx.fillText('“In a room full of people dear to me, I\'d look for you first.”', c.width / 2, 1185);
 
     const a = document.createElement('a');
-    a.download = `chrishy-edda-wrapped-${activePoster}.png`;
+    a.download = `chrishy-angel-edda-wrapped-2026-full-${activeCert}.png`;
     a.href = c.toDataURL('image/png');
     a.click();
   });
 
-  // Init
+  // Boot
   goTo(0);
-  requestAnimationFrame(loop);
+  requestAnimationFrame(tick);
 </script>
 </body>
 </html>
