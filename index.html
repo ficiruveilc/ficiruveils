@@ -3,19 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Chrishy &amp; Angel Edda — Wrapped '26</title>
+<title>Chrishy × Angel Edda — Love Wrapped '26</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --page-bg: #EDE6D9;
-    --ink: #161315;
-    --accent: #D62849;
-    --card-w: 420px;
-    --card-h: 760px;
-    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+    --page-bg: #E5DCD0;
+    --desk-ink: #161315;
+    --card-w: 430px;
+    --card-h: 790px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   * {
@@ -29,23 +27,22 @@
     height: 100%;
     width: 100%;
     overflow: hidden;
-    font-family: 'Bricolage Grotesque', -apple-system, sans-serif;
-    background-color: var(--page-bg);
-    color: var(--ink);
-    transition: background-color 0.7s var(--ease-spring);
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    background: var(--page-bg);
+    color: #161315;
+    transition: background-color 0.65s var(--ease);
   }
 
-  /* Tactile Risograph Grain Overlay */
+  /* Subtle Risograph Paper Grain */
   .grain {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 999;
-    opacity: 0.055;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* Outer Desktop Exhibition Layout */
   .stage {
     position: relative;
     width: 100vw;
@@ -53,80 +50,84 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0;
   }
 
-  .side-meta {
+  /* Desktop Exhibition Margin Notes */
+  .margin-col {
     display: none;
   }
 
-  @media (min-width: 900px) {
-    .side-meta {
+  @media (min-width: 960px) {
+    .margin-col {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: fixed;
-      top: 32px;
-      bottom: 32px;
-      width: 200px;
+      top: 30px;
+      bottom: 30px;
+      width: 220px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      letter-spacing: 0.08em;
+      line-height: 1.55;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: var(--desk-ink, #161315);
-      opacity: 0.65;
+      color: var(--desk-ink);
+      opacity: 0.72;
       transition: color 0.6s ease;
       pointer-events: none;
     }
-    .side-meta.left { left: 36px; }
-    .side-meta.right { right: 36px; text-align: right; align-items: flex-end; }
+    .margin-col.left { left: 34px; }
+    .margin-col.right { right: 34px; text-align: right; align-items: flex-end; }
   }
 
-  /* Main 9:16 Story Frame */
+  /* Main Story Frame */
   .frame {
     position: relative;
     width: 100%;
     height: 100dvh;
     overflow: hidden;
-    background: #F6F1E7;
     display: flex;
     flex-direction: column;
-    transition: background-color 0.6s var(--ease-spring), color 0.6s var(--ease-spring);
+    background: #F6F1E7;
+    color: #161315;
+    transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
   }
 
   @media (min-width: 500px) {
     .frame {
       width: var(--card-w);
-      height: min(92dvh, var(--card-h));
-      border-radius: 24px;
-      border: 2px solid rgba(20, 17, 21, 0.16);
-      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255,255,255,0.2) inset;
+      height: min(94dvh, var(--card-h));
+      border-radius: 26px;
+      border: 2px solid rgba(20, 17, 21, 0.2);
+      box-shadow: 0 34px 90px -24px rgba(0, 0, 0, 0.34);
     }
   }
 
-  /* Top HUD: Progress + Controls */
+  /* Top HUD */
   .hud {
     position: relative;
-    z-index: 40;
-    padding: 14px 16px 8px;
+    z-index: 50;
+    padding: 13px 16px 6px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
+    flex-shrink: 0;
   }
 
   .bars {
     display: flex;
-    gap: 4px;
+    gap: 3.5px;
   }
 
   .bar {
     flex: 1;
     height: 3px;
     background: currentColor;
-    opacity: 0.22;
+    opacity: 0.2;
     border-radius: 2px;
     overflow: hidden;
     position: relative;
+    cursor: pointer;
   }
 
   .bar-fill {
@@ -134,29 +135,29 @@
     inset: 0;
     width: 0%;
     background: currentColor;
-    opacity: 1;
   }
 
   .bar.done { opacity: 0.9; }
   .bar.done .bar-fill { width: 100%; }
   .bar.active { opacity: 1; background: rgba(128,128,128,0.28); }
-  .bar.active .bar-fill { background: currentColor; }
 
   .hud-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
+    font-size: 10px;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
   .hud-brand {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .hud-dot {
@@ -168,39 +169,120 @@
 
   .hud-actions {
     display: flex;
-    gap: 6px;
+    align-items: center;
+    gap: 5px;
   }
 
-  .hud-btn {
+  .pill-btn {
     appearance: none;
     background: transparent;
     color: inherit;
     border: 1.5px solid currentColor;
     border-radius: 99px;
-    padding: 3px 9px;
+    padding: 3px 8px;
     font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.14s ease, background 0.18s ease;
+  }
+
+  .pill-btn:hover { transform: translateY(-1px); }
+  .pill-btn:active { transform: scale(0.94); }
+
+  .music-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 1.5px;
+    height: 9px;
+  }
+  .music-bars i {
+    display: block;
+    width: 2px;
+    height: 3px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+  .music-bars.playing i:nth-child(1) { animation: mEq 0.7s ease-in-out infinite alternate; }
+  .music-bars.playing i:nth-child(2) { animation: mEq 0.5s ease-in-out 0.15s infinite alternate; }
+  .music-bars.playing i:nth-child(3) { animation: mEq 0.65s ease-in-out 0.3s infinite alternate; }
+
+  @keyframes mEq {
+    from { height: 2px; }
+    to { height: 9px; }
+  }
+
+  /* Music Control Drawer */
+  .music-drawer {
+    position: absolute;
+    top: 56px;
+    left: 14px;
+    right: 14px;
+    z-index: 80;
+    background: #161315;
+    color: #F6F1E7;
+    border: 1.5px solid rgba(255,255,255,0.22);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.48);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .music-drawer.open { display: flex; }
+
+  .drawer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .drawer-btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.08);
+    color: #F6F1E7;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: inherit;
     font-size: 10px;
     font-weight: 700;
     cursor: pointer;
-    opacity: 0.85;
-    transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    text-transform: uppercase;
+  }
+  .drawer-btn.active {
+    background: #FFE566;
+    color: #161315;
+    border-color: #FFE566;
   }
 
-  .hud-btn:hover { opacity: 1; transform: translateY(-1px); }
-  .hud-btn:active { transform: scale(0.95); }
+  .scrub-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9.5px;
+    opacity: 0.85;
+  }
 
-  /* Tap Navigation Overlays */
-  .tap-prev, .tap-next {
+  /* Narrow Edge Tap Zones */
+  .edge-tap {
     position: absolute;
-    top: 64px;
+    top: 66px;
     bottom: 58px;
-    z-index: 25;
+    width: 11%;
+    z-index: 20;
     cursor: pointer;
   }
-  .tap-prev { left: 0; width: 28%; }
-  .tap-next { right: 0; width: 42%; }
+  .edge-prev { left: 0; }
+  .edge-next { right: 0; }
 
-  /* Slides Engine */
+  /* Slides Container */
   .slides {
     position: relative;
     flex: 1;
@@ -210,15 +292,18 @@
   .slide {
     position: absolute;
     inset: 0;
-    padding: 8px 24px 20px;
+    padding: 8px 22px 16px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    overflow-y: auto;
+    scrollbar-width: none;
     opacity: 0;
     pointer-events: none;
     visibility: hidden;
-    transition: opacity 0.45s var(--ease-spring), visibility 0.45s;
+    transition: opacity 0.42s var(--ease), visibility 0.42s;
   }
+  .slide::-webkit-scrollbar { display: none; }
 
   .slide.active {
     opacity: 1;
@@ -226,689 +311,787 @@
     visibility: visible;
   }
 
-  /* Choreographed Staggered Entrances */
   .reveal {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
-    transition-delay: calc(var(--d, 0) * 90ms);
+    transform: translateY(18px);
+    transition: opacity 0.58s var(--ease), transform 0.58s var(--ease);
+    transition-delay: calc(var(--d, 0) * 75ms);
   }
-
   .slide.active .reveal {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* Typography Primitives */
-  .tag {
+  /* Shared Typography */
+  .kicker {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-    margin-bottom: 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    margin-bottom: 8px;
+    opacity: 0.78;
   }
 
-  .serif {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-weight: 400;
-  }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
 
-  .display {
-    font-size: clamp(38px, 10vw, 48px);
-    line-height: 0.96;
+  .h-xl {
+    font-size: 50px;
+    line-height: 0.89;
     font-weight: 800;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.045em;
   }
 
-  .display-sm {
-    font-size: clamp(30px, 8vw, 38px);
-    line-height: 1.02;
+  .h-lg {
+    font-size: 32px;
+    line-height: 1.01;
     font-weight: 800;
     letter-spacing: -0.035em;
   }
 
-  .lead {
-    font-size: 14.5px;
-    line-height: 1.5;
-    opacity: 0.82;
-    margin-top: 10px;
+  .sub {
+    font-size: 13.5px;
+    line-height: 1.46;
+    opacity: 0.84;
+    margin-top: 8px;
   }
 
-  /* =========================================
-     SLIDE 0: COVER — ARCHIVAL CREAM & CHERRY
-     ========================================= */
-  .s0-bg-art {
+  /* =======================================
+     SLIDE 0: COVER + LOVE.MP3 START GATE
+     ======================================= */
+  .ring-bg {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  .s0-ring {
-    position: absolute;
-    width: 340px;
-    height: 340px;
+    width: 350px;
+    height: 350px;
     border: 1.5px solid rgba(214, 40, 73, 0.22);
     border-radius: 50%;
-    top: 50%;
+    top: 44%;
     left: 50%;
     transform: translate(-50%, -50%);
-    animation: spinSlow 36s linear infinite;
+    pointer-events: none;
+    animation: spin 40s linear infinite;
   }
-
-  .s0-ring::after {
+  .ring-bg::after {
     content: '';
     position: absolute;
-    inset: 18px;
-    border: 1px dashed rgba(22, 19, 21, 0.22);
+    inset: 22px;
+    border: 1px dashed rgba(22, 19, 21, 0.2);
     border-radius: 50%;
   }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 
-  @keyframes spinSlow {
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-  }
-
-  .cover-stamp {
+  .stamp {
     display: inline-block;
     border: 1.5px solid #D62849;
     color: #D62849;
     padding: 4px 10px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
-    letter-spacing: 0.12em;
-    transform: rotate(-2deg);
-    margin-bottom: 18px;
+    letter-spacing: 0.1em;
+    transform: rotate(-1.8deg);
+    margin-bottom: 14px;
   }
 
-  .cover-title {
-    font-size: 56px;
-    line-height: 0.88;
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    color: #161315;
-  }
-
-  .cover-title .italic-accent {
-    font-family: 'Instrument Serif', serif;
-    font-weight: 400;
-    font-style: italic;
-    color: #D62849;
-    font-size: 64px;
-    display: block;
-    line-height: 0.85;
-    margin: 2px 0;
-  }
-
-  .cover-names {
-    margin-top: 22px;
-    padding-top: 16px;
-    border-top: 1.5px solid #161315;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-  }
-
-  .cover-marquee {
-    margin-top: 26px;
-    background: #161315;
-    color: #F6F1E7;
-    padding: 8px 0;
-    overflow: hidden;
-    white-space: nowrap;
-    margin-left: -24px;
-    margin-right: -24px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-  }
-
-  .marquee-inner {
-    display: inline-block;
-    animation: marquee 16s linear infinite;
-  }
-
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  /* =========================================
-     SLIDE 1: ORIGIN — COBALT BLUE & PAPER SLIPS
-     ========================================= */
-  .slip-stack {
-    margin-top: 20px;
+  .cover-cta-stack {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    margin-top: 18px;
     position: relative;
-    z-index: 2;
+    z-index: 30;
+  }
+
+  .start-primary {
+    background: #D62849;
+    color: #FFF9F2;
+    border: 2px solid #161315;
+    box-shadow: 4px 4px 0 #161315;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .start-primary:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #161315; }
+  .start-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #161315; }
+
+  .start-secondary {
+    background: transparent;
+    color: #161315;
+    border: 1.5px dashed #161315;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  .marquee {
+    margin: 18px -22px 0;
+    background: #161315;
+    color: #F6F1E7;
+    padding: 7px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .marquee-track {
+    display: inline-block;
+    animation: mq 18s linear infinite;
+  }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  /* =======================================
+     SLIDE 1: ORIGIN + STICKER RAID TOY
+     ======================================= */
+  .slip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+    position: relative;
+    z-index: 30;
   }
 
   .slip {
     background: #FAF7F0;
-    color: #121524;
-    padding: 13px 16px;
-    border-radius: 4px;
-    border: 1.5px solid #121524;
-    box-shadow: 4px 4px 0 #0B1B8C;
+    color: #111528;
+    border: 1.5px solid #111528;
+    box-shadow: 3.5px 3.5px 0 #0A1778;
+    padding: 10px 13px;
+    border-radius: 5px;
     max-width: 88%;
-    position: relative;
   }
-
-  .slip.right {
-    align-self: flex-end;
-    background: #FFE566;
-    transform: rotate(1deg);
-  }
-
-  .slip.left {
-    align-self: flex-start;
-    transform: rotate(-1.2deg);
-  }
-
-  .slip-meta {
+  .slip.r { align-self: flex-end; background: #FFE566; transform: rotate(0.8deg); }
+  .slip.l { align-self: flex-start; transform: rotate(-0.8deg); }
+  .slip-h {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 9px;
     opacity: 0.65;
-    margin-bottom: 4px;
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+  }
+  .slip-b { font-size: 15.5px; font-weight: 800; }
+
+  .raid-btn {
+    margin-top: 14px;
+    background: #FFE566;
+    color: #111528;
+    border: 2px solid #111528;
+    box-shadow: 3px 3px 0 #111528;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    z-index: 30;
   }
 
-  .slip-text {
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-
-  /* =========================================
-     SLIDE 2: ACTIVITY & STICKERS — ACID MATCHA
-     ========================================= */
-  .big-metric {
-    font-size: 74px;
-    font-weight: 800;
-    line-height: 0.85;
-    letter-spacing: -0.055em;
-    margin: 8px 0 4px;
-  }
-
-  .chart-card {
-    margin-top: 16px;
-    background: #161412;
-    color: #F4F1EA;
-    padding: 16px;
-    border-radius: 14px;
-  }
-
-  .chart-head {
-    display: flex;
-    justify-content: space-between;
+  .sticker-pop {
+    position: absolute;
+    background: #FAF7F0;
+    color: #111528;
+    border: 1.5px solid #111528;
+    padding: 5px 10px;
+    border-radius: 99px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    text-transform: uppercase;
-    opacity: 0.7;
-    margin-bottom: 12px;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    pointer-events: none;
+    z-index: 60;
+    animation: popFloat 1.5s ease-out forwards;
+  }
+  @keyframes popFloat {
+    0% { transform: scale(0.4) rotate(var(--r)); opacity: 0; }
+    20% { transform: scale(1.08) rotate(var(--r)); opacity: 1; }
+    100% { transform: translateY(-90px) scale(0.95) rotate(var(--r)); opacity: 0; }
   }
 
-  .spark-bars {
+  /* =======================================
+     SLIDE 2: INTERACTIVE DAILY STATS
+     ======================================= */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .kpi-box {
+    border: 1.5px solid #161412;
+    background: rgba(255,255,255,0.42);
+    border-radius: 10px;
+    padding: 9px 8px;
+  }
+  .kpi-val { font-size: 21px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .kpi-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; text-transform: uppercase; margin-top: 4px; opacity: 0.78; }
+
+  .chart-panel {
+    margin-top: 12px;
+    background: #161412;
+    color: #F4F1EA;
+    border-radius: 14px;
+    padding: 13px;
+    position: relative;
+    z-index: 30;
+  }
+  .chart-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    opacity: 0.72;
+    margin-bottom: 10px;
+  }
+  .day-bars {
     display: flex;
     align-items: flex-end;
-    justify-content: space-between;
+    gap: 5px;
     height: 92px;
-    gap: 6px;
     padding-bottom: 6px;
     border-bottom: 1px solid rgba(255,255,255,0.16);
   }
-
-  .spark-col {
+  .day-col {
     flex: 1;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    height: 100%;
     justify-content: flex-end;
-    gap: 5px;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
   }
-
-  .spark-bar {
+  .day-bar {
     width: 100%;
     background: #D8F352;
     border-radius: 3px 3px 0 0;
     height: 0%;
-    transition: height 0.9s var(--ease-spring);
-    transition-delay: calc(var(--i, 0) * 65ms + 200ms);
+    transition: height 0.75s var(--ease), background 0.2s;
   }
+  .slide.active .day-bar { height: var(--h); }
+  .day-col.selected .day-bar { background: #FF4D79; }
+  .day-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8px; opacity: 0.65; }
+  .day-col.selected .day-lbl { color: #FF4D79; opacity: 1; font-weight: 700; }
 
-  .slide.active .spark-bar {
-    height: var(--h);
+  .day-detail {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
+  .day-detail strong { color: #D8F352; font-family: 'JetBrains Mono', monospace; font-size: 10px; margin-bottom: 2px; }
 
-  .spark-bar.peak {
-    background: #FF4D79;
+  /* =======================================
+     SLIDE 3: MINI-GAME — WHO SAID IT?
+     ======================================= */
+  .quiz-card {
+    margin-top: 14px;
+    background: #FFFBF5;
+    color: #1A1412;
+    border: 2px solid #1A1412;
+    box-shadow: 5px 5px 0 #1A1412;
+    border-radius: 16px;
+    padding: 18px 16px;
+    position: relative;
+    z-index: 30;
   }
-
-  .spark-lbl {
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 8.5px;
+    font-size: 9.5px;
+    font-weight: 700;
     opacity: 0.65;
+    margin-bottom: 12px;
   }
-
-  .split-strip {
-    margin-top: 12px;
+  .quiz-quote {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.12;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+  }
+  .quiz-btns {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
+    margin-top: 14px;
   }
-
-  .split-box {
-    border: 1.5px solid #161412;
-    padding: 10px 12px;
+  .q-choice {
+    appearance: none;
+    border: 2px solid #1A1412;
+    background: #F4EFE6;
+    color: #1A1412;
+    padding: 11px 8px;
     border-radius: 10px;
-    background: rgba(255,255,255,0.35);
-  }
-
-  .split-box strong {
-    display: block;
-    font-size: 20px;
-    letter-spacing: -0.03em;
-  }
-
-  .split-box span {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .q-choice:hover { background: #FFE566; }
+  .q-choice.correct { background: #38B000; color: #fff; border-color: #1A1412; }
+  .q-choice.wrong { background: #D62849; color: #fff; border-color: #1A1412; }
+
+  .quiz-feedback {
+    margin-top: 11px;
+    font-size: 12px;
+    line-height: 1.4;
+    min-height: 36px;
+    font-family: 'JetBrains Mono', monospace;
   }
 
-  /* =========================================
-     SLIDE 3: TIMEZONES — MIDNIGHT INDIGO & APRICOT
-     ========================================= */
-  .clock-pair {
+  /* =======================================
+     SLIDE 4: LOVE LEXICON + KISS CANNON
+     ======================================= */
+  .lex-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .lex-chip {
+    border: 1.5px solid rgba(255, 240, 245, 0.35);
+    background: rgba(255, 240, 245, 0.08);
+    padding: 6px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lex-chip b {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    background: #FF4D79;
+    color: #161015;
+    padding: 1px 6px;
+    border-radius: 99px;
+  }
+
+  .kiss-widget {
+    margin-top: 14px;
+    border: 1.5px solid #FF8FB1;
+    background: rgba(255, 77, 121, 0.14);
+    border-radius: 14px;
+    padding: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 30;
+  }
+  .kiss-btn {
+    background: #FF4D79;
+    color: #161015;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .kiss-btn:active { transform: scale(0.94); }
+
+  /* =======================================
+     SLIDE 5: TIMEZONES + ALARM WALL
+     ======================================= */
+  .clocks {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 10px;
-    margin: 20px 0 16px;
+    gap: 8px;
+    margin: 14px 0 12px;
   }
-
-  .clock-card {
-    background: rgba(255, 245, 232, 0.06);
-    border: 1px solid rgba(255, 198, 138, 0.28);
-    border-radius: 16px;
-    padding: 16px 10px;
+  .clock-box {
+    background: rgba(255,245,232,0.06);
+    border: 1px solid rgba(255,198,138,0.28);
+    border-radius: 14px;
+    padding: 12px 8px;
     text-align: center;
   }
+  .clock-box svg { width: 54px; height: 54px; margin-bottom: 6px; }
+  .clock-t { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #FFC68A; }
+  .clock-s { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; opacity: 0.72; text-transform: uppercase; margin-top: 2px; }
 
-  .clock-dial {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 10px;
+  .alarm-wall {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 14px;
+    padding: 11px 13px;
+    position: relative;
+    z-index: 30;
   }
-
-  .clock-time {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 18px;
-    font-weight: 700;
-    color: #FFC68A;
-  }
-
-  .clock-zone {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    opacity: 0.7;
-    margin-top: 3px;
-    text-transform: uppercase;
-  }
-
-  .alarm-strip {
-    background: #FFC68A;
-    color: #131224;
-    border-radius: 12px;
-    padding: 13px 15px;
+  .alarm-row {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 10px;
-  }
-
-  .alarm-times {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.5;
-  }
-
-  /* =========================================
-     SLIDE 4: VOICE & VINYL — TERRACOTTA PAPER
-     ========================================= */
-  .vinyl-stage {
-    position: relative;
-    display: flex;
     align-items: center;
-    justify-content: center;
-    margin: 14px 0 18px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
   }
-
-  .vinyl-disc {
-    width: 168px;
-    height: 168px;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at center, #F5EFE4 0 14%, #D62849 14.5% 34%, #1A1615 34.5% 36%, #241F1D 36.5% 100%);
-    box-shadow: 0 16px 36px rgba(26, 22, 21, 0.35);
+  .alarm-row:last-child { border-bottom: none; }
+  .toggle {
+    width: 34px;
+    height: 19px;
+    border-radius: 99px;
+    background: #FFC68A;
     position: relative;
-    animation: spinDisc 9s linear infinite;
+    cursor: pointer;
+    transition: background 0.2s;
   }
-
-  .vinyl-disc::before {
+  .toggle::after {
     content: '';
     position: absolute;
-    inset: 10px;
+    top: 2.5px;
+    left: 17px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: inset 0 0 0 12px rgba(255,255,255,0.03), inset 0 0 0 24px rgba(255,255,255,0.04);
+    background: #131224;
+    transition: left 0.2s;
   }
+  .toggle.off { background: rgba(255,255,255,0.2); }
+  .toggle.off::after { left: 2.5px; background: #FFF5E8; }
 
-  @keyframes spinDisc {
-    to { transform: rotate(360deg); }
-  }
-
-  .eq-bars {
+  /* =======================================
+     SLIDE 6: CHAOS & TRANSLATION ARCHIVE
+     ======================================= */
+  .lore-cards {
     display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 4px;
-    height: 28px;
-    margin-bottom: 14px;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
   }
+  .lore-item {
+    background: #FFFDF8;
+    color: #181412;
+    border: 1.5px solid #181412;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .lore-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #C84B28;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .lore-body { font-size: 12.5px; line-height: 1.38; }
 
-  .eq-bar {
-    width: 4px;
+  /* =======================================
+     SLIDE 7: VINYL + FLIPPABLE QUOTE DECK
+     ======================================= */
+  .vinyl-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 12px 0;
+  }
+  .vinyl {
+    width: 104px;
+    height: 104px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #F5EFE4 0 14%, #D62849 14.5% 36%, #181414 36.5% 38%, #26201E 38.5% 100%);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.32);
+    animation: spinSimple 7s linear infinite;
+  }
+  @keyframes spinSimple { to { transform: rotate(360deg); } }
+
+  .quote-deck {
+    margin-top: 8px;
     background: #1A1615;
-    border-radius: 2px;
-    animation: eqPulse 1.1s ease-in-out infinite alternate;
+    color: #F7EFE3;
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    position: relative;
+    z-index: 30;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.22);
+    transition: transform 0.15s ease;
   }
-
-  @keyframes eqPulse {
-    0% { height: 6px; }
-    100% { height: var(--eq-h, 26px); }
-  }
-
-  .editorial-quote {
+  .quote-deck:active { transform: scale(0.98); }
+  .qd-text {
     font-family: 'Instrument Serif', serif;
     font-style: italic;
-    font-size: 27px;
-    line-height: 1.14;
-    border-left: 3px solid #1A1615;
-    padding-left: 14px;
-    margin: 8px 0 12px;
+    font-size: 24px;
+    line-height: 1.15;
+    min-height: 76px;
   }
-
-  /* =========================================
-     SLIDE 5: THE JUNE 7 WAVE — OBSIDIAN & ROSE
-     ========================================= */
-  .wave-box {
-    position: relative;
-    width: 100%;
-    height: 280px;
-    border: 1px solid rgba(255, 181, 209, 0.25);
-    border-radius: 14px;
-    background: #0D0B0E;
-    overflow: hidden;
-    margin: 14px 0;
-  }
-
-  #waveCanvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .wave-caption {
-    position: absolute;
-    bottom: 10px;
-    right: 12px;
+  .qd-meta {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
     font-family: 'JetBrains Mono', monospace;
     font-size: 9.5px;
-    background: rgba(13, 11, 14, 0.85);
-    padding: 4px 8px;
-    border: 1px solid rgba(255, 181, 209, 0.35);
-    color: #FFB5D1;
+    color: #FFB899;
   }
 
-  /* =========================================
-     SLIDE 6: SOULMATE DIAGNOSTICS — SWISS LILAC
-     ========================================= */
-  .swiss-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  /* =======================================
+     SLIDE 8: INTERACTIVE JUNE 7 WAVE
+     ======================================= */
+  .wave-stage {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    border: 1.5px solid rgba(255, 181, 209, 0.3);
+    border-radius: 14px;
+    background: #0B090D;
+    overflow: hidden;
+    margin: 12px 0;
+    z-index: 30;
+    touch-action: none;
+    cursor: grab;
+  }
+  #waveCanvas { width: 100%; height: 100%; display: block; }
+  .wave-badge {
+    position: absolute;
+    bottom: 9px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #FFB5D1;
+    pointer-events: none;
+  }
+
+  /* =======================================
+     SLIDE 9: PET FAMILY + FOX EGG GACHA
+     ======================================= */
+  .swiss-card {
     border: 2px solid #1C1624;
     border-radius: 14px;
     overflow: hidden;
-    margin-top: 14px;
     background: #FAF8FD;
+    color: #1C1624;
+    margin-top: 10px;
   }
-
-  .swiss-cell {
-    padding: 14px 12px;
-    border-right: 1.5px solid #1C1624;
+  .sw-top {
+    background: #FFE5EF;
+    padding: 10px 12px;
     border-bottom: 1.5px solid #1C1624;
   }
-
-  .swiss-cell:nth-child(2n) { border-right: none; }
-  .swiss-cell.full { grid-column: span 2; border-right: none; }
-  .swiss-cell.no-b { border-bottom: none; }
-
-  .cell-k {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #6B5B7B;
-    margin-bottom: 4px;
-  }
-
-  .cell-v {
-    font-size: 16px;
-    font-weight: 800;
-    color: #1C1624;
-    line-height: 1.15;
-  }
-
-  .kaomoji-banner {
-    margin-top: 12px;
-    background: #1C1624;
-    color: #F7D1E4;
-    border-radius: 12px;
-    padding: 12px;
-    text-align: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 16px;
-    letter-spacing: 0.04em;
-  }
-
-  /* =========================================
-     SLIDE 7: SHARED UNIVERSE — SKY PAPER INDEX
-     ========================================= */
-  .index-list {
-    margin-top: 14px;
-    border-top: 2px solid #102033;
-  }
-
-  .index-row {
+  .sw-row {
     display: grid;
-    grid-template-columns: 32px 1fr auto;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 0;
-    border-bottom: 1px solid rgba(16, 32, 51, 0.2);
+    grid-template-columns: 1fr 1fr;
   }
+  .sw-cell {
+    padding: 10px 12px;
+    border-right: 1.5px solid #1C1624;
+  }
+  .sw-cell:last-child { border-right: none; }
+  .sw-k { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #6B5B7B; text-transform: uppercase; }
+  .sw-v { font-size: 14.5px; font-weight: 800; margin-top: 2px; }
 
-  .index-num {
+  .pet-widget {
+    margin-top: 10px;
+    background: #1C1624;
+    color: #FAF8FD;
+    border-radius: 14px;
+    padding: 12px;
+    position: relative;
+    z-index: 30;
+  }
+  .pet-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 10px;
+  }
+  .pet-chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 99px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    opacity: 0.55;
+    font-size: 10px;
+    cursor: pointer;
   }
-
-  .index-title {
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1.15;
-  }
-
-  .index-sub {
-    font-size: 11.5px;
-    opacity: 0.72;
-    margin-top: 2px;
-  }
-
-  .index-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
-    font-weight: 700;
-    padding: 3px 7px;
-    border: 1.5px solid #102033;
-    border-radius: 4px;
-    text-transform: uppercase;
-  }
-
-  /* =========================================
-     SLIDE 8: KEEPSAKE POSTER — COLLECTIBLE CARD
-     ========================================= */
-  .poster-card {
-    border: 2px solid #161315;
-    border-radius: 16px;
-    padding: 18px;
-    background: var(--p-bg, #FFFBF3);
-    color: var(--p-ink, #161315);
-    box-shadow: 6px 6px 0 var(--p-shadow, #D62849);
-    transition: all 0.35s var(--ease-spring);
-  }
-
-  .poster-top {
+  .pet-chip:hover { background: #F7B2D9; color: #1C1624; }
+  .gacha-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1.5px solid currentColor;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    border-top: 1px dashed rgba(255,255,255,0.22);
+    padding-top: 9px;
+  }
+  .gacha-btn {
+    background: #FFE566;
+    color: #1C1624;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 11px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
   }
 
-  .poster-headline {
+  /* =======================================
+     SLIDE 10: SOUNDTRACK + SHARED UNIVERSE
+     ======================================= */
+  .mix-list {
+    margin-top: 10px;
+    border-top: 2px solid #102033;
+    position: relative;
+    z-index: 30;
+  }
+  .mix-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(16,32,51,0.18);
+  }
+  .mix-n { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; opacity: 0.55; }
+  .mix-t { font-size: 13.5px; font-weight: 800; line-height: 1.15; }
+  .mix-s { font-size: 11px; opacity: 0.72; margin-top: 2px; }
+  .yt-link {
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: #102033;
+    border: 1.5px solid #102033;
+    border-radius: 6px;
+    padding: 4px 7px;
+    background: rgba(255,255,255,0.5);
+  }
+  .yt-link:hover { background: #102033; color: #DCEEFB; }
+
+  /* =======================================
+     SLIDE 11: COLLECTIBLE POSTER & EXPORT
+     ======================================= */
+  .poster {
+    border: 2px solid #161315;
+    border-radius: 16px;
+    padding: 16px;
+    background: var(--p-bg, #FFFBF3);
+    color: var(--p-ink, #161315);
+    box-shadow: 6px 6px 0 var(--p-shadow, #D62849);
+    transition: all 0.3s var(--ease);
+  }
+  .p-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    border-bottom: 1.5px solid currentColor;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .p-title {
     font-family: 'Instrument Serif', serif;
-    font-size: 30px;
-    line-height: 1;
-    margin-bottom: 12px;
+    font-size: 29px;
+    line-height: 0.98;
+    margin-bottom: 10px;
   }
-
-  .poster-stats {
+  .p-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px 14px;
-    margin-bottom: 14px;
+    gap: 8px 12px;
+    margin-bottom: 12px;
   }
-
-  .p-stat-k {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 8.5px;
-    opacity: 0.65;
-    text-transform: uppercase;
-  }
-
-  .p-stat-v {
-    font-size: 14px;
-    font-weight: 800;
-  }
-
-  .poster-foot {
+  .p-k { font-family: 'JetBrains Mono', monospace; font-size: 8px; opacity: 0.65; text-transform: uppercase; }
+  .p-v { font-size: 13px; font-weight: 800; }
+  .p-foot {
     border-top: 1px dashed currentColor;
-    padding-top: 10px;
+    padding-top: 8px;
     font-family: 'Instrument Serif', serif;
     font-style: italic;
-    font-size: 16px;
+    font-size: 15px;
     text-align: center;
   }
 
-  .theme-swatches {
+  .swatches {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    margin: 14px 0 10px;
+    gap: 9px;
+    margin: 12px 0 10px;
     position: relative;
-    z-index: 35;
+    z-index: 30;
   }
-
-  .swatch {
-    width: 26px;
-    height: 26px;
+  .sw-btn {
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     border: 2px solid #161315;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform 0.15s;
   }
-  .swatch:hover { transform: scale(1.14); }
-  .swatch.active { box-shadow: 0 0 0 3px rgba(22,19,21,0.22); transform: scale(1.12); }
+  .sw-btn.active { transform: scale(1.18); box-shadow: 0 0 0 3px rgba(22,19,21,0.2); }
 
-  .action-row {
+  .final-btns {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     position: relative;
-    z-index: 35;
+    z-index: 30;
   }
-
-  .cta-btn {
+  .f-btn {
     appearance: none;
     border: 2px solid #161315;
     background: #161315;
     color: #F6F1E7;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
-    padding: 11px 10px;
+    padding: 11px 8px;
     border-radius: 10px;
     cursor: pointer;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    transition: transform 0.15s ease, background 0.2s ease;
   }
+  .f-btn.alt { background: transparent; color: #161315; }
 
-  .cta-btn.secondary {
-    background: transparent;
-    color: #161315;
-  }
-
-  .cta-btn:hover { transform: translateY(-2px); }
-  .cta-btn:active { transform: scale(0.97); }
-
-  /* Bottom Footer Nav */
-  .foot-nav {
+  /* Footer Nav */
+  .foot {
     position: relative;
-    z-index: 40;
-    padding: 10px 20px 16px;
+    z-index: 50;
+    padding: 8px 18px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 10.5px;
+    flex-shrink: 0;
   }
-
-  .arrow-btn {
-    width: 36px;
-    height: 36px;
+  .nav-btn {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     border: 1.5px solid currentColor;
     background: transparent;
@@ -916,30 +1099,29 @@
     display: grid;
     place-items: center;
     cursor: pointer;
-    transition: transform 0.15s ease, background 0.2s ease;
+    transition: transform 0.14s ease;
   }
-
-  .arrow-btn:hover { transform: scale(1.08); }
-  .arrow-btn:active { transform: scale(0.93); }
+  .nav-btn:hover { transform: scale(1.08); }
+  .nav-btn:active { transform: scale(0.92); }
 </style>
 </head>
 <body>
 
 <div class="grain"></div>
+<audio id="bgMusic" src="./love.mp3" preload="auto" loop></audio>
+<input type="file" id="mp3Picker" accept="audio/*" hidden>
 
 <div class="stage">
-  <!-- Desktop Editorial Margin Notes -->
-  <aside class="side-meta left" id="metaLeft">
-    <div>ARCHIVE NO. 2026-0519<br>CHRISHY × ANGEL EDDA</div>
-    <div>MAY 19 — JUNE 09, 2026<br>WHATSAPP EDITION</div>
+  <aside class="margin-col left">
+    <div>ARCHIVE NO. 0519-0609<br>CHRISHY × ANGEL EDDA<br>22 DAYS / 17 ACTIVE</div>
+    <div>SOUNDTRACK LINKED<br>./LOVE.MP3 (MAIN BRANCH)<br>+ AUTO LO-FI FALLBACK</div>
   </aside>
 
-  <aside class="side-meta right" id="metaRight">
-    <div>WIB ↔ CEST<br>+5H BRIDGE</div>
-    <div>KEYS: ← / → / SPACE<br>HOLD TO PAUSE</div>
+  <aside class="margin-col right">
+    <div>WIB ↔ CEST (+5H)<br>｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡</div>
+    <div>← / → NAVIGATE<br>SPACE PAUSE AUTO<br>M TOGGLE MUSIC</div>
   </aside>
 
-  <!-- Main Story Card -->
   <main class="frame" id="frame">
     <!-- Top HUD -->
     <header class="hud">
@@ -947,635 +1129,1044 @@
       <div class="hud-row">
         <div class="hud-brand">
           <span class="hud-dot"></span>
-          <span>CHRISHY &amp; EDDA</span>
+          <span>CHRISHY × EDDA</span>
         </div>
         <div class="hud-actions">
-          <button class="hud-btn" id="soundBtn" type="button">SFX: OFF</button>
-          <button class="hud-btn" id="pauseBtn" type="button">PAUSE</button>
+          <button class="pill-btn" id="musicToggle" type="button">
+            <span class="music-bars" id="musicBars"><i></i><i></i><i></i></span>
+            <span id="musicLabel">LOVE.MP3</span>
+          </button>
+          <button class="pill-btn" id="autoBtn" type="button">AUTO: ON</button>
         </div>
       </div>
     </header>
 
-    <!-- Tap Zones -->
-    <div class="tap-prev" id="tapPrev" aria-label="Previous slide"></div>
-    <div class="tap-next" id="tapNext" aria-label="Next slide"></div>
+    <!-- Music Control Drawer -->
+    <div class="music-drawer" id="musicDrawer">
+      <div class="drawer-row">
+        <span style="color:#FFE566; font-weight:700;">♫ SOUNDTRACK PLAYER</span>
+        <button class="drawer-btn" id="closeDrawer" type="button">CLOSE</button>
+      </div>
+      <div style="opacity:0.85; font-size:10px;" id="nowPlayingText">Ready: love.mp3 (main branch)</div>
+      <div class="scrub-wrap" id="scrubWrap">
+        <span id="timeCur">0:00</span>
+        <input type="range" id="seekSlider" min="0" max="100" step="0.5" value="0" style="flex:1; accent-color:#FFE566;">
+        <span id="timeDur">--:--</span>
+      </div>
+      <div class="drawer-row">
+        <button class="drawer-btn active" id="playPauseMusic" type="button">PLAY / PAUSE</button>
+        <button class="drawer-btn" id="useGithubMp3Btn" type="button">LOVE.MP3</button>
+        <button class="drawer-btn" id="useSynthBtn" type="button">LO-FI SYNTH</button>
+        <button class="drawer-btn" id="pickMp3Btn" type="button">OTHER FILE</button>
+      </div>
+      <div class="drawer-row">
+        <span style="font-size:9.5px; opacity:0.7;">VOL</span>
+        <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.7" style="flex:1; accent-color:#FFE566;">
+      </div>
+    </div>
 
-    <!-- Slides Container -->
+    <!-- Edge Tap Navigation -->
+    <div class="edge-tap edge-prev" id="edgePrev" aria-label="Previous"></div>
+    <div class="edge-tap edge-next" id="edgeNext" aria-label="Next"></div>
+
+    <!-- Slides -->
     <section class="slides">
 
       <!-- SLIDE 0: COVER -->
       <article class="slide active" data-theme="cover">
-        <div class="s0-bg-art">
-          <div class="s0-ring"></div>
-        </div>
+        <div class="ring-bg"></div>
         <div class="reveal" style="--d:0">
-          <span class="cover-stamp">ISSUE 01 • MAY 19 – JUN 9, 2026</span>
+          <span class="stamp">ISSUE 01 • MAY 19 – JUNE 9, 2026</span>
         </div>
-        <h1 class="cover-title reveal" style="--d:1">
+        <h1 class="h-xl reveal" style="--d:1">
           OUR LOVE
-          <span class="italic-accent">Wrapped</span>
+          <span class="serif" style="display:block; font-style:italic; font-size:62px; color:#D62849; line-height:0.84; margin:3px 0;">Wrapped</span>
           IN PIXELS.
         </h1>
-        <p class="lead reveal" style="--d:2; max-width: 92%;">
-          Twenty-two days of 5 AM mornings, midnight calls, sticker floods, and choosing each other across five time zones.
+        <p class="sub reveal" style="--d:2">
+          17 active days of 5 AM school mornings, Berlin midnight walks, 500-line love waves, virtual pets, and beating a 5-hour time difference.
         </p>
 
-        <div class="cover-names reveal" style="--d:3">
-          <span>CHRISHY</span>
-          <span class="serif" style="font-size:17px; color:#D62849; font-style:italic;">&amp; My Angel Edda</span>
+        <div class="cover-cta-stack reveal" style="--d:3">
+          <button class="start-primary" id="startWithMusic" type="button">♫ PLAY LOVE.MP3 &amp; START WRAPPED →</button>
+          <button class="start-secondary" id="startSilent" type="button">START WITHOUT SOUND →</button>
         </div>
 
-        <div class="cover-marquee reveal" style="--d:4">
-          <div class="marquee-inner">
-            &nbsp;✦ BUTTERFLIES EVERY DAY ✦ HERA &amp; EEVEE &amp; BOBBY ✦ MWAHMWAH ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡ &nbsp;✦ BUTTERFLIES EVERY DAY ✦ HERA &amp; EEVEE &amp; BOBBY ✦ MWAHMWAH ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡
+        <div class="marquee reveal" style="--d:4">
+          <div class="marquee-track">
+            &nbsp;✦ CHRISHY &amp; 𝑀𝓎 𝒜𝓃𝑔𝑒𝓁 𝐸𝒹𝒹𝒶 ✦ BUTTERFLIES EVERY DAY ✦ HERA • EEVEE • BOBBY • DUCKIE ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡ &nbsp;✦ CHRISHY &amp; 𝑀𝓎 𝒜𝓃𝑔𝑒𝓁 𝐸𝒹𝒹𝒶 ✦ BUTTERFLIES EVERY DAY ✦ HERA • EEVEE • BOBBY • DUCKIE ✦ FREE-SPIRIT MUTT × SHY KITTY ✦ ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡
           </div>
         </div>
       </article>
 
-      <!-- SLIDE 1: ORIGIN STORY -->
+      <!-- SLIDE 1: ORIGIN + STICKER RAID -->
       <article class="slide" data-theme="origin">
-        <div class="tag reveal" style="--d:0">
-          <span>01 / THE OPENING SCENE</span>
-        </div>
-        <h2 class="display-sm reveal" style="--d:1">
-          It took <span class="serif" style="font-style:italic; font-size:44px; color:#FFE566;">60 seconds</span> to claim each other.
+        <div class="kicker reveal" style="--d:0">01 / MAY 19, 2026 — THE SPEEDRUN</div>
+        <h2 class="h-lg reveal" style="--d:1">
+          Claimed each other in <span class="serif" style="font-style:italic; font-size:40px; color:#FFE566;">60 seconds.</span>
         </h2>
-        <p class="lead reveal" style="--d:2">
-          May 19, 2026. No small talk—straight into forever, followed immediately by a 90+ sticker raid.
+        <p class="sub reveal" style="--d:2">
+          Zero small talk. Straight into marriage, 15 mystery deleted texts, and a 90+ sticker flood in 11 minutes flat.
         </p>
 
-        <div class="slip-stack">
-          <div class="slip left reveal" style="--d:3">
-            <div class="slip-meta"><span>Angel Edda</span><span>20:16</span></div>
-            <div class="slip-text">Haiiii</div>
+        <div class="slip-list">
+          <div class="slip l reveal" style="--d:3">
+            <div class="slip-h"><span>Angel Edda</span><span>20:16</span></div>
+            <div class="slip-b">Haiiii</div>
           </div>
-          <div class="slip right reveal" style="--d:4">
-            <div class="slip-meta"><span>Chrishy</span><span>20:16</span></div>
-            <div class="slip-text">Hellow who is thiss</div>
+          <div class="slip r reveal" style="--d:4">
+            <div class="slip-h"><span>Chrishy</span><span>20:16</span></div>
+            <div class="slip-b">Hellow who is thiss</div>
           </div>
-          <div class="slip left reveal" style="--d:5">
-            <div class="slip-meta"><span>Angel Edda</span><span>20:17</span></div>
-            <div class="slip-text">Your wifeeeee</div>
+          <div class="slip l reveal" style="--d:5">
+            <div class="slip-h"><span>Angel Edda</span><span>20:17</span></div>
+            <div class="slip-b">Your wifeeeee</div>
           </div>
-          <div class="slip right reveal" style="--d:6">
-            <div class="slip-meta"><span>Chrishy</span><span>20:17</span></div>
-            <div class="slip-text">AAAA YAAYAA HAII WIFEEE</div>
+          <div class="slip r reveal" style="--d:6">
+            <div class="slip-h"><span>Chrishy</span><span>20:17</span></div>
+            <div class="slip-b">AAAA YAAYAA HAII WIFEEE</div>
           </div>
         </div>
+
+        <button class="raid-btn reveal" style="--d:7" id="raidBtn" type="button">
+          ⚡ TAP TO REPLAY EDDA'S STICKER RAID (<span id="raidCount">0</span>)
+        </button>
       </article>
 
-      <!-- SLIDE 2: CHAT PULSE & STICKER WARS -->
+      <!-- SLIDE 2: DEEP INTERACTIVE STATS -->
       <article class="slide" data-theme="pulse">
-        <div class="tag reveal" style="--d:0">02 / CONVERSATION VELOCITY</div>
-        <h2 class="display-sm reveal" style="--d:1">Unstoppable energy.</h2>
-        <div class="big-metric reveal" style="--d:2" id="metricNum">1,490+</div>
-        <p class="lead reveal" style="--d:2" style="margin-top:4px;">
-          Messages, voice notes &amp; stickers—nearly a dead-even <strong>51% / 49%</strong> split.
-        </p>
+        <div class="kicker reveal" style="--d:0">02 / BY THE NUMBERS (TAP ANY BAR)</div>
+        <h2 class="h-lg reveal" style="--d:1">17 days of nonstop lore.</h2>
 
-        <div class="chart-card reveal" style="--d:3">
-          <div class="chart-head">
-            <span>CHAT INTENSITY (MAY 19 – JUN 9)</span>
-            <span style="color:#FF4D79;">PEAK: JUN 4</span>
+        <div class="kpi-row reveal" style="--d:2">
+          <div class="kpi-box">
+            <div class="kpi-val" id="numMsgs">1,900+</div>
+            <div class="kpi-lbl">Total Texts</div>
           </div>
-          <div class="spark-bars">
-            <div class="spark-col"><div class="spark-bar" style="--h:42%; --i:0;"></div><span class="spark-lbl">5/19</span></div>
-            <div class="spark-col"><div class="spark-bar" style="--h:58%; --i:1;"></div><span class="spark-lbl">5/26</span></div>
-            <div class="spark-col"><div class="spark-bar" style="--h:48%; --i:2;"></div><span class="spark-lbl">5/31</span></div>
-            <div class="spark-col"><div class="spark-bar" style="--h:68%; --i:3;"></div><span class="spark-lbl">6/01</span></div>
-            <div class="spark-col"><div class="spark-bar" style="--h:76%; --i:4;"></div><span class="spark-lbl">6/03</span></div>
-            <div class="spark-col"><div class="spark-bar peak" style="--h:100%; --i:5;"></div><span class="spark-lbl" style="color:#FF4D79;opacity:1;">6/04</span></div>
-            <div class="spark-col"><div class="spark-bar" style="--h:72%; --i:6;"></div><span class="spark-lbl">6/05</span></div>
-            <div class="spark-col"><div class="spark-bar" style="--h:80%; --i:7;"></div><span class="spark-lbl">6/09</span></div>
+          <div class="kpi-box">
+            <div class="kpi-val">51 / 49</div>
+            <div class="kpi-lbl">Chrishy / Edda</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">280+</div>
+            <div class="kpi-lbl">Media &amp; VMs</div>
           </div>
         </div>
 
-        <div class="split-strip reveal" style="--d:4">
-          <div class="split-box">
-            <strong>45+ in 1 min</strong>
-            <span>Edda's Jun 9 Sticker Dump</span>
+        <div class="chart-panel reveal" style="--d:3">
+          <div class="chart-top">
+            <span>TAP A DATE TO INSPECT THE LORE</span>
+            <span style="color:#FF4D79;">PEAK: JUNE 4</span>
           </div>
-          <div class="split-box">
-            <strong>"Soulmate"</strong>
-            <span>Same sticker, exact same sec</span>
+          <div class="day-bars" id="dayBars">
+            <div class="day-col" data-day="0"><div class="day-bar" style="--h:42%;"></div><span class="day-lbl">5/19</span></div>
+            <div class="day-col" data-day="1"><div class="day-bar" style="--h:60%;"></div><span class="day-lbl">5/26</span></div>
+            <div class="day-col" data-day="2"><div class="day-bar" style="--h:48%;"></div><span class="day-lbl">5/31</span></div>
+            <div class="day-col" data-day="3"><div class="day-bar" style="--h:76%;"></div><span class="day-lbl">6/01</span></div>
+            <div class="day-col" data-day="4"><div class="day-bar" style="--h:72%;"></div><span class="day-lbl">6/03</span></div>
+            <div class="day-col selected" data-day="5"><div class="day-bar" style="--h:100%;"></div><span class="day-lbl">6/04</span></div>
+            <div class="day-col" data-day="6"><div class="day-bar" style="--h:68%;"></div><span class="day-lbl">6/05</span></div>
+            <div class="day-col" data-day="7"><div class="day-bar" style="--h:56%;"></div><span class="day-lbl">6/07</span></div>
+            <div class="day-col" data-day="8"><div class="day-bar" style="--h:66%;"></div><span class="day-lbl">6/09</span></div>
           </div>
+          <div class="day-detail" id="dayDetail">
+            <strong>JUNE 4, 2026 • PEAK CHAOS &amp; LOVE</strong>
+            <span>Pink hair reveal, English exam (only 3 wrong!), Morimens Saya pull, Miku MV added to playlist &amp; 10th-grade library book duty.</span>
+          </div>
+        </div>
+
+        <p class="sub reveal" style="--d:4" style="font-size:12px;">
+          Bonus stat: Chrishy set a <strong>custom WhatsApp ringtone</strong> matching Insta, and Edda saved him as <strong>"husband"</strong>.
+        </p>
+      </article>
+
+      <!-- SLIDE 3: MINI-GAME — WHO SAID IT? -->
+      <article class="slide" data-theme="quiz">
+        <div class="kicker reveal" style="--d:0">03 / MINI-GAME — TEST YOUR MEMORY</div>
+        <h2 class="h-lg reveal" style="--d:1">Who actually said it?</h2>
+
+        <div class="quiz-card reveal" style="--d:2">
+          <div class="quiz-progress">
+            <span id="qRound">QUOTE 1 / 4</span>
+            <span id="qScore">SCORE: 0</span>
+          </div>
+          <div class="quiz-quote" id="qText">“Bird escaped the zoo I think lmao … No wait I'm dumb, its one of the water birds from the lake 💔”</div>
+          <div class="quiz-btns">
+            <button class="q-choice" id="btnChrishy" type="button">CHRISHY</button>
+            <button class="q-choice" id="btnEdda" type="button">ANGEL EDDA</button>
+          </div>
+          <div class="quiz-feedback" id="qFeedback">Tap a name to guess! (Auto-advance pauses while playing.)</div>
         </div>
       </article>
 
-      <!-- SLIDE 3: TIMEZONE BRIDGE -->
-      <article class="slide" data-theme="timezone">
-        <div class="tag reveal" style="--d:0">03 / ACROSS FIVE HOURS</div>
-        <h2 class="display-sm reveal" style="--d:1">
-          Your midnight was my <span class="serif" style="font-style:italic; color:#FFC68A; font-size:44px;">sunrise.</span>
-        </h2>
-        <p class="lead reveal" style="--d:2">
-          We both swore <em>"time zones suck"</em>—and then refused to let them win.
+      <!-- SLIDE 4: LOVE LEXICON + KISS CANNON -->
+      <article class="slide" data-theme="lexicon">
+        <div class="kicker reveal" style="--d:0">04 / OUR VOCABULARY</div>
+        <h2 class="h-lg reveal" style="--d:1">Affection on <span class="serif" style="font-style:italic; font-size:40px; color:#FF8FB1;">repeat.</span></h2>
+        <p class="sub reveal" style="--d:2">
+          Your top nicknames, signature laughs, and reassurance staples from the entire export:
         </p>
 
-        <div class="clock-pair reveal" style="--d:3">
-          <div class="clock-card">
-            <svg class="clock-dial" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="45" fill="none" stroke="#FFC68A" stroke-width="2" opacity="0.4"/>
-              <line x1="50" y1="50" x2="68" y2="68" stroke="#FFF5E8" stroke-width="4" stroke-linecap="round"/>
-              <line x1="50" y1="50" x2="55" y2="20" stroke="#FFC68A" stroke-width="2.5" stroke-linecap="round"/>
+        <div class="lex-grid reveal" style="--d:3">
+          <span class="lex-chip">baby / babyy <b>260+</b></span>
+          <span class="lex-chip">I love you / ilysm <b>125+</b></span>
+          <span class="lex-chip">mwah / mwahmwah <b>82+</b></span>
+          <span class="lex-chip">hwhwhwh <b>45+</b></span>
+          <span class="lex-chip">missed you <b>38+</b></span>
+          <span class="lex-chip">cuddle <b>30+</b></span>
+          <span class="lex-chip">cutie patootie <b>VIP</b></span>
+          <span class="lex-chip">husband / wife <b>20+</b></span>
+          <span class="lex-chip">good kitty / puppy <b>26+</b></span>
+          <span class="lex-chip">wholeheartedly <b>♥</b></span>
+        </div>
+
+        <div class="kiss-widget reveal" style="--d:4">
+          <div>
+            <div style="font-family:'JetBrains Mono'; font-size:10px; color:#FF8FB1; font-weight:700;">JUN 3 VIRTUAL DELIVERY</div>
+            <div style="font-size:12.5px; margin-top:2px;" id="kissStatus">"I'm sending kisses!!" → Tap to deliver!</div>
+          </div>
+          <button class="kiss-btn" id="kissBtn" type="button">MWAH (<span id="kissNum">0</span>)</button>
+        </div>
+      </article>
+
+      <!-- SLIDE 5: TIMEZONES & INTERACTIVE ALARM WALL -->
+      <article class="slide" data-theme="timezone">
+        <div class="kicker reveal" style="--d:0">05 / FIVE HOURS APART</div>
+        <h2 class="h-lg reveal" style="--d:1">
+          Your midnight, my <span class="serif" style="font-style:italic; font-size:40px; color:#FFC68A;">5 AM rush.</span>
+        </h2>
+
+        <div class="clocks reveal" style="--d:2">
+          <div class="clock-box">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="44" fill="none" stroke="#FFC68A" stroke-width="2" opacity="0.45"/>
+              <line x1="50" y1="50" x2="67" y2="67" stroke="#FFF5E8" stroke-width="4" stroke-linecap="round"/>
+              <line x1="50" y1="50" x2="54" y2="20" stroke="#FFC68A" stroke-width="2.5" stroke-linecap="round"/>
               <circle cx="50" cy="50" r="4" fill="#FFC68A"/>
             </svg>
-            <div class="clock-time">05:05</div>
-            <div class="clock-zone">Chrishy • Field Day</div>
+            <div class="clock-t">05:05</div>
+            <div class="clock-s">Chrishy • 6:10 School<br>6:30 Field Ceremony</div>
           </div>
 
-          <div style="font-family:'JetBrains Mono'; font-size:12px; color:#FFC68A; text-align:center;">
-            +5H<br>
-            <svg width="26" height="14" viewBox="0 0 26 14" fill="none" style="margin-top:4px;">
-              <path d="M1 7H25M25 7L19 2M25 7L19 12" stroke="#FFC68A" stroke-width="1.8"/>
-            </svg>
+          <div style="font-family:'JetBrains Mono'; font-size:11px; color:#FFC68A; text-align:center;">
+            +5H<br>↔
           </div>
 
-          <div class="clock-card">
-            <svg class="clock-dial" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="45" fill="none" stroke="#9EA8FF" stroke-width="2" opacity="0.45"/>
+          <div class="clock-box">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="44" fill="none" stroke="#9EA8FF" stroke-width="2" opacity="0.45"/>
               <line x1="50" y1="50" x2="50" y2="24" stroke="#FFF5E8" stroke-width="4" stroke-linecap="round"/>
               <line x1="50" y1="50" x2="56" y2="18" stroke="#9EA8FF" stroke-width="2.5" stroke-linecap="round"/>
               <circle cx="50" cy="50" r="4" fill="#9EA8FF"/>
             </svg>
-            <div class="clock-time" style="color:#9EA8FF;">00:05</div>
-            <div class="clock-zone">Edda • Berlin Night</div>
+            <div class="clock-t" style="color:#9EA8FF;">00:05</div>
+            <div class="clock-s">Edda • Berlin Walks<br>23k+ Steps &amp; Night Air</div>
           </div>
         </div>
 
-        <div class="alarm-strip reveal" style="--d:4">
-          <div>
-            <div style="font-size:13px; font-weight:800;">The Every-Minute Alarm Wall</div>
-            <div style="font-size:11.5px; opacity:0.8; margin-top:2px;">"U think I have enough alarms?" — June 9</div>
+        <div class="alarm-wall reveal" style="--d:3">
+          <div style="font-family:'JetBrains Mono'; font-size:9px; color:#FFC68A; margin-bottom:6px; display:flex; justify-content:space-between;">
+            <span>EDDA'S JUNE 9 ALARM WALL (TAP TO TOGGLE)</span>
+            <span id="alarmCount">4 ON</span>
           </div>
-          <div class="alarm-times">07:00<br>07:01<br>07:02…</div>
+          <div class="alarm-row"><span>07:00 <small style="opacity:0.6;">wake up for husband</small></span><div class="toggle" data-alarm></div></div>
+          <div class="alarm-row"><span>07:01 <small style="opacity:0.6;">fr wake up</small></span><div class="toggle" data-alarm></div></div>
+          <div class="alarm-row"><span>07:02 <small style="opacity:0.6;">pls no oversleep</small></span><div class="toggle" data-alarm></div></div>
+          <div class="alarm-row"><span>07:03 <small style="opacity:0.6;">"U think I have enough?"</small></span><div class="toggle" data-alarm></div></div>
         </div>
       </article>
 
-      <!-- SLIDE 4: VOICE & SLEEP CALLS -->
+      <!-- SLIDE 6: CHAOS & TRANSLATION LORE -->
+      <article class="slide" data-theme="chaos">
+        <div class="kicker reveal" style="--d:0">06 / HALL OF COMEDY &amp; TYPOS</div>
+        <h2 class="h-lg reveal" style="--d:1">Lost in translation.</h2>
+
+        <div class="lore-cards">
+          <div class="lore-item reveal" style="--d:2">
+            <div class="lore-tag">GERMAN LESSONS 101</div>
+            <div class="lore-body"><strong>"Brotal"</strong> (brutal, but it's bread — Chrishy: <em>"brontal??"</em>), <strong>"Doch."</strong> (untranslatable attitude), and the 3-way spelling duel: <em>dopelganger → doppelganger → Dopelgänger</em>.</div>
+          </div>
+          <div class="lore-item reveal" style="--d:3">
+            <div class="lore-tag">EDDA VS. LAGGING KEYBOARD</div>
+            <div class="lore-body"><strong>"Good bot"</strong> → Boy. <strong>"Jess"</strong> → JEEZ. <strong>"Wat"</strong> → Eat. <strong>"cyddles"</strong> → Cuddles. Plus Chrishy Googling the phrase <em>"on purpose"</em> mid-sentence.</div>
+          </div>
+          <div class="lore-item reveal" style="--d:4">
+            <div class="lore-tag">SUNDAY IN GERMANY TRAGEDY (JUN 7)</div>
+            <div class="lore-body">Craving strawberry milk after finishing the last pack, only to realize: <em>"FUCK Its sunday I can't buy any today."</em></div>
+          </div>
+          <div class="lore-item reveal" style="--d:5">
+            <div class="lore-tag">CHRISHY'S FLU RECORD (JUN 1)</div>
+            <div class="lore-body">Survived <strong>60+ tissues</strong> and <strong>40–50 sneezes</strong> while still texting updates and making mushroom dinner.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 7: VOICE, CALLS & MEMORY DECK -->
       <article class="slide" data-theme="voice">
-        <div class="tag reveal" style="--d:0">04 / FAVORITE SOUND</div>
-        <h2 class="display-sm reveal" style="--d:1">Memorised by heart.</h2>
+        <div class="kicker reveal" style="--d:0">07 / CALLS &amp; SOFTEST LINES</div>
+        <h2 class="h-lg reveal" style="--d:1">Voice memorised.</h2>
 
-        <div class="vinyl-stage reveal" style="--d:2">
-          <div class="vinyl-disc"></div>
+        <div class="vinyl-wrap reveal" style="--d:2">
+          <div class="vinyl"></div>
+          <div style="font-size:12.5px; line-height:1.45;">
+            <strong>The 3-Minute Rule (Jun 5):</strong><br>
+            Friend sends a 16-minute voice note → Edda: <em>"I don't listen to voice messages over 3 minutes unless it's yours."</em>
+          </div>
         </div>
 
-        <div class="eq-bars reveal" style="--d:3">
-          <div class="eq-bar" style="--eq-h:18px; animation-delay:0s;"></div>
-          <div class="eq-bar" style="--eq-h:28px; animation-delay:0.15s;"></div>
-          <div class="eq-bar" style="--eq-h:14px; animation-delay:0.3s;"></div>
-          <div class="eq-bar" style="--eq-h:26px; animation-delay:0.1s;"></div>
-          <div class="eq-bar" style="--eq-h:20px; animation-delay:0.4s;"></div>
-          <div class="eq-bar" style="--eq-h:28px; animation-delay:0.25s;"></div>
-          <div class="eq-bar" style="--eq-h:12px; animation-delay:0.05s;"></div>
-          <div class="eq-bar" style="--eq-h:24px; animation-delay:0.35s;"></div>
+        <div class="quote-deck reveal" style="--d:3" id="quoteDeck">
+          <div class="qd-text" id="qdText">“The fact that you exist helps.”</div>
+          <div class="qd-meta">
+            <span id="qdAuthor">ANGEL EDDA • JUNE 3, 22:30</span>
+            <span id="qdTap">TAP FOR NEXT (1/5) →</span>
+          </div>
         </div>
 
-        <blockquote class="editorial-quote reveal" style="--d:4">
-          “I don’t listen to voice messages over 3 minutes unless it’s yours.”
-        </blockquote>
-
-        <p class="lead reveal" style="--d:5" style="margin-top:4px;">
-          From <strong>"I love imagining your voice to sleep"</strong> to staying on call right through morning prep until 08:00 AM.
+        <p class="sub reveal" style="--d:4" style="font-size:12px;">
+          Plus staying on Instagram call straight through morning prep until <strong>08:00 AM</strong> just to stay close a little longer.
         </p>
       </article>
 
-      <!-- SLIDE 5: THE JUNE 7 WAVE SCULPTURE -->
+      <!-- SLIDE 8: INTERACTIVE JUNE 7 WAVE -->
       <article class="slide" data-theme="wave">
-        <div class="tag reveal" style="--d:0">05 / MOST DEVOTED TEXT</div>
-        <h2 class="display-sm reveal" style="--d:1">
-          The <span class="serif" style="font-style:italic; color:#FFB5D1; font-size:44px;">500-Line</span> Wave.
+        <div class="kicker reveal" style="--d:0">08 / MOST DEVOTED TEXT • JUNE 7, 16:15</div>
+        <h2 class="h-lg reveal" style="--d:1">
+          The <span class="serif" style="font-style:italic; font-size:40px; color:#FFB5D1;">500-Line</span> Wave.
         </h2>
-        <p class="lead reveal" style="--d:2">
-          June 7, 16:15. While waiting for you to wake up after our call dropped, Chrishy built a whole ocean of affection.
+        <p class="sub reveal" style="--d:2">
+          When the call disconnected, Chrishy crafted a giant scrolling ocean of love—then modestly added <em>"you dont have to open it :3"</em>.
         </p>
 
-        <div class="wave-box reveal" style="--d:3">
+        <div class="wave-stage reveal" style="--d:3" id="waveStage">
           <canvas id="waveCanvas"></canvas>
-          <div class="wave-caption">LIVE RECREATION • 6/7/26 16:15</div>
+          <div class="wave-badge">
+            <span>DRAG / MOVE TO RIPPLE THE WAVE</span>
+            <span>6/7/26 • 16:15</span>
+          </div>
         </div>
-
-        <p class="lead reveal" style="--d:4" style="font-size:13px; text-align:center;">
-          Followed immediately by: <em>"you dont have to open it :3"</em>
-        </p>
       </article>
 
-      <!-- SLIDE 6: SOULMATE DIAGNOSTICS -->
+      <!-- SLIDE 9: SOULMATES, PETS & FOX GACHA -->
       <article class="slide" data-theme="soulmate">
-        <div class="tag reveal" style="--d:0">06 / COMPATIBILITY REPORT</div>
-        <h2 class="display-sm reveal" style="--d:1">Certified Soulmates.</h2>
+        <div class="kicker reveal" style="--d:0">09 / SOULMATE REPORT &amp; VIRTUAL KIDS</div>
+        <h2 class="h-lg reveal" style="--d:1">Certified match.</h2>
 
-        <div class="swiss-grid reveal" style="--d:2">
-          <div class="swiss-cell full" style="background:#FFEBF2;">
-            <div class="cell-k">POOMANG LOVE TEST • EXACT MATCH (JUN 5)</div>
-            <div class="cell-v" style="font-size:19px; color:#C91D48;">The Butterflies-Every-Day Lover</div>
+        <div class="swiss-card reveal" style="--d:2">
+          <div class="sw-top">
+            <div class="sw-k">POOMANG LOVE TEST • EXACT SAME RESULT (JUN 5)</div>
+            <div class="sw-v" style="font-size:17px; color:#C91D48;">The Butterflies-Every-Day Lover 🦋</div>
           </div>
-          <div class="swiss-cell">
-            <div class="cell-k">CHRISHY'S ANIMAL</div>
-            <div class="cell-v">Free-Spirit Mutt</div>
-          </div>
-          <div class="swiss-cell">
-            <div class="cell-k">EDDA'S ANIMAL</div>
-            <div class="cell-v">Shy Kitty</div>
-          </div>
-          <div class="swiss-cell no-b">
-            <div class="cell-k">CO-PARENTING</div>
-            <div class="cell-v">Hera, Eevee, Bobby &amp; Duckie</div>
-          </div>
-          <div class="swiss-cell no-b">
-            <div class="cell-k">TOP AFFECTION</div>
-            <div class="cell-v">Baby &amp; Mwahmwah</div>
+          <div class="sw-row">
+            <div class="sw-cell">
+              <div class="sw-k">CHRISHY</div>
+              <div class="sw-v">Free-Spirit Mutt 🐶</div>
+            </div>
+            <div class="sw-cell">
+              <div class="sw-k">ANGEL EDDA</div>
+              <div class="sw-v">Shy Kitty 🐱</div>
+            </div>
           </div>
         </div>
 
-        <div class="kaomoji-banner reveal" style="--d:3">
-          ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡
-          <div style="font-size:9.5px; opacity:0.7; margin-top:4px; letter-spacing:0.14em;">"US" — "USSSS" • JUNE 5, 23:30</div>
+        <div class="pet-widget reveal" style="--d:3">
+          <div style="font-family:'JetBrains Mono'; font-size:9px; color:#F7B2D9; display:flex; justify-content:space-between;">
+            <span>CO-PARENTING ROLL CALL (TAP TO PET)</span>
+            <span id="petStatus">ALL HAPPY ♥</span>
+          </div>
+          <div class="pet-pills">
+            <button class="pet-chip" data-pet="Hera" type="button">🐾 Hera</button>
+            <button class="pet-chip" data-pet="Eevee" type="button">✨ Eevee</button>
+            <button class="pet-chip" data-pet="Bobby" type="button">🐻 Bobby</button>
+            <button class="pet-chip" data-pet="Duckie" type="button">🦆 Duckie</button>
+          </div>
+          <div class="gacha-row">
+            <div style="font-size:11px; line-height:1.35;" id="gachaOut">
+              <strong>Fox Hunt:</strong> "all i get is bear and duck"
+            </div>
+            <button class="gacha-btn" id="hatchBtn" type="button">🥚 HATCH EGG</button>
+          </div>
+        </div>
+
+        <div class="reveal" style="--d:4; text-align:center; font-family:'JetBrains Mono'; font-size:15px; margin-top:10px; font-weight:700;">
+          ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡ &nbsp;·&nbsp; "ussss"
         </div>
       </article>
 
-      <!-- SLIDE 7: SHARED UNIVERSE -->
+      <!-- SLIDE 10: SOUNDTRACK & SHARED UNIVERSE -->
       <article class="slide" data-theme="universe">
-        <div class="tag reveal" style="--d:0">07 / OUR SHARED UNIVERSE</div>
-        <h2 class="display-sm reveal" style="--d:1">Everything we traded.</h2>
+        <div class="kicker reveal" style="--d:0">10 / SHARED MIXTAPE &amp; SIDE QUESTS</div>
+        <h2 class="h-lg reveal" style="--d:1">Everything we traded.</h2>
 
-        <div class="index-list">
-          <div class="index-row reveal" style="--d:2">
-            <div class="index-num">01</div>
+        <div class="mix-list">
+          <div class="mix-row reveal" style="--d:2">
+            <span class="mix-n">01</span>
             <div>
-              <div class="index-title">Hatsune Miku MV &amp; Hidden Gems</div>
-              <div class="index-sub">"I'll add it to my playlist actually"</div>
+              <div class="mix-t">Chrishy's Hatsune Miku MV</div>
+              <div class="mix-s">Jun 4 • "I'll add it to my playlist actually"</div>
             </div>
-            <span class="index-tag">MUSIC</span>
+            <a class="yt-link" href="https://youtu.be/2BwBBh5A7eY" target="_blank" rel="noopener">OPEN ↗</a>
           </div>
-          <div class="index-row reveal" style="--d:3">
-            <div class="index-num">02</div>
+          <div class="mix-row reveal" style="--d:3">
+            <span class="mix-n">02</span>
             <div>
-              <div class="index-title">Project Sekai &amp; Sonolus</div>
-              <div class="index-sub">Clearing Jinsei, playing Propose &amp; PJSK figurines</div>
+              <div class="mix-t">Edda's 12-Year-Old Hidden Gem</div>
+              <div class="mix-s">Jun 4 • "terrifying, but instrument &amp; vocal is so good"</div>
             </div>
-            <span class="index-tag">RHYTHM</span>
+            <a class="yt-link" href="https://youtu.be/XdSQ2VR6O44" target="_blank" rel="noopener">OPEN ↗</a>
           </div>
-          <div class="index-row reveal" style="--d:4">
-            <div class="index-num">03</div>
+          <div class="mix-row reveal" style="--d:4">
+            <span class="mix-n">03</span>
             <div>
-              <div class="index-title">Berlin Walks &amp; Pink Hair Era</div>
-              <div class="index-sub">23,000+ steps, TV Tower, museums &amp; lake birds</div>
+              <div class="mix-t">Edda's May 26 Track Share</div>
+              <div class="mix-s">May 26 • Mid-call music swap</div>
             </div>
-            <span class="index-tag">LORE</span>
+            <a class="yt-link" href="https://youtu.be/b2NTglk9tvI" target="_blank" rel="noopener">OPEN ↗</a>
           </div>
-          <div class="index-row reveal" style="--d:5">
-            <div class="index-num">04</div>
+          <div class="mix-row reveal" style="--d:5">
+            <span class="mix-n">04</span>
             <div>
-              <div class="index-title">86.67 Math &amp; Library Duty</div>
-              <div class="index-sub">Exam cheers, Morimens marathons &amp; fit checks</div>
+              <div class="mix-t">PJSK, Sonolus &amp; Morimens</div>
+              <div class="mix-s">Clearing Jinsei, playing Propose, Saya pull &amp; PJSK figurines</div>
             </div>
-            <span class="index-tag">DAILY</span>
+            <span style="font-family:'JetBrains Mono'; font-size:9px; font-weight:700;">GAMES</span>
           </div>
-          <div class="index-row reveal" style="--d:6; border-bottom:none;">
-            <div class="index-num">05</div>
+          <div class="mix-row reveal" style="--d:6; border-bottom:none;">
+            <span class="mix-n">05</span>
             <div>
-              <div class="index-title">Softest Line of the Archive</div>
-              <div class="index-sub">"The fact that you exist helps."</div>
+              <div class="mix-t">Future Bucket List</div>
+              <div class="mix-s">Learning teleportation, old museum dates, wedding &amp; IRL cuddles</div>
             </div>
-            <span class="index-tag">CORE</span>
+            <span style="font-family:'JetBrains Mono'; font-size:9px; font-weight:700;">SOON</span>
           </div>
         </div>
       </article>
 
-      <!-- SLIDE 8: KEEPSAKE POSTER -->
+      <!-- SLIDE 11: KEEPSAKE POSTER -->
       <article class="slide" data-theme="poster">
-        <div class="tag reveal" style="--d:0">08 / COLLECTIBLE KEEPSAKE</div>
+        <div class="kicker reveal" style="--d:0">11 / COLLECTIBLE KEEPSAKE</div>
 
-        <div class="poster-card reveal" style="--d:1" id="posterCard">
-          <div class="poster-top">
-            <span>WRAPPED '26</span>
+        <div class="poster reveal" style="--d:1" id="posterCard">
+          <div class="p-head">
+            <span>WHATSAPP WRAPPED '26</span>
             <span>MAY 19 – JUN 09</span>
           </div>
-          <div class="poster-headline">
+          <div class="p-title">
             Chrishy <span style="font-style:italic; color:var(--p-accent, #D62849);">&amp;</span> Angel Edda
           </div>
-          <div class="poster-stats">
-            <div>
-              <div class="p-stat-k">SOULMATE MATCH</div>
-              <div class="p-stat-v">Butterflies Lover</div>
-            </div>
-            <div>
-              <div class="p-stat-k">DUO ARCHETYPE</div>
-              <div class="p-stat-v">Mutt × Shy Kitty</div>
-            </div>
-            <div>
-              <div class="p-stat-k">VIRTUAL FAMILY</div>
-              <div class="p-stat-v">Hera, Eevee, Bobby</div>
-            </div>
-            <div>
-              <div class="p-stat-k">STATUS</div>
-              <div class="p-stat-v">Soon to Cuddle IRL</div>
-            </div>
+          <div class="p-grid">
+            <div><div class="p-k">TOTAL TEXTS</div><div class="p-v">1,900+ (51/49)</div></div>
+            <div><div class="p-k">LOVE QUIZ</div><div class="p-v">Butterflies Lover</div></div>
+            <div><div class="p-k">ANIMAL DUO</div><div class="p-v">Mutt × Shy Kitty</div></div>
+            <div><div class="p-k">VIRTUAL FAMILY</div><div class="p-v">Hera, Eevee, Bobby</div></div>
+            <div><div class="p-k">PEAK DAY</div><div class="p-v">June 4 • Pink Hair</div></div>
+            <div><div class="p-k">NEXT GOAL</div><div class="p-v">Teleport &amp; Cuddle</div></div>
           </div>
-          <div class="poster-foot">
+          <div class="p-foot">
             “I love every part of you, every side of you, every thing of you.”
           </div>
         </div>
 
-        <div class="theme-swatches reveal" style="--d:2" aria-label="Change poster color">
-          <button class="swatch active" data-poster="cream" style="background: linear-gradient(135deg, #FFFBF3 50%, #D62849 50%);" title="Archival Cherry"></button>
-          <button class="swatch" data-poster="midnight" style="background: linear-gradient(135deg, #141118 50%, #FFB5D1 50%);" title="Midnight Rose"></button>
-          <button class="swatch" data-poster="matcha" style="background: linear-gradient(135deg, #D8F352 50%, #161412 50%);" title="Acid Matcha"></button>
-          <button class="swatch" data-poster="cobalt" style="background: linear-gradient(135deg, #1D3EFF 50%, #FFE566 50%);" title="Electric Cobalt"></button>
+        <div class="swatches reveal" style="--d:2">
+          <button class="sw-btn active" data-p="cream" style="background:linear-gradient(135deg,#FFFBF3 50%,#D62849 50%)" title="Archival Cherry"></button>
+          <button class="sw-btn" data-p="midnight" style="background:linear-gradient(135deg,#141118 50%,#FFB5D1 50%)" title="Midnight Rose"></button>
+          <button class="sw-btn" data-p="matcha" style="background:linear-gradient(135deg,#D8F352 50%,#161412 50%)" title="Acid Matcha"></button>
+          <button class="sw-btn" data-p="cobalt" style="background:linear-gradient(135deg,#1D3EFF 50%,#FFE566 50%)" title="Cobalt Pop"></button>
+          <button class="sw-btn" data-p="news" style="background:linear-gradient(135deg,#EAE6DF 50%,#161315 50%)" title="Berlin Newsprint"></button>
         </div>
 
-        <div class="action-row reveal" style="--d:3">
-          <button class="cta-btn" id="downloadBtn" type="button">SAVE POSTER PNG</button>
-          <button class="cta-btn secondary" id="replayBtn" type="button">REPLAY ↻</button>
+        <div class="final-btns reveal" style="--d:3">
+          <button class="f-btn" id="savePng" type="button">SAVE POSTER PNG</button>
+          <button class="f-btn alt" id="replayAll" type="button">REPLAY ↻</button>
         </div>
       </article>
 
     </section>
 
     <!-- Bottom Controls -->
-    <footer class="foot-nav">
-      <button class="arrow-btn" id="prevBtn" type="button" aria-label="Previous">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <footer class="foot">
+      <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <span id="counter">01 / 09</span>
-      <button class="arrow-btn" id="nextBtn" type="button" aria-label="Next">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="counter">01 / 12</span>
+      <button class="nav-btn" id="nextBtn" type="button" aria-label="Next">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </footer>
   </main>
 </div>
 
 <script>
-  /* ==================================================
-     1. PER-SLIDE EDITORIAL PALETTES (Spotify Style)
-     ================================================== */
+  /* =====================================================================
+     1. PER-SLIDE ART DIRECTION PALETTES
+     ===================================================================== */
   const THEMES = {
-    cover:    { frameBg: '#F6F1E7', frameInk: '#161315', pageBg: '#E6DDD0', deskInk: '#161315' },
-    origin:   { frameBg: '#1D3EFF', frameInk: '#FAF7F0', pageBg: '#1126A8', deskInk: '#FAF7F0' },
-    pulse:    { frameBg: '#D8F352', frameInk: '#161412', pageBg: '#BFD93F', deskInk: '#161412' },
-    timezone: { frameBg: '#131224', frameInk: '#FFF5E8', pageBg: '#0A0914', deskInk: '#FFF5E8' },
-    voice:    { frameBg: '#E9724C', frameInk: '#1A1615', pageBg: '#C85936', deskInk: '#FFF5EB' },
-    wave:     { frameBg: '#141118', frameInk: '#F7EEF2', pageBg: '#09070B', deskInk: '#FFB5D1' },
-    soulmate: { frameBg: '#E3D5FA', frameInk: '#1C1624', pageBg: '#CDB8F0', deskInk: '#1C1624' },
-    universe: { frameBg: '#DCEEFB', frameInk: '#102033', pageBg: '#C2DFF5', deskInk: '#102033' },
-    poster:   { frameBg: '#F3EDE2', frameInk: '#161315', pageBg: '#E4DACB', deskInk: '#161315' }
+    cover:    { fBg: '#F6F1E7', fInk: '#161315', pBg: '#E5DCD0', dInk: '#161315' },
+    origin:   { fBg: '#1D3EFF', fInk: '#FAF7F0', pBg: '#10249E', dInk: '#FAF7F0' },
+    pulse:    { fBg: '#D8F352', fInk: '#161412', pBg: '#BCD63C', dInk: '#161412' },
+    quiz:     { fBg: '#FF784F', fInk: '#1A1412', pBg: '#DC5C36', dInk: '#FFF5EB' },
+    lexicon:  { fBg: '#1C1119', fInk: '#FFF0F5', pBg: '#10090E', dInk: '#FF8FB1' },
+    timezone: { fBg: '#131224', fInk: '#FFF5E8', pBg: '#0A0914', dInk: '#FFC68A' },
+    chaos:    { fBg: '#F4CE59', fInk: '#181412', pBg: '#D8B342', dInk: '#181412' },
+    voice:    { fBg: '#E56B4E', fInk: '#1A1615', pBg: '#C45338', dInk: '#FFF4EB' },
+    wave:     { fBg: '#141118', fInk: '#F7EEF2', pBg: '#09070B', dInk: '#FFB5D1' },
+    soulmate: { fBg: '#E3D5FA', fInk: '#1C1624', pBg: '#C9B3ED', dInk: '#1C1624' },
+    universe: { fBg: '#DCEEFB', fInk: '#102033', pBg: '#BDDDF5', dInk: '#102033' },
+    poster:   { fBg: '#F3EDE2', fInk: '#161315', pBg: '#E4DACB', dInk: '#161315' }
   };
 
   const POSTER_THEMES = {
     cream:    { bg: '#FFFBF3', ink: '#161315', accent: '#D62849', shadow: '#D62849' },
     midnight: { bg: '#141118', ink: '#FAF5F7', accent: '#FFB5D1', shadow: '#FFB5D1' },
     matcha:   { bg: '#D8F352', ink: '#161412', accent: '#D62849', shadow: '#161412' },
-    cobalt:   { bg: '#1D3EFF', ink: '#FAF7F0', accent: '#FFE566', shadow: '#FFE566' }
+    cobalt:   { bg: '#1D3EFF', ink: '#FAF7F0', accent: '#FFE566', shadow: '#FFE566' },
+    news:     { bg: '#EAE6DF', ink: '#161315', accent: '#161315', shadow: '#161315' }
   };
 
-  let activePosterKey = 'cream';
+  /* =====================================================================
+     2. GITHUB ./LOVE.MP3 AUDIO ENGINE + AUTOMATIC SYNTH FALLBACK
+     ===================================================================== */
+  const GITHUB_TRACK = './love.mp3';
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  const musicLabel = document.getElementById('musicLabel');
+  const musicDrawer = document.getElementById('musicDrawer');
+  const musicBars = document.getElementById('musicBars');
+  const nowPlayingText = document.getElementById('nowPlayingText');
+  const seekSlider = document.getElementById('seekSlider');
+  const timeCur = document.getElementById('timeCur');
+  const timeDur = document.getElementById('timeDur');
+  const volSlider = document.getElementById('volSlider');
+  const mp3Picker = document.getElementById('mp3Picker');
 
-  /* ==================================================
-     2. OPTIONAL WEB AUDIO API CHIMES (Zero MP3 needed)
-     ================================================== */
-  let soundOn = false;
-  let audioCtx = null;
+  let audioMode = 'mp3';
+  let currentTrackName = 'love.mp3';
+  let isMusicPlaying = false;
+  let volume = 0.7;
+  bgMusic.volume = volume;
 
-  function playChime(idx) {
-    if (!soundOn) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 493.88, 392.00, 523.25];
-      const freq = notes[idx % notes.length];
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.48);
-    } catch (_) {}
+  // Built-in Web Audio Lo-Fi Synth Fallback
+  let actx = null;
+  let masterGain = null;
+  let synthTimer = null;
+  let stepIdx = 0;
+
+  const CHORDS = [
+    [174.61, 220.00, 261.63, 329.63],
+    [164.81, 196.00, 246.94, 293.66],
+    [146.83, 174.61, 220.00, 261.63],
+    [130.81, 196.00, 246.94, 329.63]
+  ];
+  const MELODY = [
+    523.25, 0, 659.25, 587.33, 523.25, 0, 440.00, 0,
+    493.88, 0, 587.33, 523.25, 392.00, 0, 440.00, 0,
+    440.00, 0, 523.25, 659.25, 587.33, 0, 523.25, 0,
+    523.25, 493.88, 440.00, 0, 392.00, 0, 0, 0
+  ];
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
   }
 
-  /* ==================================================
-     3. STORY ENGINE
-     ================================================== */
+  function ensureAudioCtx() {
+    if (!actx) {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = actx.createGain();
+      masterGain.gain.value = volume * 0.45;
+      const filter = actx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 1850;
+      masterGain.connect(filter);
+      filter.connect(actx.destination);
+    }
+    if (actx.state === 'suspended') actx.resume();
+  }
+
+  function playNote(freq, dur, gainPeak, type = 'triangle', detune = 0) {
+    if (!actx || !freq) return;
+    const now = actx.currentTime;
+    const osc = actx.createOscillator();
+    const g = actx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    osc.detune.setValueAtTime(detune, now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(gainPeak, now + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start(now);
+    osc.stop(now + dur + 0.05);
+  }
+
+  function startSynth() {
+    ensureAudioCtx();
+    stopSynth();
+    const tick = () => {
+      if (!isMusicPlaying || audioMode !== 'synth') return;
+      if (stepIdx % 8 === 0) {
+        const chord = CHORDS[Math.floor(stepIdx / 8) % CHORDS.length];
+        chord.forEach((f, i) => playNote(f, 2.7, 0.085, 'sine', (i - 1.5) * 4));
+      }
+      const m = MELODY[stepIdx % MELODY.length];
+      if (m) playNote(m, 0.72, 0.09, 'triangle', 3);
+      stepIdx = (stepIdx + 1) % 32;
+    };
+    tick();
+    synthTimer = setInterval(tick, 360);
+  }
+
+  function stopSynth() {
+    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+  }
+
+  function switchToSynthFallback(reason) {
+    audioMode = 'synth';
+    musicLabel.textContent = 'LO-FI';
+    nowPlayingText.textContent = reason || 'Playing: Built-in Dreamy Lo-Fi';
+    startSynth();
+  }
+
+  function startMusic() {
+    isMusicPlaying = true;
+    musicBars.classList.add('playing');
+    if (audioMode === 'mp3') {
+      stopSynth();
+      bgMusic.volume = volume;
+      musicLabel.textContent = currentTrackName === 'love.mp3' ? 'LOVE.MP3' : 'MP3';
+      nowPlayingText.textContent = `♫ Playing: ${currentTrackName}`;
+      const p = bgMusic.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => switchToSynthFallback('Playing: Lo-Fi Fallback (love.mp3 unavailable)'));
+      }
+    } else {
+      bgMusic.pause();
+      switchToSynthFallback('♫ Playing: Built-in Dreamy Lo-Fi');
+    }
+  }
+
+  function pauseMusic() {
+    isMusicPlaying = false;
+    musicBars.classList.remove('playing');
+    bgMusic.pause();
+    stopSynth();
+    nowPlayingText.textContent = `Paused: ${audioMode === 'mp3' ? currentTrackName : 'Lo-Fi Synth'}`;
+  }
+
+  // Track time updates for love.mp3
+  bgMusic.addEventListener('loadedmetadata', () => {
+    timeDur.textContent = fmtTime(bgMusic.duration);
+  });
+  bgMusic.addEventListener('timeupdate', () => {
+    if (!bgMusic.duration) return;
+    timeCur.textContent = fmtTime(bgMusic.currentTime);
+    timeDur.textContent = fmtTime(bgMusic.duration);
+    seekSlider.value = (bgMusic.currentTime / bgMusic.duration) * 100;
+  });
+  bgMusic.addEventListener('error', () => {
+    if (isMusicPlaying && audioMode === 'mp3') {
+      switchToSynthFallback('Playing: Lo-Fi Fallback (check love.mp3 path)');
+    }
+  });
+
+  seekSlider.addEventListener('input', (e) => {
+    e.stopPropagation();
+    if (audioMode === 'mp3' && bgMusic.duration) {
+      bgMusic.currentTime = (parseFloat(seekSlider.value) / 100) * bgMusic.duration;
+    }
+  });
+
+  musicToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    musicDrawer.classList.toggle('open');
+  });
+  document.getElementById('closeDrawer').addEventListener('click', (e) => {
+    e.stopPropagation();
+    musicDrawer.classList.remove('open');
+  });
+  document.getElementById('playPauseMusic').addEventListener('click', (e) => {
+    e.stopPropagation();
+    isMusicPlaying ? pauseMusic() : startMusic();
+  });
+  document.getElementById('useGithubMp3Btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    bgMusic.src = GITHUB_TRACK;
+    currentTrackName = 'love.mp3';
+    audioMode = 'mp3';
+    startMusic();
+  });
+  document.getElementById('useSynthBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    audioMode = 'synth';
+    startMusic();
+  });
+  document.getElementById('pickMp3Btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    mp3Picker.click();
+  });
+
+  mp3Picker.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    bgMusic.src = URL.createObjectURL(file);
+    currentTrackName = file.name;
+    audioMode = 'mp3';
+    startMusic();
+  });
+
+  volSlider.addEventListener('input', (e) => {
+    e.stopPropagation();
+    volume = parseFloat(e.target.value);
+    bgMusic.volume = volume;
+    if (masterGain) masterGain.gain.value = volume * 0.45;
+  });
+
+  /* =====================================================================
+     3. STORY ENGINE (12 SLIDES + SMART AUTO-ADVANCE)
+     ===================================================================== */
   const frame = document.getElementById('frame');
   const slides = Array.from(document.querySelectorAll('.slide'));
-  const barsWrap = document.getElementById('bars');
+  const barsEl = document.getElementById('bars');
   const counterEl = document.getElementById('counter');
-  const pauseBtn = document.getElementById('pauseBtn');
-  const soundBtn = document.getElementById('soundBtn');
-  const metaLeft = document.getElementById('metaLeft');
-  const metaRight = document.getElementById('metaRight');
+  const autoBtn = document.getElementById('autoBtn');
 
-  const DURATION = 7000;
+  const SLIDE_MS = 10500;
   let current = 0;
-  let paused = false;
-  let holdPaused = false;
+  let autoOn = false;
   let startTs = performance.now();
   let carried = 0;
 
-  // Create top segmented bars
-  const barFills = slides.map(() => {
+  const barItems = slides.map((_, idx) => {
     const b = document.createElement('div');
     b.className = 'bar';
     const f = document.createElement('div');
     f.className = 'bar-fill';
     b.appendChild(f);
-    barsWrap.appendChild(b);
-    return { bar: b, fill: f };
+    b.addEventListener('click', (e) => { e.stopPropagation(); goTo(idx); });
+    barsEl.appendChild(b);
+    return { b, f };
   });
 
-  function applyTheme(themeKey) {
-    const t = THEMES[themeKey] || THEMES.cover;
-    frame.style.backgroundColor = t.frameBg;
-    frame.style.color = t.frameInk;
-    document.body.style.backgroundColor = t.pageBg;
-    document.documentElement.style.setProperty('--desk-ink', t.deskInk);
+  function setAuto(state) {
+    autoOn = state;
+    autoBtn.textContent = autoOn ? 'AUTO: ON' : 'AUTO: OFF';
+    if (autoOn) {
+      startTs = performance.now();
+    } else {
+      carried += performance.now() - startTs;
+    }
   }
 
-  function renderSlide(index, silent = false) {
-    current = Math.max(0, Math.min(slides.length - 1, index));
-    slides.forEach((el, i) => el.classList.toggle('active', i === current));
-    barFills.forEach((item, i) => {
-      item.bar.classList.remove('done', 'active');
-      if (i < current) {
-        item.bar.classList.add('done');
-        item.fill.style.width = '100%';
-      } else if (i === current) {
-        item.bar.classList.add('active');
-        item.fill.style.width = '0%';
-      } else {
-        item.fill.style.width = '0%';
-      }
-    });
+  function applyTheme(key) {
+    const t = THEMES[key] || THEMES.cover;
+    frame.style.backgroundColor = t.fBg;
+    frame.style.color = t.fInk;
+    document.body.style.backgroundColor = t.pBg;
+    document.documentElement.style.setProperty('--desk-ink', t.dInk);
+  }
 
+  function goTo(idx) {
+    current = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === current);
+      if (i === current) s.scrollTop = 0;
+    });
+    barItems.forEach((item, i) => {
+      item.b.classList.remove('done', 'active');
+      if (i < current) { item.b.classList.add('done'); item.f.style.width = '100%'; }
+      else if (i === current) { item.b.classList.add('active'); item.f.style.width = autoOn ? '0%' : '100%'; }
+      else { item.f.style.width = '0%'; }
+    });
     applyTheme(slides[current].dataset.theme);
     counterEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     startTs = performance.now();
     carried = 0;
+    musicDrawer.classList.remove('open');
 
-    if (current === 2) animateNumber('metricNum', 1490, '+');
-    if (!silent) playChime(current);
+    if (current === 3 && autoOn) setAuto(false);
   }
 
-  function animateNumber(id, target, suffix = '') {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const t0 = performance.now();
-    const dur = 950;
-    function step(now) {
-      const p = Math.min(1, (now - t0) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.floor(eased * target).toLocaleString() + (p === 1 ? suffix : '');
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  function next() {
-    if (current < slides.length - 1) {
-      renderSlide(current + 1);
-    } else {
-      paused = true;
-      pauseBtn.textContent = 'PLAY';
-      barFills[current].fill.style.width = '100%';
-    }
-  }
-
-  function prev() {
-    renderSlide(current > 0 ? current - 1 : 0);
-  }
+  function next() { if (current < slides.length - 1) goTo(current + 1); else setAuto(false); }
+  function prev() { goTo(current > 0 ? current - 1 : 0); }
 
   function loop(now) {
-    if (!paused && !holdPaused) {
-      const elapsed = carried + (now - startTs);
-      const pct = Math.min(100, (elapsed / DURATION) * 100);
-      barFills[current].fill.style.width = pct + '%';
-      if (elapsed >= DURATION) next();
+    if (autoOn && current > 0) {
+      const pct = Math.min(100, ((carried + (now - startTs)) / SLIDE_MS) * 100);
+      barItems[current].f.style.width = pct + '%';
+      if (pct >= 100) next();
     }
     requestAnimationFrame(loop);
   }
 
-  // Controls
-  pauseBtn.addEventListener('click', (e) => {
+  document.getElementById('startWithMusic').addEventListener('click', (e) => {
     e.stopPropagation();
-    paused = !paused;
-    if (paused) {
-      carried += performance.now() - startTs;
-      pauseBtn.textContent = 'PLAY';
-    } else {
-      startTs = performance.now();
-      pauseBtn.textContent = 'PAUSE';
-    }
+    startMusic();
+    setAuto(true);
+    goTo(1);
   });
 
-  soundBtn.addEventListener('click', (e) => {
+  document.getElementById('startSilent').addEventListener('click', (e) => {
     e.stopPropagation();
-    soundOn = !soundOn;
-    soundBtn.textContent = soundOn ? 'SFX: ON' : 'SFX: OFF';
-    if (soundOn) playChime(current);
+    setAuto(true);
+    goTo(1);
   });
 
-  document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); unpause(); next(); });
-  document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); unpause(); prev(); });
-  document.getElementById('tapNext').addEventListener('click', () => { unpause(); next(); });
-  document.getElementById('tapPrev').addEventListener('click', () => { unpause(); prev(); });
-  document.getElementById('replayBtn').addEventListener('click', (e) => { e.stopPropagation(); unpause(); renderSlide(0); });
+  autoBtn.addEventListener('click', (e) => { e.stopPropagation(); setAuto(!autoOn); });
+  document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); next(); });
+  document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); prev(); });
+  document.getElementById('edgeNext').addEventListener('click', next);
+  document.getElementById('edgePrev').addEventListener('click', prev);
+  document.getElementById('replayAll').addEventListener('click', (e) => { e.stopPropagation(); goTo(0); });
 
-  function unpause() {
-    if (paused) {
-      paused = false;
-      pauseBtn.textContent = 'PAUSE';
-    }
-  }
-
-  // Keyboard + Hold-to-Pause + Touch Swipe
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { unpause(); next(); }
-    if (e.key === 'ArrowLeft') { unpause(); prev(); }
-    if (e.key === ' ') { e.preventDefault(); pauseBtn.click(); }
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === ' ') { e.preventDefault(); setAuto(!autoOn); }
+    if (e.key.toLowerCase() === 'm') { isMusicPlaying ? pauseMusic() : startMusic(); }
   });
 
-  let touchX = 0;
-  frame.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button')) return;
-    holdPaused = true;
-    carried += performance.now() - startTs;
-  });
-  window.addEventListener('pointerup', () => {
-    if (holdPaused) {
-      holdPaused = false;
-      startTs = performance.now();
-    }
-  });
-  frame.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  let sx = 0;
+  frame.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
   frame.addEventListener('touchend', (e) => {
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 48) {
-      unpause();
-      dx < 0 ? next() : prev();
-    }
+    if (e.target.closest('#waveStage')) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 54) dx < 0 ? next() : prev();
   }, { passive: true });
 
-  /* ==================================================
-     4. LIVE JUNE 7 "I LOVE YOU SOO MUCH ELLA" WAVE
-     ================================================== */
+  /* =====================================================================
+     4. INTERACTIVE FUN WIDGETS
+     ===================================================================== */
+
+  // A. Slide 1 — Sticker Raid Pop
+  let raidCount = 0;
+  const STICKER_LABELS = [
+    '<Media omitted>', 'mwahmwah!', 'YURI YURI', 'cutie patootie',
+    'MEMEMEMME', 'cat w/ camera', 'Natsuki & Yuri?!', 'good kitty :3', 'wife energy'
+  ];
+  document.getElementById('raidBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    raidCount++;
+    document.getElementById('raidCount').textContent = raidCount;
+    for (let i = 0; i < 4; i++) {
+      const el = document.createElement('div');
+      el.className = 'sticker-pop';
+      el.textContent = STICKER_LABELS[Math.floor(Math.random() * STICKER_LABELS.length)];
+      el.style.left = (12 + Math.random() * 62) + '%';
+      el.style.bottom = (110 + Math.random() * 140) + 'px';
+      el.style.setProperty('--r', (Math.random() * 20 - 10) + 'deg');
+      frame.appendChild(el);
+      setTimeout(() => el.remove(), 1550);
+    }
+  });
+
+  // B. Slide 2 — Interactive Daily Lore Inspector
+  const DAY_LORE = [
+    ['MAY 19 • DAY ONE', 'First "Haiiii" → "Your wifeeeee" in 60 seconds, 15 mystery deleted messages, and ~90 stickers dropped in 11 minutes.'],
+    ['MAY 26 • WEDDING & TELEPORTATION', '"TELEPORTTTTTT" / "Lets marry" + traditional or weird wedding debate + "dopelganger" spelling battle + first YouTube swap.'],
+    ['MAY 31 • SOULMATE SYNC', 'Sent the exact same sticker at the exact same second ("definitely are soulmate") + Dress-Up Darling + fox egg hunt begins.'],
+    ['JUNE 1 • 60-TISSUE FLU & GERMAN STICKERS', 'Chrishy sneezes 40–50 times, Edda translates "Brotal" (brutal bread), "I love imagining your voice to sleep".'],
+    ['JUNE 3 • 86.67 MATH & BERLIN WALK', 'Chrishy scores 86.67 in math, Edda walks 23k+ steps past Berlin TV Tower & museums, spots a Jirai Kei & "zoo bird".'],
+    ['JUNE 4 • PEAK DAY (350+ MSGS)', 'Pink hair reveal, English exam (only 3 wrong!), Morimens Saya pull, Hatsune Miku MV added to playlist & library book duty.'],
+    ['JUNE 5 • OFFICIAL SOULMATE TESTS', 'Both score "Butterflies-Every-Day Lover" on Poomang, Free-Spirit Mutt × Shy Kitty, ｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡, 3-min voice note rule.'],
+    ['JUNE 7 • THE 500-LINE WAVE', 'Sunday strawberry milk tragedy in Germany + Chrishy sends the legendary 500-line "I love you soo much Ella" wave.'],
+    ['JUNE 9 • ALARM WALL & STICKER DUMP', 'Edda sets every-minute alarms ("husband" contact spotted!), sees a hedgehog at night, and drops 45+ stickers in 1 minute.']
+  ];
+  const dayCols = document.querySelectorAll('.day-col');
+  const dayDetail = document.getElementById('dayDetail');
+  dayCols.forEach(col => {
+    col.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setAuto(false);
+      dayCols.forEach(c => c.classList.remove('selected'));
+      col.classList.add('selected');
+      const [head, body] = DAY_LORE[parseInt(col.dataset.day, 10)];
+      dayDetail.innerHTML = `<strong>${head}</strong><span>${body}</span>`;
+    });
+  });
+
+  // C. Slide 3 — "Who Said It?" Mini-Game
+  const QUIZ = [
+    { q: '“Bird escaped the zoo I think lmao … No wait I\'m dumb, its one of the water birds from the lake 💔”', a: 'edda', note: 'Angel Edda on June 3 during her 23k-step Berlin adventure!' },
+    { q: '“I FORGOT THE \'ON PURPOSE\' WORD SO I SEARCHED IT … im so dumdum”', a: 'chrishy', note: 'Chrishy on June 3 — followed by Edda calling him "my dumb puppy".' },
+    { q: '“I don\'t listen to voice messages over 3 minutes unless it\'s yours”', a: 'edda', note: 'Angel Edda on June 5 after her friend sent a 16-minute voice message.' },
+    { q: '“im only in for the story … the slice of life on the game is so fun”', a: 'chrishy', note: 'Chrishy defending his visual novel on June 3 (Edda: "SUUUUURE").' }
+  ];
+  let qIdx = 0, qScore = 0, qLocked = false;
+  const qRound = document.getElementById('qRound');
+  const qScoreEl = document.getElementById('qScore');
+  const qText = document.getElementById('qText');
+  const qFeedback = document.getElementById('qFeedback');
+  const btnChrishy = document.getElementById('btnChrishy');
+  const btnEdda = document.getElementById('btnEdda');
+
+  function loadQ() {
+    qLocked = false;
+    btnChrishy.className = 'q-choice';
+    btnEdda.className = 'q-choice';
+    qRound.textContent = `QUOTE ${qIdx + 1} / ${QUIZ.length}`;
+    qText.textContent = QUIZ[qIdx].q;
+    qFeedback.textContent = 'Tap who said it!';
+  }
+
+  function answerQ(pick, btn) {
+    if (qLocked) return;
+    qLocked = true;
+    const item = QUIZ[qIdx];
+    if (pick === item.a) {
+      qScore++;
+      btn.classList.add('correct');
+      qFeedback.textContent = `✓ SPOT ON! ${item.note}`;
+    } else {
+      btn.classList.add('wrong');
+      qFeedback.textContent = `✗ CLOSE! ${item.note}`;
+    }
+    qScoreEl.textContent = `SCORE: ${qScore}`;
+    setTimeout(() => {
+      qIdx = (qIdx + 1) % QUIZ.length;
+      if (qIdx === 0) {
+        qFeedback.textContent = `Final Score: ${qScore}/4! Tap again to replay quiz.`;
+        qScore = 0;
+        qScoreEl.textContent = 'SCORE: 0';
+      }
+      loadQ();
+    }, 2200);
+  }
+  btnChrishy.addEventListener('click', (e) => { e.stopPropagation(); answerQ('chrishy', btnChrishy); });
+  btnEdda.addEventListener('click', (e) => { e.stopPropagation(); answerQ('edda', btnEdda); });
+
+  // D. Slide 4 — Virtual Kiss Delivery
+  let kisses = 0;
+  const KISS_LINES = [
+    '"they arrived!!"', '"i feel your kisses okay"', '"mwahmwahmwahmwahmwah!!"',
+    '"Mwahmwahmsahmwhamwah!!!"', '"overloaded with your lovee :3"'
+  ];
+  document.getElementById('kissBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    kisses++;
+    document.getElementById('kissNum').textContent = kisses;
+    document.getElementById('kissStatus').textContent = KISS_LINES[kisses % KISS_LINES.length];
+    const pop = document.createElement('div');
+    pop.className = 'sticker-pop';
+    pop.textContent = '💋 MWAH!';
+    pop.style.left = (35 + Math.random() * 35) + '%';
+    pop.style.bottom = '130px';
+    pop.style.setProperty('--r', (Math.random() * 16 - 8) + 'deg');
+    frame.appendChild(pop);
+    setTimeout(() => pop.remove(), 1400);
+  });
+
+  // E. Slide 5 — Interactive Alarm Wall
+  const alarmToggles = document.querySelectorAll('[data-alarm]');
+  alarmToggles.forEach(t => {
+    t.addEventListener('click', (e) => {
+      e.stopPropagation();
+      t.classList.toggle('off');
+      const onCount = document.querySelectorAll('[data-alarm]:not(.off)').length;
+      document.getElementById('alarmCount').textContent = `${onCount} ON`;
+    });
+  });
+
+  // F. Slide 7 — Flippable Sweetest Quote Deck
+  const QUOTES = [
+    ['“The fact that you exist helps.”', 'ANGEL EDDA • JUNE 3, 22:30'],
+    ['“I love imagining your voice to sleep. I have it memorised too good.”', 'ANGEL EDDA • JUNE 1, 05:41'],
+    ['“I\'ll always reassure you. That\'s the bare minimum.”', 'ANGEL EDDA • JUNE 3, 20:44'],
+    ['“I love every part of you, every side of you, every thing of you.”', 'CHRISHY • JUNE 4, 23:44'],
+    ['“This pillow feels like you… I\'m really hugging you though.”', 'CHRISHY • JUNE 3, 22:16']
+  ];
+  let qdIdx = 0;
+  document.getElementById('quoteDeck').addEventListener('click', (e) => {
+    e.stopPropagation();
+    qdIdx = (qdIdx + 1) % QUOTES.length;
+    document.getElementById('qdText').textContent = QUOTES[qdIdx][0];
+    document.getElementById('qdAuthor').textContent = QUOTES[qdIdx][1];
+    document.getElementById('qdTap').textContent = `TAP FOR NEXT (${qdIdx + 1}/${QUOTES.length}) →`;
+  });
+
+  // G. Slide 8 — Interactive Touch/Mouse June 7 Wave Canvas
   const waveCanvas = document.getElementById('waveCanvas');
+  const waveStage = document.getElementById('waveStage');
   const wCtx = waveCanvas.getContext('2d');
   let wavePhase = 0;
+  let pointerAmp = 0;
+  let pointerY = -999;
 
   function resizeWave() {
     const rect = waveCanvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     waveCanvas.width = (rect.width || 360) * dpr;
-    waveCanvas.height = (rect.height || 280) * dpr;
+    waveCanvas.height = (rect.height || 290) * dpr;
     wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  waveStage.addEventListener('pointermove', (e) => {
+    const r = waveCanvas.getBoundingClientRect();
+    pointerY = e.clientY - r.top;
+    pointerAmp = Math.min(48, pointerAmp + 7);
+  });
+  waveStage.addEventListener('pointerleave', () => { pointerY = -999; });
+
   function drawWave() {
     const w = waveCanvas.clientWidth || 360;
-    const h = waveCanvas.clientHeight || 280;
+    const h = waveCanvas.clientHeight || 290;
     wCtx.clearRect(0, 0, w, h);
-
-    const rows = 19;
-    const lineH = h / (rows + 1);
-    wCtx.font = '600 11px "JetBrains Mono", monospace';
+    const rows = 20;
+    const lh = h / (rows + 1);
+    wCtx.font = '600 10.5px "JetBrains Mono", monospace';
     wCtx.textBaseline = 'middle';
 
     for (let r = 0; r < rows; r++) {
-      const y = (r + 1) * lineH;
-      const offset = Math.sin(wavePhase + r * 0.42) * 52 + 64;
-      const alpha = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(wavePhase * 1.1 + r * 0.42));
-      wCtx.fillStyle = r % 5 === 0
-        ? `rgba(255, 229, 102, ${alpha})`
-        : `rgba(255, 181, 209, ${alpha})`;
-      wCtx.fillText('I love you soo much Ella', offset, y);
+      const y = (r + 1) * lh;
+      const dist = Math.abs(y - pointerY);
+      const boost = dist < 80 ? Math.cos((dist / 80) * Math.PI * 0.5) * pointerAmp : 0;
+      const x = Math.sin(wavePhase + r * 0.42) * (50 + boost) + 64;
+      const a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(wavePhase * 1.15 + r * 0.42));
+      wCtx.fillStyle = r % 5 === 0 ? `rgba(255, 229, 102, ${a})` : `rgba(255, 181, 209, ${a})`;
+      wCtx.fillText('I love you soo much Ella', x, y);
     }
-
-    wavePhase += 0.032;
+    wavePhase += 0.034;
+    pointerAmp *= 0.93;
     requestAnimationFrame(drawWave);
   }
-
   window.addEventListener('resize', resizeWave);
   resizeWave();
   requestAnimationFrame(drawWave);
 
-  /* ==================================================
-     5. POSTER THEME SWITCHER + REAL PNG DOWNLOADER
-     ================================================== */
-  const posterCard = document.getElementById('posterCard');
-  document.querySelectorAll('.swatch').forEach(btn => {
+  // H. Slide 9 — Pet Care & Fox Egg Gacha
+  document.querySelectorAll('.pet-chip').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      document.getElementById('petStatus').textContent = `${btn.dataset.pet.toUpperCase()} LOVED THAT ♥`;
+    });
+  });
+
+  let hatchTries = 0;
+  document.getElementById('hatchBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    hatchTries++;
+    const out = document.getElementById('gachaOut');
+    if (hatchTries < 3) {
+      const roll = hatchTries % 2 === 1 ? '🐻 Bear' : '🦆 Duck';
+      out.innerHTML = `<strong>Egg #${hatchTries}:</strong> Hatched a ${roll} again! T-T`;
+    } else if (hatchTries === 3) {
+      out.innerHTML = `<strong style="color:#FFE566;">🎉 LEGENDARY FOX!!</strong> Finally hatched the fox!`;
+    } else {
+      out.innerHTML = `<strong>Egg #${hatchTries}:</strong> 🦊 Fox squad growing (${hatchTries - 2}x)!`;
+    }
+  });
+
+  // I. Slide 11 — Poster Swatches & 1080x1350 PNG Exporter
+  let activePoster = 'cream';
+  const posterCard = document.getElementById('posterCard');
+  document.querySelectorAll('.sw-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      activePosterKey = btn.dataset.poster;
-      const p = POSTER_THEMES[activePosterKey];
+      activePoster = btn.dataset.p;
+      const p = POSTER_THEMES[activePoster];
       posterCard.style.setProperty('--p-bg', p.bg);
       posterCard.style.setProperty('--p-ink', p.ink);
       posterCard.style.setProperty('--p-accent', p.accent);
@@ -1583,89 +2174,77 @@
     });
   });
 
-  document.getElementById('downloadBtn').addEventListener('click', (e) => {
+  document.getElementById('savePng').addEventListener('click', (e) => {
     e.stopPropagation();
-    const p = POSTER_THEMES[activePosterKey];
+    const p = POSTER_THEMES[activePoster];
     const c = document.createElement('canvas');
-    c.width = 1080;
-    c.height = 1350;
+    c.width = 1080; c.height = 1350;
     const ctx = c.getContext('2d');
 
-    // Background
     ctx.fillStyle = p.bg;
     ctx.fillRect(0, 0, c.width, c.height);
-
-    // Outer editorial border
     ctx.strokeStyle = p.ink;
     ctx.lineWidth = 8;
-    ctx.strokeRect(56, 56, c.width - 112, c.height - 112);
+    ctx.strokeRect(54, 54, c.width - 108, c.height - 108);
 
-    // Top metadata
     ctx.fillStyle = p.ink;
-    ctx.font = '700 28px "JetBrains Mono", monospace';
-    ctx.fillText('WHATSAPP LOVE WRAPPED \'26', 104, 134);
+    ctx.font = '700 26px "JetBrains Mono", monospace';
+    ctx.fillText("WHATSAPP LOVE WRAPPED '26", 104, 130);
     ctx.textAlign = 'right';
-    ctx.fillText('MAY 19 – JUN 09', c.width - 104, 134);
+    ctx.fillText('MAY 19 – JUN 09', c.width - 104, 130);
     ctx.textAlign = 'left';
 
     ctx.beginPath();
-    ctx.moveTo(104, 166);
-    ctx.lineTo(c.width - 104, 166);
+    ctx.moveTo(104, 160);
+    ctx.lineTo(c.width - 104, 160);
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    // Main title
     ctx.font = '400 108px "Instrument Serif", Georgia, serif';
-    ctx.fillText('Chrishy', 104, 300);
+    ctx.fillText('Chrishy', 104, 290);
     ctx.fillStyle = p.accent;
     ctx.font = 'italic 400 112px "Instrument Serif", Georgia, serif';
-    ctx.fillText('& Angel Edda', 104, 412);
+    ctx.fillText('& Angel Edda', 104, 400);
 
-    // Stats Grid
-    const stats = [
-      ['MESSAGES EXCHANGED', '1,490+ (51% / 49%)'],
-      ['SOULMATE MATCH', 'Butterflies-Every-Day Lover'],
-      ['DUO ARCHETYPES', 'Free-Spirit Mutt × Shy Kitty'],
-      ['CO-PARENTING', 'Hera, Eevee, Bobby & Duckie'],
-      ['PEAK DAY', 'June 4, 2026'],
+    const rows = [
+      ['TOTAL TEXTS', '1,900+ (51% / 49%)'],
+      ['SOULMATE QUIZ', 'Butterflies-Every-Day'],
+      ['ANIMAL DUO', 'Free-Spirit Mutt × Shy Kitty'],
+      ['VIRTUAL KIDS', 'Hera, Eevee, Bobby, Duckie'],
+      ['PEAK DAY', 'June 4 • Pink Hair Era'],
       ['TIMEZONE BRIDGE', 'WIB 05:05 ↔ CEST 00:05']
     ];
-
-    stats.forEach(([k, v], i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const x = 104 + col * 448;
-      const y = 550 + row * 175;
+    rows.forEach(([k, v], i) => {
+      const x = 104 + (i % 2) * 448;
+      const y = 530 + Math.floor(i / 2) * 172;
       ctx.fillStyle = p.ink;
-      ctx.globalAlpha = 0.6;
-      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.globalAlpha = 0.62;
+      ctx.font = '700 21px "JetBrains Mono", monospace';
       ctx.fillText(k, x, y);
       ctx.globalAlpha = 1;
-      ctx.font = '800 34px "Bricolage Grotesque", sans-serif';
-      ctx.fillText(v, x, y + 48);
+      ctx.font = '800 32px "Bricolage Grotesque", sans-serif';
+      ctx.fillText(v, x, y + 46);
     });
 
-    // Kaomoji Banner
     ctx.fillStyle = p.ink;
-    ctx.fillRect(104, 1070, c.width - 208, 86);
+    ctx.fillRect(104, 1055, c.width - 208, 84);
     ctx.fillStyle = p.bg;
-    ctx.font = '700 34px "JetBrains Mono", monospace';
+    ctx.font = '700 32px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡   —   US', c.width / 2, 1124);
+    ctx.fillText('｡₍ᐢ..ᐢ₎♡₍ᐢ..ᐢ₎｡   —   US', c.width / 2, 1108);
 
-    // Quote
     ctx.fillStyle = p.ink;
-    ctx.font = 'italic 400 38px "Instrument Serif", Georgia, serif';
-    ctx.fillText('“I love every part of you, every side of you, every thing of you.”', c.width / 2, 1236);
+    ctx.font = 'italic 400 37px "Instrument Serif", Georgia, serif';
+    ctx.fillText('“I love every part of you, every side of you, every thing of you.”', c.width / 2, 1230);
 
-    const link = document.createElement('a');
-    link.download = `chrishy-edda-wrapped-${activePosterKey}.png`;
-    link.href = c.toDataURL('image/png');
-    link.click();
+    const a = document.createElement('a');
+    a.download = `chrishy-edda-wrapped-${activePoster}.png`;
+    a.href = c.toDataURL('image/png');
+    a.click();
   });
 
-  // Boot
-  renderSlide(0, true);
+  // Init
+  goTo(0);
   requestAnimationFrame(loop);
 </script>
 </body>
